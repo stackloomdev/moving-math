@@ -86,6 +86,8 @@ It returns these. Only `frame` is required:
 | `set(patch)` | After a setting changes. `patch` holds only what changed |
 | `press()`, `release()` | When a finger or the mouse button goes down or up |
 
+Phones switch off WebGL canvases that have been off screen for a while. When such a demo comes back, `create` runs again, so keep anything worth remembering in `state`.
+
 To see how a finished one is put together, read [`demos/sunflower.js`](demos/sunflower.js) for 2D or [`demos/julia.js`](demos/julia.js) for WebGL.
 
 ### 5. Check it and send it

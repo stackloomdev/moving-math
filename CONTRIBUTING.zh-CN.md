@@ -86,6 +86,8 @@ import { lissajous } from './lissajous.js'
 | `set(patch)` | 设置改了之后，`patch` 里只有改动的那几项 |
 | `press()`、`release()` | 手指或鼠标按下、松开的时候 |
 
+WebGL 画布离开屏幕久了，可能会被手机关掉。等它再出现时，`create` 会重新运行一次，所以想记住的东西要放进 `state`。
+
 想看完整的动画怎么写，2D 的可以读 [`demos/sunflower.js`](demos/sunflower.js)，WebGL 的可以读 [`demos/julia.js`](demos/julia.js)。
 
 ### 5. 检查一遍，提交

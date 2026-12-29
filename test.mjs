@@ -1,4 +1,4 @@
-// node test.mjs  checks the math behind the pictures
+// node test.mjs  checks the math behind the pictures, and that the player brings back what the browser switches off
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
@@ -59,4 +59,77 @@ for (const name in builders) {
 test('every demo speaks both languages', () => {
   const texts = d => [d.title, d.line, d.text, d.hint, d.page, ...(d.controls ?? []).flatMap(c => [c.label, c.placeholder, ...(c.options ?? []).map(o => o[1])])]
   for (const d of demos) for (const text of texts(d)) if (text) assert.ok(text.en && text.zh, `${d.id} is missing a translation`)
+})
+
+/* Just enough of a browser for the player: canvases that can be switched off, and a screen we scroll by hand */
+const frames = []
+let now = performance.now()
+let scroll = null
+class Canvas {
+  style = {}
+  clientWidth = 300
+  clientHeight = 300
+  heard = {}
+  addEventListener(name, action) { this.heard[name] = action }
+  cloneNode() { return new Canvas() }
+  getContext() { return null }
+  replaceWith() {}
+  remove() {}
+}
+class Observer { observe() {} disconnect() {} }
+Object.assign(globalThis, {
+  devicePixelRatio: 1,
+  matchMedia: () => ({ matches: false }),
+  document: { createElement: () => new Canvas() },
+  requestAnimationFrame: action => frames.push(action),
+  ResizeObserver: class extends Observer { constructor(tell) { super(); this.observe = () => tell() } },
+  IntersectionObserver: class extends Observer { constructor(tell) { super(); scroll = tell } },
+})
+const { play } = await import('./lib/play.js')
+const pass = seconds => { for (let i = 0; i < seconds * 20; i++) frames.shift()?.((now += 50)) }
+
+/** Play something that only counts how often it is started */
+function perform() {
+  const count = { starts: 0 }
+  const run = play({ defaults: { size: 1 }, create: () => { count.starts++; if (count.refuse) throw new Error('no WebGL'); return { frame() {} } } }, { append() {} })
+  const tell = scroll
+  return { run, count, show: isIntersecting => tell([{ isIntersecting }]), switchOff: () => run.canvas.heard.webglcontextlost() }
+}
+
+test('an animation the browser switched off starts over once it is back on screen', () => {
+  const { run, count, show, switchOff } = perform()
+  const first = run.canvas
+  show(true); pass(1)
+  assert.equal(count.starts, 1)
+  show(false); switchOff(); run.set({ size: 2 }); pass(1)
+  assert.equal(count.starts, 1, 'nothing happens while nobody is looking')
+  show(true); pass(0.1)
+  assert.equal(count.starts, 2)
+  assert.notEqual(run.canvas, first, 'a canvas that was switched off never draws again')
+  assert.equal(run.state.size, 2, 'settings are kept')
+  run.stop()
+})
+
+test('animations that keep losing out in plain sight try less and less often', () => {
+  const { run, count, show, switchOff } = perform()
+  show(true); pass(1)
+  for (const [round, wait] of [0, 1, 3].entries()) {
+    switchOff(); pass(wait * 0.9)
+    assert.equal(count.starts, round + 1, `should still be waiting, ${wait} s`)
+    pass(wait * 0.1 + 0.1)
+    assert.equal(count.starts, round + 2, `should be back after ${wait} s`)
+  }
+  pass(100); switchOff(); pass(0.1)
+  assert.equal(count.starts, 5, 'old trouble is forgotten')
+  run.stop()
+})
+
+test('an animation that worked before is not given up when WebGL is missing for a moment', () => {
+  const { run, count, show, switchOff } = perform()
+  show(true); pass(1)
+  count.refuse = true; switchOff(); pass(0.5)
+  assert.equal(count.starts, 2, 'tries at once')
+  count.refuse = false; pass(1)
+  assert.equal(count.starts, 3, 'and again a second later')
+  run.stop()
 })

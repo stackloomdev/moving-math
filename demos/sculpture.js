@@ -62,7 +62,10 @@ function buildInBackground(job, onShape, giveUp) {
     if (!way) return giveUp()
     try {
       const worker = new Worker(way(), { type: 'module' })
-      worker.onmessage = ({ data }) => onShape(data.key, data.points)
+      worker.onmessage = ({ data }) => {
+        onShape(data.key, data.points)
+        if (data.key === job.order[job.order.length - 1]) worker.terminate()
+      }
       worker.onerror = attempt
       worker.postMessage(job)
     } catch {
@@ -76,7 +79,8 @@ const HOLD = 5.5
 const MORPH = 2
 
 export const sculpture = {
-  defaults: { onShape: () => {} },
+  /** shape: which one to begin with */
+  defaults: { onShape: () => {}, shape: 0 },
   create({ canvas, state, view, pointer, wake }) {
     const gl = glContext(canvas, { alpha: true })
     const use = program(gl, VERTEX, FRAGMENT)
@@ -96,7 +100,7 @@ export const sculpture = {
     }
     upload('flat', flat)
 
-    const order = shapes.map(s => s.key)
+    const order = [...shapes.slice(state.shape), ...shapes.slice(0, state.shape)].map(s => s.key)
     const ready = (key, points) => {
       upload(key, points)
       if (key === order[0]) wake(4)
@@ -107,11 +111,11 @@ export const sculpture = {
     let from = 'flat'
     let index = -1 // the shape being formed
     let clock = HOLD // time since the last change began
-    let wanted = 0
+    let wanted = state.shape
     let [yaw, pitch, spinX, spinY] = [0.6, 0.25, 0, 0]
     let grab = null
     let push = 0
-    let color = { a: rgb(shapes[0].a), m: rgb(shapes[0].m), b: rgb(shapes[0].b) }
+    let color = { a: rgb(shapes[wanted].a), m: rgb(shapes[wanted].m), b: rgb(shapes[wanted].b) }
     const vao = gl.createVertexArray()
 
     const bind = (key, slot) => {
@@ -132,7 +136,7 @@ export const sculpture = {
         const next = shapes[wanted].key
         if (clock > HOLD + (index < 0 ? 0 : MORPH) && buffers[next]) {
           if (index >= 0) from = shapes[index].key
-          index = wanted
+          index = state.shape = wanted
           wanted = (index + 1) % shapes.length
           clock = 0
           state.onShape(index)
