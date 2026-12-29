@@ -3,18 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moving Math</title>
-<meta name="description" content="Ten pieces of math you can play with. Every frame is computed live in your browser.">
-<meta property="og:title" content="Moving Math">
-<meta property="og:description" content="Ten pieces of math you can play with. Every frame is computed live in your browser.">
+<!-- metadata -->
+<title>Moving Math – 10 Interactive Math Animations</title>
+<meta name="description" content="Draw your name with Fourier circles, try a double pendulum and learn derivatives on a snowboard. Explore 10 interactive math demos in English or Chinese.">
+<link rel="canonical" href="https://moving-math.pjstack.dev/">
+<link rel="alternate" hreflang="en" href="https://moving-math.pjstack.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://moving-math.pjstack.dev/zh/">
+<link rel="alternate" hreflang="x-default" href="https://moving-math.pjstack.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moving Math">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Moving Math – 10 Interactive Math Animations">
+<meta property="og:description" content="Draw your name with Fourier circles, try a double pendulum and learn derivatives on a snowboard. Explore 10 interactive math demos in English or Chinese.">
 <meta property="og:url" content="https://moving-math.pjstack.dev/">
 <meta property="og:image" content="https://moving-math.pjstack.dev/media/social.jpg">
-<link rel="canonical" href="https://moving-math.pjstack.dev/">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Moving Math">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://moving-math.pjstack.dev/#website",
+      "url": "https://moving-math.pjstack.dev/",
+      "name": "Moving Math",
+      "alternateName": "会动的数学",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "sameAs": "https://github.com/stackloomdev/moving-math"
+    },
+    {
+      "@type": "CollectionPage",
+      "url": "https://moving-math.pjstack.dev/",
+      "name": "Moving Math – 10 Interactive Math Animations",
+      "description": "Draw your name with Fourier circles, try a double pendulum and learn derivatives on a snowboard. Explore 10 interactive math demos in English or Chinese.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://moving-math.pjstack.dev/#website"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 10,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Circles write your name",
+            "url": "https://moving-math.pjstack.dev/fourier/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Nudge one number",
+            "url": "https://moving-math.pjstack.dev/julia/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Why sunflowers turn 137.5°",
+            "url": "https://moving-math.pjstack.dev/sunflower/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "The shadow of a 4D sphere",
+            "url": "https://moving-math.pjstack.dev/hopf/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Almost the same start",
+            "url": "https://moving-math.pjstack.dev/pendulum/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "How the leopard got its spots",
+            "url": "https://moving-math.pjstack.dev/turing/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "You can’t reach the edge",
+            "url": "https://moving-math.pjstack.dev/hyperbolic/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "How AI rolls downhill",
+            "url": "https://moving-math.pjstack.dev/descent/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "Coloring complex numbers",
+            "url": "https://moving-math.pjstack.dev/complex/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "A derivative is how tilted the snowboard is",
+            "url": "https://moving-math.pjstack.dev/lessons/derivative/"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<!-- /metadata -->
 <script>
   // Pick the language before anything is drawn: the last choice, or else the browser's own
   { let saved; try { saved = localStorage.language } catch {}
-    document.documentElement.lang = saved || (navigator.language.startsWith('zh') ? 'zh-CN' : 'en') }
+    if (document.documentElement.lang === 'en') document.documentElement.lang = saved || (navigator.language.startsWith('zh') ? 'zh-CN' : 'en') }
 </script>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
@@ -29,17 +136,14 @@
 
 <header class="hero">
   <div class="floods" aria-hidden="true"></div>
-  <h1>
-    <span lang="en"><span>Moving</span> <span>Math</span></span>
-    <span lang="zh-CN"><span>会动的</span><span>数学</span></span>
-  </h1>
+  <h1><span lang="en"><span>Moving</span> <span>Math</span></span></h1>
   <div class="sculpture" aria-hidden="true"></div>
   <nav>
     <strong>Moving Math</strong>
     <span>
       <button type="button" id="motion" hidden><span lang="en">Play</span><span lang="zh-CN">播放动画</span></button>
       <a href="#use"><span lang="en">How to use it</span><span lang="zh-CN">怎么用</span></a>
-      <button type="button" id="language"><span lang="en">中文</span><span lang="zh-CN">English</span></button>
+      <a id="language" href="zh/" hreflang="zh-Hans" style="text-decoration:none"><span lang="en">中文</span><span lang="zh-CN">English</span></a>
     </span>
   </nav>
   <div class="foot">
@@ -59,7 +163,78 @@
   </div>
 </header>
 
-<main id="wall" class="wall"></main>
+<main id="wall" class="wall">
+  <article class="tile big" data-demo="fourier" style="--bg:#e8301c;--ink:#ffffff">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="fourier/" aria-label="Circles write your name · Draw your name with a Fourier series" data-en="Draw your name with a Fourier series" data-zh="用傅里叶级数画出你的名字">Circles write your name</a></h2>
+      <p>Type anything. A crowd of spinning circles will draw it.</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="julia" style="--bg:#06303a;--ink:#fff1d8">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="julia/" aria-label="Nudge one number · Julia sets and the Mandelbrot map" data-en="Julia sets and the Mandelbrot map" data-zh="朱利亚集与曼德博集">Nudge one number</a></h2>
+      <p>And the whole picture rearranges itself.</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="sunflower" style="--bg:#14603a;--ink:#ffe98a">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="sunflower/" aria-label="Why sunflowers turn 137.5° · Why sunflowers turn about 137.5°" data-en="Why sunflowers turn about 137.5°" data-zh="向日葵的黄金角为什么约为 137.5°？">Why sunflowers turn 137.5°</a></h2>
+      <p>Miss the angle by a hair and the flower falls apart.</p>
+    </div>
+  </article>
+  <article class="tile tall" data-demo="hopf" style="--bg:#1b0d38;--ink:#ffffff">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="hopf/" aria-label="The shadow of a 4D sphere · Linked circles in the Hopf fibration" data-en="Linked circles in the Hopf fibration" data-zh="霍普夫纤维化与相扣的圆环">The shadow of a 4D sphere</a></h2>
+      <p>Endless circles, every two linked, none touching.</p>
+    </div>
+  </article>
+  <article class="tile big" data-demo="pendulum" style="--bg:#ffffff;--ink:#17122b">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="pendulum/" aria-label="Almost the same start · Double pendulums and chaos" data-en="Double pendulums and chaos" data-zh="双摆为什么会出现混沌？">Almost the same start</a></h2>
+      <p>Thousands of double pendulums, all let go at once.</p>
+    </div>
+  </article>
+  <article class="tile wide" data-demo="turing" style="--bg:#ffc800;--ink:#1d1208">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="turing/" aria-label="How the leopard got its spots · Reaction–diffusion and Turing patterns" data-en="Reaction–diffusion and Turing patterns" data-zh="反应扩散与图灵斑图">How the leopard got its spots</a></h2>
+      <p>Two chemicals spread and react. The pattern draws itself.</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="hyperbolic" style="--bg:#0b2230;--ink:#fff4e2">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="hyperbolic/" aria-label="You can’t reach the edge · Hyperbolic tilings in the Poincaré disk" data-en="Hyperbolic tilings in the Poincaré disk" data-zh="庞加莱圆盘里的双曲平铺">You can’t reach the edge</a></h2>
+      <p>Every tile is the same size. They only look smaller far away.</p>
+    </div>
+  </article>
+  <article class="tile big" data-demo="descent" style="--bg:#ffd9ec;--ink:#1c1147">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="descent/" aria-label="How AI rolls downhill · Gradient descent, momentum and Adam" data-en="Gradient descent, momentum and Adam" data-zh="梯度下降、动量法与 Adam">How AI rolls downhill</a></h2>
+      <p>Training a model means finding the lowest point of a landscape.</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="complex" style="--bg:#23105c;--ink:#ffffff">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="complex/" aria-label="Coloring complex numbers · Complex functions and domain coloring" data-en="Complex functions and domain coloring" data-zh="复函数着色中的零点与极点">Coloring complex numbers</a></h2>
+      <p>Drag the dots and the colors swirl around them.</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="derivative" style="--bg:#ffffff;--ink:#1d1038">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="lessons/derivative/" aria-label="A derivative is how tilted the snowboard is · Derivatives and tangent slopes on a snowboard" data-en="Derivatives and tangent slopes on a snowboard" data-zh="导数是什么？用滑雪板理解切线斜率">A derivative is how tilted the snowboard is</a></h2>
+      <p>A lesson in six steps. Guess first, then see.</p>
+    </div>
+  </article>
+</main>
 
 <section id="use" class="use">
   <div class="words">

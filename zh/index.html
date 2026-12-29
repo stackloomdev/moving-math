@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- metadata -->
+<title>会动的数学｜10 个互动数学实验 · Moving Math</title>
+<meta name="description" content="用傅里叶级数画名字，观察双摆的混沌运动，踩上滑雪板学导数。10 个中英文互动数学实验，每一帧都在浏览器中实时计算。">
+<link rel="canonical" href="https://moving-math.pjstack.dev/zh/">
+<link rel="alternate" hreflang="en" href="https://moving-math.pjstack.dev/">
+<link rel="alternate" hreflang="zh-Hans" href="https://moving-math.pjstack.dev/zh/">
+<link rel="alternate" hreflang="x-default" href="https://moving-math.pjstack.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moving Math">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="会动的数学｜10 个互动数学实验 · Moving Math">
+<meta property="og:description" content="用傅里叶级数画名字，观察双摆的混沌运动，踩上滑雪板学导数。10 个中英文互动数学实验，每一帧都在浏览器中实时计算。">
+<meta property="og:url" content="https://moving-math.pjstack.dev/zh/">
+<meta property="og:image" content="https://moving-math.pjstack.dev/media/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Moving Math">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://moving-math.pjstack.dev/#website",
+      "url": "https://moving-math.pjstack.dev/",
+      "name": "Moving Math",
+      "alternateName": "会动的数学",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "sameAs": "https://github.com/stackloomdev/moving-math"
+    },
+    {
+      "@type": "CollectionPage",
+      "url": "https://moving-math.pjstack.dev/zh/",
+      "name": "会动的数学｜10 个互动数学实验 · Moving Math",
+      "description": "用傅里叶级数画名字，观察双摆的混沌运动，踩上滑雪板学导数。10 个中英文互动数学实验，每一帧都在浏览器中实时计算。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://moving-math.pjstack.dev/#website"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 10,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "圆，写出你的名字",
+            "url": "https://moving-math.pjstack.dev/zh/fourier/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "动一点，全都变",
+            "url": "https://moving-math.pjstack.dev/zh/julia/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "向日葵的 137.5°",
+            "url": "https://moving-math.pjstack.dev/zh/sunflower/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "四维球面的影子",
+            "url": "https://moving-math.pjstack.dev/zh/hopf/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "差之毫厘",
+            "url": "https://moving-math.pjstack.dev/zh/pendulum/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "豹纹是算出来的",
+            "url": "https://moving-math.pjstack.dev/zh/turing/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "走不到边的圆盘",
+            "url": "https://moving-math.pjstack.dev/zh/hyperbolic/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "AI 就是这样下山的",
+            "url": "https://moving-math.pjstack.dev/zh/descent/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "给复数上色",
+            "url": "https://moving-math.pjstack.dev/zh/complex/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "导数就是滑雪板有多斜",
+            "url": "https://moving-math.pjstack.dev/lessons/derivative/zh.html"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<!-- /metadata -->
+<script>
+  // Pick the language before anything is drawn: the last choice, or else the browser's own
+  { let saved; try { saved = localStorage.language } catch {}
+    if (document.documentElement.lang === 'en') document.documentElement.lang = saved || (navigator.language.startsWith('zh') ? 'zh-CN' : 'en') }
+</script>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@900&family=Source+Sans+3:wght@400;700&display=swap">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="floods" aria-hidden="true"></div>
+  <h1><span lang="zh-CN"><span>会动的</span><span>数学</span></span></h1>
+  <div class="sculpture" aria-hidden="true"></div>
+  <nav>
+    <strong>Moving Math</strong>
+    <span>
+      <button type="button" id="motion" hidden><span lang="en">Play</span><span lang="zh-CN">播放动画</span></button>
+      <a href="#use"><span lang="en">How to use it</span><span lang="zh-CN">怎么用</span></a>
+      <a id="language" href="../" hreflang="en" style="text-decoration:none"><span lang="en">中文</span><span lang="zh-CN">English</span></a>
+    </span>
+  </nav>
+  <div class="foot">
+  <div class="lead">
+    <p lang="en">Ten pieces of math you can play with. Every frame is computed live. Nothing here is a video.</p>
+    <p lang="zh-CN">10 个能上手玩的数学动画。全部实时计算，没有一段是视频。</p>
+    <div class="start">
+      <a class="go" href="#wall"><span lang="en">Start playing</span><span lang="zh-CN">开始玩</span></a>
+      <a class="go line" href="https://github.com/stackloomdev/moving-math"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
+    </div>
+  </div>
+  <div class="now">
+    <strong></strong>
+    <span class="formula"></span>
+    <div class="dots" role="group"></div>
+  </div>
+  </div>
+</header>
+
+<main id="wall" class="wall">
+  <article class="tile big" data-demo="fourier" style="--bg:#e8301c;--ink:#ffffff">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="fourier/" aria-label="圆，写出你的名字 · 用傅里叶级数画出你的名字" data-en="Draw your name with a Fourier series" data-zh="用傅里叶级数画出你的名字">圆，写出你的名字</a></h2>
+      <p>输入任何字，一群旋转的圆会把它描出来。</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="julia" style="--bg:#06303a;--ink:#fff1d8">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="julia/" aria-label="动一点，全都变 · 朱利亚集与曼德博集" data-en="Julia sets and the Mandelbrot map" data-zh="朱利亚集与曼德博集">动一点，全都变</a></h2>
+      <p>朱利亚集：挪动一个数，整幅图案跟着重来。</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="sunflower" style="--bg:#14603a;--ink:#ffe98a">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="sunflower/" aria-label="向日葵的 137.5° · 向日葵的黄金角为什么约为 137.5°？" data-en="Why sunflowers turn about 137.5°" data-zh="向日葵的黄金角为什么约为 137.5°？">向日葵的 137.5°</a></h2>
+      <p>角度只偏一点点，整朵花就散开了。</p>
+    </div>
+  </article>
+  <article class="tile tall" data-demo="hopf" style="--bg:#1b0d38;--ink:#ffffff">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="hopf/" aria-label="四维球面的影子 · 霍普夫纤维化与相扣的圆环" data-en="Linked circles in the Hopf fibration" data-zh="霍普夫纤维化与相扣的圆环">四维球面的影子</a></h2>
+      <p>无数个圆两两相扣，却从不相碰。</p>
+    </div>
+  </article>
+  <article class="tile big" data-demo="pendulum" style="--bg:#ffffff;--ink:#17122b">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="pendulum/" aria-label="差之毫厘 · 双摆为什么会出现混沌？" data-en="Double pendulums and chaos" data-zh="双摆为什么会出现混沌？">差之毫厘</a></h2>
+      <p>几千个双摆同时松手，起点几乎一模一样。</p>
+    </div>
+  </article>
+  <article class="tile wide" data-demo="turing" style="--bg:#ffc800;--ink:#1d1208">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="turing/" aria-label="豹纹是算出来的 · 反应扩散与图灵斑图" data-en="Reaction–diffusion and Turing patterns" data-zh="反应扩散与图灵斑图">豹纹是算出来的</a></h2>
+      <p>两种物质边扩散边反应，花纹自己长出来。</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="hyperbolic" style="--bg:#0b2230;--ink:#fff4e2">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="hyperbolic/" aria-label="走不到边的圆盘 · 庞加莱圆盘里的双曲平铺" data-en="Hyperbolic tilings in the Poincaré disk" data-zh="庞加莱圆盘里的双曲平铺">走不到边的圆盘</a></h2>
+      <p>每一块都一样大，只是越远看着越小。</p>
+    </div>
+  </article>
+  <article class="tile big" data-demo="descent" style="--bg:#ffd9ec;--ink:#1c1147">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="descent/" aria-label="AI 就是这样下山的 · 梯度下降、动量法与 Adam" data-en="Gradient descent, momentum and Adam" data-zh="梯度下降、动量法与 Adam">AI 就是这样下山的</a></h2>
+      <p>训练模型，就是在一片地形上找最低点。</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="complex" style="--bg:#23105c;--ink:#ffffff">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="complex/" aria-label="给复数上色 · 复函数着色中的零点与极点" data-en="Complex functions and domain coloring" data-zh="复函数着色中的零点与极点">给复数上色</a></h2>
+      <p>拖动黑白圆点，颜色会绕着它们转。</p>
+    </div>
+  </article>
+  <article class="tile" data-demo="derivative" style="--bg:#ffffff;--ink:#1d1038">
+    <div class="view"></div>
+    <div class="cap">
+      <h2><a href="../lessons/derivative/zh.html" aria-label="导数就是滑雪板有多斜 · 导数是什么？用滑雪板理解切线斜率" data-en="Derivatives and tangent slopes on a snowboard" data-zh="导数是什么？用滑雪板理解切线斜率">导数就是滑雪板有多斜</a></h2>
+      <p>一堂六步的小课，边玩边猜。</p>
+    </div>
+  </article>
+</main>
+
+<section id="use" class="use">
+  <div class="words">
+    <h2><span lang="en">Put one on your own page</span><span lang="zh-CN">放进你自己的网页</span></h2>
+    <p lang="en">Each animation is a single file. There is nothing to build and no framework to learn. Drag the numbers in the code and watch the flower.</p>
+    <p lang="zh-CN">一个文件就是一个动画，不用打包，也不挑框架。左右拖动代码里的数字，看右边的花跟着变。</p>
+    <pre><code>import { play } from './lib/play.js'
+import { sunflower } from './demos/sunflower.js'
+
+play(sunflower, document.querySelector('#flower'), {
+  angle: <span data-scrub="angle" data-min="120" data-max="150" data-step="0.05" data-digits="2">137.51</span>,
+  seeds: <span data-scrub="seeds" data-min="60" data-max="2400" data-step="10" data-digits="0">900</span>,
+  petals: <span data-scrub="petals" data-min="0" data-max="144" data-step="1" data-digits="0">55</span>,
+})</code></pre>
+  </div>
+  <div class="live" id="flower"></div>
+</section>
+
+<footer>
+  <a class="go" href="https://github.com/stackloomdev/moving-math"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span lang="en">Star it on GitHub</span><span lang="zh-CN">去 GitHub 点个 star</span></a>
+  <p lang="en">Drawn frame by frame with WebGL2 and Canvas. Formulas set in KaTeX.</p>
+  <p lang="zh-CN">画面由 WebGL2 和 Canvas 逐帧画出来，公式用 KaTeX 排版。</p>
+</footer>
+
+<dialog id="player" aria-labelledby="player-title">
+  <div class="view"></div>
+  <section class="about">
+    <h2 id="player-title"></h2>
+    <p class="text"></p>
+    <div class="formula"></div>
+    <form class="controls"></form>
+    <p class="hint"></p>
+    <div class="turn"><a data-go="-1"></a><a data-go="1"></a></div>
+  </section>
+  <button type="button" class="close">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+  </button>
+</dialog>
+
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script type="module" src="../site.js"></script>
+<script>
+  // Counts visits on the official site, without cookies. Copies hosted anywhere else never load it
+  if (location.hostname === 'moving-math.pjstack.dev') {
+    const counter = document.createElement('script')
+    counter.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+    counter.dataset.cfBeacon = JSON.stringify({ token: '302c43e03d034d22b6f07ec1f4f0b200', spa: false })
+    document.body.append(counter)
+  }
+</script>
+</body>
+</html>

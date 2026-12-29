@@ -2,7 +2,11 @@ import { demos } from './demos/index.js'
 import { sculpture, shapes } from './demos/sculpture.js'
 import { sunflower } from './demos/sunflower.js'
 import { messages, motion, play } from './lib/play.js'
+import { homes, pathFor } from './seo/paths.js'
 
+const topic = document.body.dataset.topic
+const siteURL = path => new URL(path || '.', import.meta.url)
+const plainClick = e => !e.defaultPrevented && !e.button && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey
 const $ = (selector, root = document) => root.querySelector(selector)
 const make = (tag, props = {}, ...children) => {
   const el = Object.assign(document.createElement(tag), props)
@@ -19,21 +23,64 @@ const labels = []
 /** Run now, and again whenever the language changes */
 const label = action => { labels.push(action); action() }
 
-$('#language').onclick = () => {
-  document.documentElement.lang = language() === 'zh' ? 'en' : 'zh-CN'
-  try { localStorage.language = document.documentElement.lang } catch { /* private window: just don't remember */ }
-  labels.forEach(action => action())
+if (!topic) {
+  const toggle = $('#language')
+  toggle.onclick = e => {
+    if (!plainClick(e)) return
+    e.preventDefault()
+    document.documentElement.lang = language() === 'zh' ? 'en' : 'zh-CN'
+    try { localStorage.language = document.documentElement.lang } catch { /* private window: just don't remember */ }
+    labels.forEach(action => action())
+  }
+  toggle.onkeydown = e => {
+    if (e.key === ' ') { e.preventDefault(); if (!e.repeat) toggle.click() }
+  }
 }
 label(() => {
-  document.title = say({ en: 'Moving Math', zh: '会动的数学' })
   messages.broken = say({ en: 'This device can’t draw this one', zh: '这台设备画不了这个动画' })
+  if (topic) return
+  const home = homes[language()]
+  const other = language() === 'zh' ? homes.en : homes.zh
+  const url = siteURL(home.path)
+  const canonical = $(`link[hreflang="${home.hreflang}"]`).href
+  const heading = $('.hero h1 > span')
+  if (heading.lang !== home.lang) {
+    heading.lang = home.lang
+    heading.replaceChildren(make('span', {}, home.heading[0]), language() === 'en' ? ' ' : '', make('span', {}, home.heading[1]))
+  }
+  // Keep the running scenes and the current fragment when switching languages.
+  if (location.pathname !== url.pathname && location.origin === url.origin) {
+    history.replaceState(history.state, '', url.pathname + location.search + location.hash)
+  }
+  $('#language').href = siteURL(other.path)
+  $('#language').hreflang = other.hreflang
+  document.title = home.title
+  $('meta[name=description]').content = home.description
+  $('link[rel=canonical]').href = canonical
+  $('meta[property="og:title"]').content = home.title
+  $('meta[property="og:description"]').content = home.description
+  $('meta[property="og:url"]').content = canonical
+  $('meta[property="og:locale"]').content = home.locale
+  $('meta[property="og:locale:alternate"]').content = other.locale
+  const schema = $('script[type="application/ld+json"]')
+  const data = JSON.parse(schema.textContent)
+  const collection = data['@graph'].find(node => node['@type'] === 'CollectionPage')
+  if (collection.inLanguage !== home.lang) {
+    Object.assign(collection, { name: home.title, description: home.description, inLanguage: home.lang, url: canonical })
+    collection.mainEntity.itemListElement = demos.map((d, i) => ({
+      '@type': 'ListItem', position: i + 1, name: say(d.title),
+      url: new URL(pathFor(d, language()), data['@graph'][0].url).href,
+    }))
+    collection.mainEntity.numberOfItems = demos.length
+    schema.textContent = JSON.stringify(data)
+  }
   $('#wall').ariaLabel = say({ en: 'All animations', zh: '全部动画' })
   $('.dots').ariaLabel = say({ en: 'Choose a shape', zh: '切换雕塑' })
   $('.close').ariaLabel = say({ en: 'Close', zh: '关闭' })
 })
 
 /* ---- Front page ---- */
-{
+if (!topic) {
   const hero = $('.hero')
   const dots = $('.dots')
   const floods = $('.floods')
@@ -74,20 +121,37 @@ const later = (action, wait = 350) => {
   return () => { clearTimeout(timer); timer = setTimeout(action, wait) }
 }
 
-for (const d of demos) {
-  d.view = make('div', { className: 'view', onclick: () => { location.hash = d.id } })
-  d.run = play(d.scene, d.view, { ...d.options?.[language()], drag: false })
-  const link = make('a', { href: `#${d.id}` })
-  const line = make('p')
-  const cap = make('div', { className: 'cap' }, make('h2', {}, link), line)
-  const tile = make('article', { className: `tile ${d.size ?? ''}` }, d.view, cap)
+function mountTile(d) {
+  // Enhance the permanent links in the HTML. A new tab or a no-JS visit opens the lesson.
+  let tile = $(`#wall [data-demo="${CSS.escape(d.id)}"]`)
+  // Keep new demos playable in development before their static pages are generated.
+  if (!tile) {
+    const caption = make('div', { className: 'cap' }, make('h2', {}, make('a')), make('p'))
+    tile = make('article', {}, make('div', { className: 'view' }), caption)
+    $('#wall').append(tile)
+  }
+  tile.className = `tile ${d.size ?? ''}`
   tile.style.setProperty('--bg', d.bg)
   tile.style.setProperty('--ink', d.ink)
-  $('#wall').append(tile)
+  const cap = $('.cap', tile)
+  const link = $('a', cap)
+  const line = $('p', cap)
+  d.view = $('.view', tile)
+  d.view.onclick = () => { location.hash = d.id }
+  link.onclick = e => {
+    if (!plainClick(e)) return
+    e.preventDefault()
+    location.hash = d.id
+  }
+  d.run = play(d.scene, d.view, { ...d.options?.[language()], drag: false })
   let shown = language()
   label(() => {
+    const name = link.dataset[language()]
+    link.href = name ? siteURL(pathFor(d, language())) : `#${d.id}`
     link.textContent = say(d.title)
+    link.ariaLabel = name ? say(d.title) + ' · ' + name : say(d.title)
     line.textContent = say(d.line)
+    d.run.canvas.ariaLabel = link.ariaLabel
     if (d.options && !d.edited && shown !== language()) d.run.set(d.options[language()])
     shown = language()
   })
@@ -99,6 +163,7 @@ for (const d of demos) {
     cap.append(make('form', { onsubmit: e => e.preventDefault() }, input))
   }
 }
+if (!topic) demos.forEach(mountTile)
 
 function write(d, patch) {
   if (!patch.words[0]) return
@@ -158,16 +223,19 @@ function fill(d) {
   player.style.setProperty('--bg', d.bg)
   player.style.setProperty('--ink', d.ink)
   player.classList.toggle('solo', !!d.page)
-  $('#player-title').textContent = say(d.title)
-  $('.text', player).textContent = say(d.text)
-  formula($('.formula', player), d.tex)
+  if (!topic) {
+    $('#player-title').textContent = say(d.title)
+    $('.text', player).textContent = say(d.text)
+  }
+  const equation = $('.formula', player)
+  formula(equation, equation.dataset.tex ?? d.tex)
   $('.controls', player).replaceChildren(...(d.controls ?? []).map(c => controls[c.type](c, d)))
   $('.hint', player).textContent = say(d.hint)
   const at = demos.indexOf(d)
   for (const a of player.querySelectorAll('[data-go]')) {
     const other = demos[(at + +a.dataset.go + demos.length) % demos.length]
     const next = +a.dataset.go > 0
-    a.href = `#${other.id}`
+    a.href = topic ? siteURL(pathFor(other, language())) : `#${other.id}`
     a.textContent = next ? `${say(other.title)} →` : '←'
     a.ariaLabel = (next ? say({ en: 'Next: ', zh: '下一个：' }) : say({ en: 'Previous: ', zh: '上一个：' })) + say(other.title)
   }
@@ -195,7 +263,7 @@ function show(d) {
     if (d) {
       fill(d)
       if (!player.open) player.showModal()
-      if (d.page) stage.replaceChildren(make('iframe', { src: say(d.page), title: say(d.title) }))
+      if (d.page) stage.replaceChildren(make('iframe', { src: siteURL(pathFor(d, language())), title: say(d.title) }))
       else {
         d.run.drag(true)
         d.run.move(stage)
@@ -212,19 +280,28 @@ function show(d) {
 }
 
 const route = () => show(demos.find(d => `#${d.id}` === location.hash) ?? null)
-addEventListener('hashchange', route)
 const leave = () => { location.hash = 'all' } // nothing is called "all", so the page stays where it is
-$('.close', player).onclick = leave
-player.addEventListener('cancel', e => { e.preventDefault(); leave() })
-player.addEventListener('keydown', e => {
+if (topic) {
+  const d = demos.find(d => d.id === topic)
+  d.run = play(d.scene, stage, d.options?.[language()])
+  d.run.canvas.setAttribute('aria-labelledby', 'player-title')
+  fill(d)
+} else {
+  addEventListener('hashchange', route)
+  $('.close', player).onclick = leave
+  player.addEventListener('cancel', e => { e.preventDefault(); leave() })
+  if (location.hash) route()
+}
+const keys = topic ? document : player
+keys.addEventListener('keydown', e => {
+  if (topic && e.key === 'Escape') $('.close', player).click()
   if (e.target.matches('input')) return
   if (e.key === 'ArrowRight') $('[data-go="1"]', player).click()
   if (e.key === 'ArrowLeft') $('[data-go="-1"]', player).click()
 })
-if (location.hash) route()
 
 /* ---- Numbers you can drag inside the code ---- */
-{
+if (!topic) {
   const values = {}
   const spans = [...document.querySelectorAll('[data-scrub]')]
   for (const el of spans) values[el.dataset.scrub] = +el.textContent

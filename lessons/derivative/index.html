@@ -3,8 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Derivatives on a snowboard</title>
-<meta name="description" content="A six-step interactive lesson: drag a snowboarder, guess, zoom in 1000 times, and see what a derivative is.">
+<!-- metadata -->
+<title>Derivatives and tangent slopes on a snowboard | Moving Math</title>
+<meta name="description" content="Ride a snowboard and move a flag to see how secant slopes approach a derivative. Try six interactive steps, then test what happens at a sharp corner.">
+<link rel="canonical" href="https://moving-math.pjstack.dev/lessons/derivative/">
+<link rel="alternate" hreflang="en" href="https://moving-math.pjstack.dev/lessons/derivative/">
+<link rel="alternate" hreflang="zh-Hans" href="https://moving-math.pjstack.dev/lessons/derivative/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://moving-math.pjstack.dev/lessons/derivative/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moving Math">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Derivatives and tangent slopes on a snowboard | Moving Math">
+<meta property="og:description" content="Ride a snowboard and move a flag to see how secant slopes approach a derivative. Try six interactive steps, then test what happens at a sharp corner.">
+<meta property="og:url" content="https://moving-math.pjstack.dev/lessons/derivative/">
+<meta property="og:image" content="https://moving-math.pjstack.dev/media/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Moving Math">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "WebPage",
+        "LearningResource"
+      ],
+      "url": "https://moving-math.pjstack.dev/lessons/derivative/",
+      "name": "A derivative is how tilted the snowboard is",
+      "description": "Ride a snowboard and move a flag to see how secant slopes approach a derivative. Try six interactive steps, then test what happens at a sharp corner.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://moving-math.pjstack.dev/#website"
+      },
+      "learningResourceType": "Interactive lesson",
+      "teaches": "Derivatives and tangent slopes on a snowboard",
+      "citation": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"
+    }
+  ]
+}
+</script>
+<!-- /metadata -->
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../media/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../media/apple-touch-icon.png">
@@ -14,7 +55,16 @@
 <link rel="stylesheet" href="dist/app.css">
 </head>
 <body>
-<div id="root"><main class="boot"><h1>A derivative is how tilted the snowboard is</h1></main></div>
+<div id="root"><main class="boot">
+  <h1>A derivative is how tilted the snowboard is</h1>
+  <p>Where a function is differentiable, its derivative is the slope of the tangent to its graph. On a hill shaped like y = x², put the rider at x = 1 and a flag at 1 + h.</p>
+  <details>
+    <summary>Why is the derivative of x² at x = 1 equal to 2?</summary>
+    <p>For h ≠ 0, the slope of the rope is ((1 + h)² − 1) / h = 2 + h. In step three, h shrinks from 1 to 0.001 and the slope falls from 3 to 2.001. The limit is 2. At the corner of y = |x| the slopes from the left and right are −1 and 1, so there is no derivative there.</p>
+    <a href="https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative">OpenStax · Calculus</a>
+  </details>
+  <nav><a href="zh.html" hreflang="zh-Hans">中文</a> · <a href="../../#wall">All animations</a></nav>
+</main></div>
 <script src="dist/app.js"></script>
 </body>
 </html>

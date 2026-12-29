@@ -3,8 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>导数互动讲解</title>
-<meta name="description" content="六步互动小课：拖动滑雪的人，先猜再看，放大一千倍，看懂导数是什么。">
+<!-- metadata -->
+<title>导数是什么？用滑雪板理解切线斜率 | Moving Math</title>
+<meta name="description" content="拖动滑雪者和旗子，看割线如何靠近切线。用六步互动课算出 x² 在 x = 1 处的导数，再试试绝对值函数的尖角。">
+<link rel="canonical" href="https://moving-math.pjstack.dev/lessons/derivative/zh.html">
+<link rel="alternate" hreflang="en" href="https://moving-math.pjstack.dev/lessons/derivative/">
+<link rel="alternate" hreflang="zh-Hans" href="https://moving-math.pjstack.dev/lessons/derivative/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://moving-math.pjstack.dev/lessons/derivative/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moving Math">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="导数是什么？用滑雪板理解切线斜率 | Moving Math">
+<meta property="og:description" content="拖动滑雪者和旗子，看割线如何靠近切线。用六步互动课算出 x² 在 x = 1 处的导数，再试试绝对值函数的尖角。">
+<meta property="og:url" content="https://moving-math.pjstack.dev/lessons/derivative/zh.html">
+<meta property="og:image" content="https://moving-math.pjstack.dev/media/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Moving Math">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "WebPage",
+        "LearningResource"
+      ],
+      "url": "https://moving-math.pjstack.dev/lessons/derivative/zh.html",
+      "name": "导数，就是滑雪板有多斜",
+      "description": "拖动滑雪者和旗子，看割线如何靠近切线。用六步互动课算出 x² 在 x = 1 处的导数，再试试绝对值函数的尖角。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://moving-math.pjstack.dev/#website"
+      },
+      "learningResourceType": "互动课程",
+      "teaches": "导数是什么？用滑雪板理解切线斜率",
+      "citation": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"
+    }
+  ]
+}
+</script>
+<!-- /metadata -->
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../media/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../media/apple-touch-icon.png">
@@ -14,7 +55,16 @@
 <link rel="stylesheet" href="dist/app.css">
 </head>
 <body>
-<div id="root"><main class="boot"><h1>导数，就是滑雪板有多斜</h1></main></div>
+<div id="root"><main class="boot">
+  <h1>导数，就是滑雪板有多斜</h1>
+  <p>函数在一点可导时，导数就是曲线在这里的切线斜率。在 y = x² 的雪坡上，滑雪者站在 x = 1 处，把旗子插在 1 + h 处。</p>
+  <details>
+    <summary>为什么 x² 在 x = 1 处的导数是 2？</summary>
+    <p>当 h ≠ 0，绳子的斜率为 ((1 + h)² − 1) / h = 2 + h。第三步中，h 从 1 缩小到 0.001，斜率从 3 变成 2.001。令 h 趋近于 0，斜率趋近于 2。换成 y = |x|，原点处左右斜率分别是 −1 和 1，因此这里没有导数。</p>
+    <a href="https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative">OpenStax · Calculus</a>
+  </details>
+  <nav><a href="./" hreflang="en">English</a> · <a href="../../zh/#wall">全部动画</a></nav>
+</main></div>
 <script src="dist/app.js"></script>
 </body>
 </html>
