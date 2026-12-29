@@ -36,6 +36,7 @@ void main(){ gl_Position=vec4(a_p.xy*u_scale+u_shift,0.,1.); gl_PointSize=u_size
 
 const G = 9.8
 const CYCLE = 14
+const FADE = 0.25
 /** Equations of motion. s holds: upper angle, lower angle, upper speed, lower speed */
 export function accelerate(s, i, out) {
   const [a, b, va, vb] = [s[i], s[i + 1], s[i + 2], s[i + 3]]
@@ -63,12 +64,13 @@ export const pendulum = {
     const [meshBuffer, fanBuffer] = [gl.createBuffer(), gl.createBuffer()]
     let age = 0
 
-    function restart() {
+    /** Back to the start. It fades in, except while someone sets the start by hand: then it has to stay in sight */
+    function restart(byHand = false) {
       for (let i = 0; i < count; i++) {
         const off = (i / count - 0.5) * state.spread
         s.set([state.angle + off, state.angle + 0.55 + off, 0, 0], i * 4)
       }
-      age = 0
+      age = byHand ? FADE : 0
     }
     restart()
 
@@ -95,12 +97,12 @@ export const pendulum = {
 
     return {
       restart,
-      set: patch => { if (patch.spread || patch.angle) restart() },
+      set: patch => { if (patch.spread || patch.angle) restart(true) },
       frame(dt) {
         const center = [view.w / 2, view.h * 0.47]
         if (pointer.down) { // drag to choose the starting angle, let go to start
           state.angle = Math.atan2(pointer.x - center[0], pointer.y - center[1])
-          restart()
+          restart(true)
         } else {
           age += dt
           for (let k = 0; k < 2; k++) step((dt * (age < 2.5 ? 0.95 : 0.6)) / 2)
@@ -131,7 +133,7 @@ export const pendulum = {
         const common = {
           u_scale: [(unit / view.w) * 2, (unit / view.h) * 2],
           u_shift: [0, 1 - (center[1] / view.h) * 2],
-          u_fade: Math.min(1, age * 4) * Math.min(1, Math.max(0, (CYCLE - age) / 1.4)),
+          u_fade: Math.min(1, age / FADE) * Math.min(1, Math.max(0, (CYCLE - age) / 1.4)),
         }
         gl.viewport(0, 0, canvas.width, canvas.height)
         gl.clearColor(1, 1, 1, 1)
