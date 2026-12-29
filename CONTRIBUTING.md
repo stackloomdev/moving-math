@@ -10,7 +10,7 @@ There are three good ways to help:
 
 ## Add a demo
 
-Before you start, [open an issue](https://github.com/stackloomdev/moving-math/issues/new) with your idea, so nobody else begins the same one. The [README](README.md#contribute) lists a few that nobody has taken.
+Before you start, say what you are making, so nobody else begins the same one. Leave a comment on one of the [ideas waiting for someone](https://github.com/stackloomdev/moving-math/labels/help%20wanted), or [open an issue](https://github.com/stackloomdev/moving-math/issues/new) with your own. The ones marked `good first issue` are the easiest to begin with.
 
 ### 1. Get the site running
 

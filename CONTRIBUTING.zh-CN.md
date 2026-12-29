@@ -10,7 +10,7 @@
 
 ## 加一个动画
 
-动手之前，先[开一个 issue](https://github.com/stackloomdev/moving-math/issues/new) 说说你的点子，免得和别人做重了。[README](README.zh-CN.md#参与贡献) 里列了几个还没人做的。
+动手之前，先说一声你要做什么，免得和别人做重了。可以在[等人认领的点子](https://github.com/stackloomdev/moving-math/labels/help%20wanted)里挑一个留言，也可以[开一个 issue](https://github.com/stackloomdev/moving-math/issues/new) 说说你自己的点子。标了 `good first issue` 的最容易上手。
 
 ### 1. 把网站跑起来
 

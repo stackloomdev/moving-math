@@ -166,7 +166,7 @@ node test.mjs    # 检查数学对不对：双摆的能量守不守恒，圆能�
 
 ## 参与贡献
 
-**非常欢迎投稿新动画。** 最好的那种，是让人先停下来看，看完才发现是数学。还没人做的点子：高尔顿板、彭罗斯拼图、肥皂膜、黎曼 ζ 函数、沃罗诺伊图、热量在金属里扩散。
+**非常欢迎投稿新动画。** 最好的那种，是让人先停下来看，看完才发现是数学。可以从这些点子里挑一个：[高尔顿板](https://github.com/stackloomdev/moving-math/issues/6)、[沃罗诺伊图](https://github.com/stackloomdev/moving-math/issues/5)、[热量在金属里扩散](https://github.com/stackloomdev/moving-math/issues/4)、[彭罗斯拼图](https://github.com/stackloomdev/moving-math/issues/3)、[黎曼 ζ 函数](https://github.com/stackloomdev/moving-math/issues/2)、[肥皂膜](https://github.com/stackloomdev/moving-math/issues/1)。
 
 从新建文件到放上官网，每一步都写在[贡献指南](CONTRIBUTING.zh-CN.md)里。发现哪里坏了，或者哪段讲得不清楚，欢迎[开一个 issue](https://github.com/stackloomdev/moving-math/issues/new)。
 

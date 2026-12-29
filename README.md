@@ -166,7 +166,7 @@ You need Node 22 or newer, and nothing else. The one exception is the derivative
 
 ## Contribute
 
-**New demos are very welcome.** The best ones make people stop scrolling before they notice it is math. Some ideas nobody has taken yet: the Galton board, Penrose tilings, soap films, the Riemann zeta function, Voronoi cells, heat spreading through metal.
+**New demos are very welcome.** The best ones make people stop scrolling before they notice it is math. Some ideas to start from: [the Galton board](https://github.com/stackloomdev/moving-math/issues/6), [Voronoi cells](https://github.com/stackloomdev/moving-math/issues/5), [heat spreading through metal](https://github.com/stackloomdev/moving-math/issues/4), [Penrose tiling](https://github.com/stackloomdev/moving-math/issues/3), [the Riemann zeta function](https://github.com/stackloomdev/moving-math/issues/2), [soap films](https://github.com/stackloomdev/moving-math/issues/1).
 
 [CONTRIBUTING.md](CONTRIBUTING.md) takes you from an empty file to a demo on the site. If something is broken or hard to follow, [open an issue](https://github.com/stackloomdev/moving-math/issues/new).
 
