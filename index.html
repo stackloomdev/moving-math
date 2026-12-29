@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving Math</title>
+<meta name="description" content="Ten pieces of math you can play with. Every frame is computed live in your browser.">
+<meta property="og:title" content="Moving Math">
+<meta property="og:description" content="Ten pieces of math you can play with. Every frame is computed live in your browser.">
+<meta property="og:image" content="https://stackloomdev.github.io/moving-math/media/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Pick the language before anything is drawn: the last choice, or else the browser's own
+  { let saved; try { saved = localStorage.language } catch {}
+    document.documentElement.lang = saved || (navigator.language.startsWith('zh') ? 'zh-CN' : 'en') }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@900&family=Source+Sans+3:wght@400;700&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="floods" aria-hidden="true"></div>
+  <h1>
+    <span lang="en"><span>Moving</span> <span>Math</span></span>
+    <span lang="zh-CN"><span>会动的</span><span>数学</span></span>
+  </h1>
+  <div class="sculpture" aria-hidden="true"></div>
+  <nav>
+    <strong>Moving Math</strong>
+    <span>
+      <button type="button" id="motion" hidden><span lang="en">Play</span><span lang="zh-CN">播放动画</span></button>
+      <a href="#use"><span lang="en">How to use it</span><span lang="zh-CN">怎么用</span></a>
+      <button type="button" id="language"><span lang="en">中文</span><span lang="zh-CN">English</span></button>
+    </span>
+  </nav>
+  <div class="foot">
+  <div class="lead">
+    <p lang="en">Ten pieces of math you can play with. Every frame is computed live. Nothing here is a video.</p>
+    <p lang="zh-CN">10 个能上手玩的数学动画。全部实时计算，没有一段是视频。</p>
+    <a class="go" href="#wall"><span lang="en">Start playing</span><span lang="zh-CN">开始玩</span></a>
+  </div>
+  <div class="now">
+    <strong></strong>
+    <span class="formula"></span>
+    <div class="dots" role="group"></div>
+  </div>
+  </div>
+</header>
+
+<main id="wall" class="wall"></main>
+
+<section id="use" class="use">
+  <div class="words">
+    <h2><span lang="en">Put one on your own page</span><span lang="zh-CN">放进你自己的网页</span></h2>
+    <p lang="en">Each animation is a single file. There is nothing to build and no framework to learn. Drag the numbers in the code and watch the flower.</p>
+    <p lang="zh-CN">一个文件就是一个动画，不用打包，也不挑框架。左右拖动代码里的数字，看右边的花跟着变。</p>
+    <pre><code>import { play } from './lib/play.js'
+import { sunflower } from './demos/sunflower.js'
+
+play(sunflower, document.querySelector('#flower'), {
+  angle: <span data-scrub="angle" data-min="120" data-max="150" data-step="0.05" data-digits="2">137.51</span>,
+  seeds: <span data-scrub="seeds" data-min="60" data-max="2400" data-step="10" data-digits="0">900</span>,
+  petals: <span data-scrub="petals" data-min="0" data-max="144" data-step="1" data-digits="0">55</span>,
+})</code></pre>
+  </div>
+  <div class="live" id="flower"></div>
+</section>
+
+<footer>
+  <strong>Moving Math</strong>
+  <p lang="en">Drawn frame by frame with WebGL2 and Canvas. Formulas set in KaTeX.</p>
+  <p lang="zh-CN">画面由 WebGL2 和 Canvas 逐帧画出来，公式用 KaTeX 排版。</p>
+</footer>
+
+<dialog id="player" aria-labelledby="player-title">
+  <div class="view"></div>
+  <section class="about">
+    <h2 id="player-title"></h2>
+    <p class="text"></p>
+    <div class="formula"></div>
+    <form class="controls"></form>
+    <p class="hint"></p>
+    <div class="turn"><a data-go="-1"></a><a data-go="1"></a></div>
+  </section>
+  <button type="button" class="close">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+  </button>
+</dialog>
+
+<script defer src="vendor/katex/katex.min.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
