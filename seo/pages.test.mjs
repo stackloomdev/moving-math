@@ -26,6 +26,18 @@ test('the checked-in search pages match the catalog and metadata', () => {
 const versions = html => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)]
   .map(([, lang, href]) => [lang, href])
 
+test('homepage URLs define the initial language and link to the other language', () => {
+  for (const [path, lang, alternate] of [['', 'en', 'zh-Hans'], ['zh/', 'zh-CN', 'en']]) {
+    const url = origin + path
+    const html = pages.get(url)
+    assert.ok(html.includes(`<html lang="${lang}">`))
+    assert.doesNotMatch(html.split('</head>')[0], /navigator\.language|localStorage\.language/)
+    const [, href, target] = html.match(/id="language" href="([^"]+)" hreflang="([^"]+)"/)
+    assert.equal(target, alternate)
+    assert.equal(new URL(href, url).href, Object.fromEntries(versions(html))[alternate])
+  }
+})
+
 test('each canonical page names itself, its translations and its actual teaching content', () => {
   const titles = new Set(), descriptions = new Set()
   for (const [url, html] of pages) {

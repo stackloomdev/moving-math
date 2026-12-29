@@ -28,30 +28,27 @@ if (!topic) {
   toggle.onclick = e => {
     if (!plainClick(e)) return
     e.preventDefault()
-    document.documentElement.lang = language() === 'zh' ? 'en' : 'zh-CN'
-    try { localStorage.language = document.documentElement.lang } catch { /* private window: just don't remember */ }
-    labels.forEach(action => action())
+    // Only an explicit language switch changes the URL. Keep the scenes and fragment.
+    history.replaceState(history.state, '', toggle.pathname + location.search + location.hash)
+    syncHomeLanguage()
   }
   toggle.onkeydown = e => {
     if (e.key === ' ') { e.preventDefault(); if (!e.repeat) toggle.click() }
   }
+  addEventListener('popstate', syncHomeLanguage)
 }
-label(() => {
-  messages.broken = say({ en: 'This device can’t draw this one', zh: '这台设备画不了这个动画' })
-  if (topic) return
-  const home = homes[language()]
-  const other = language() === 'zh' ? homes.en : homes.zh
-  const url = siteURL(home.path)
+
+// Each HTML document already has the correct language and metadata on first load.
+function syncHomeLanguage() {
+  const path = location.pathname.replace(/\/index\.html$/, '/')
+  const home = path === siteURL(homes.zh.path).pathname ? homes.zh : homes.en
+  if (document.documentElement.lang === home.lang) return
+  document.documentElement.lang = home.lang
+  const other = home === homes.zh ? homes.en : homes.zh
   const canonical = $(`link[hreflang="${home.hreflang}"]`).href
   const heading = $('.hero h1 > span')
-  if (heading.lang !== home.lang) {
-    heading.lang = home.lang
-    heading.replaceChildren(make('span', {}, home.heading[0]), language() === 'en' ? ' ' : '', make('span', {}, home.heading[1]))
-  }
-  // Keep the running scenes and the current fragment when switching languages.
-  if (location.pathname !== url.pathname && location.origin === url.origin) {
-    history.replaceState(history.state, '', url.pathname + location.search + location.hash)
-  }
+  heading.lang = home.lang
+  heading.replaceChildren(make('span', {}, home.heading[0]), language() === 'en' ? ' ' : '', make('span', {}, home.heading[1]))
   $('#language').href = siteURL(other.path)
   $('#language').hreflang = other.hreflang
   document.title = home.title
@@ -74,6 +71,12 @@ label(() => {
     collection.mainEntity.numberOfItems = demos.length
     schema.textContent = JSON.stringify(data)
   }
+  labels.forEach(action => action())
+}
+
+label(() => {
+  messages.broken = say({ en: 'This device can’t draw this one', zh: '这台设备画不了这个动画' })
+  if (topic) return
   $('#wall').ariaLabel = say({ en: 'All animations', zh: '全部动画' })
   $('.dots').ariaLabel = say({ en: 'Choose a shape', zh: '切换雕塑' })
   $('.close').ariaLabel = say({ en: 'Close', zh: '关闭' })

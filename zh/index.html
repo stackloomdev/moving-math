@@ -118,11 +118,6 @@
 }
 </script>
 <!-- /metadata -->
-<script>
-  // Pick the language before anything is drawn: the last choice, or else the browser's own
-  { let saved; try { saved = localStorage.language } catch {}
-    if (document.documentElement.lang === 'en') document.documentElement.lang = saved || (navigator.language.startsWith('zh') ? 'zh-CN' : 'en') }
-</script>
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../media/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../media/apple-touch-icon.png">
