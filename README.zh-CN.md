@@ -108,7 +108,7 @@
 | `sunflower` | `angle`、`seeds`、`petals`、`label`、`ground` |
 | `complex` | 拖动圆点 |
 | `turing` | `recipe`（`leopard`、`maze`、`coral`、`spots`、`holes`）、`ground`、`ink` |
-| `hyperbolic` | `tiling` （比如 `'7,3'` 或 `'5,4'`）, `colors` |
+| `hyperbolic` | `tiling` （比如 `'7,3'` 或 `'5,4'`）、`colors` |
 
 <details>
 <summary><b>在 React 里用</b></summary>
@@ -155,10 +155,6 @@ export const lissajous = {
 
 其余的交给 `play`：高清显示、尺寸变化、动画循环、滚出屏幕时暂停，用户关掉了动态效果时也会停住。加上 `heavy: true`，机器慢时还会自动降低清晰度。想用 WebGL，[`lib/gl.js`](lib/gl.js) 里有着色器、渐变色和 3D 镜头的小工具。
 
-想放到官网上，就在 [`demos/index.js`](demos/index.js) 里加一条，写好标题和一两句介绍，要让好奇的十二岁孩子也看得懂。
-
-**非常欢迎投稿新动画。** 最好的那种，是让人先停下来看，看完才发现是数学。还没人做的点子：高尔顿板、彭罗斯拼图、肥皂膜、黎曼 ζ 函数、沃罗诺伊图、热量在金属里扩散。
-
 ## 在本地运行
 
 ```sh
@@ -167,6 +163,12 @@ node test.mjs    # 检查数学对不对：双摆的能量守不守恒，圆能�
 ```
 
 只需要 Node 22 或更新的版本。唯一的例外是 [`lessons/derivative`](lessons/derivative) 里的导数课，它用 React 和 [Mafs](https://mafs.dev) 写成。要改它，先在那个文件夹里运行 `npm install`，再运行 `node build.mjs`。
+
+## 参与贡献
+
+**非常欢迎投稿新动画。** 最好的那种，是让人先停下来看，看完才发现是数学。还没人做的点子：高尔顿板、彭罗斯拼图、肥皂膜、黎曼 ζ 函数、沃罗诺伊图、热量在金属里扩散。
+
+从新建文件到放上官网，每一步都写在[贡献指南](CONTRIBUTING.zh-CN.md)里。发现哪里坏了，或者哪段讲得不清楚，欢迎[开一个 issue](https://github.com/stackloomdev/moving-math/issues/new)。
 
 ## 许可证
 

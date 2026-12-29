@@ -155,10 +155,6 @@ export const lissajous = {
 
 `play` handles the rest: sharp pixels, resizing, the frame loop, pausing when scrolled out of view, and holding still for people who turned animations off. Mark a demo `heavy: true` and it also lowers the resolution on slow machines. For WebGL, [`lib/gl.js`](lib/gl.js) has short helpers for shaders, gradients and a 3D camera.
 
-To add yours to the site, list it in [`demos/index.js`](demos/index.js) with a title and one or two sentences that a curious twelve-year-old could follow.
-
-**New demos are very welcome.** The best ones make people stop scrolling before they notice it is math. Some ideas nobody has taken yet: the Galton board, Penrose tilings, soap films, the Riemann zeta function, Voronoi cells, heat spreading through metal.
-
 ## Run it locally
 
 ```sh
@@ -167,6 +163,12 @@ node test.mjs    # checks the math: does the pendulum keep its energy, do the ci
 ```
 
 You need Node 22 or newer, and nothing else. The one exception is the derivative lesson in [`lessons/derivative`](lessons/derivative), which is built with React and [Mafs](https://mafs.dev). To change it, run `npm install` and `node build.mjs` in that folder.
+
+## Contribute
+
+**New demos are very welcome.** The best ones make people stop scrolling before they notice it is math. Some ideas nobody has taken yet: the Galton board, Penrose tilings, soap films, the Riemann zeta function, Voronoi cells, heat spreading through metal.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) takes you from an empty file to a demo on the site. If something is broken or hard to follow, [open an issue](https://github.com/stackloomdev/moving-math/issues/new).
 
 ## License
 
