@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- An M drawn as a curve, and the moving point that draws it. Edges sit on whole pixels at 16 px -->
+  <rect width="32" height="32" rx="7" fill="#ff4b2e"/>
+  <path d="M6 24C7 18 7.6 8 11 8S13.6 20 16 20S17.6 8 21 8S25 17 26 23" fill="none" stroke="#ffe9d2" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="26" cy="24" r="4" fill="#2b0620"/>
+</svg>
