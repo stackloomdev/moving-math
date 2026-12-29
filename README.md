@@ -1,6 +1,6 @@
 <p align="right"><b>English</b> · <a href="README.zh-CN.md">中文</a></p>
 
-<a href="https://stackloomdev.github.io/moving-math/">
+<a href="https://moving-math.pjstack.dev/">
   <img src="media/hero.webp" width="100%" alt="The words Moving Math. Over a hundred thousand points gather into a knot in front of them, burst apart, and form the next shape while the whole page changes color.">
 </a>
 
@@ -11,67 +11,67 @@
   The animations need no framework, no build step and no other packages.
 </p>
 
-<h3 align="center"><a href="https://stackloomdev.github.io/moving-math/">Play with it →</a></h3>
+<h3 align="center"><a href="https://moving-math.pjstack.dev/">Play with it →</a></h3>
 
 <br>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#fourier"><img src="media/fourier.webp" width="100%" alt="Chains of spinning circles tracing the outline of the word Euler"></a>
+      <a href="https://moving-math.pjstack.dev/#fourier"><img src="media/fourier.webp" width="100%" alt="Chains of spinning circles tracing the outline of the word Euler"></a>
       <b>Circles write your name</b><br>
       Type anything. A crowd of spinning circles will draw it.
     </td>
     <td width="50%" valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#pendulum"><img src="media/pendulum.webp" width="100%" alt="Thousands of pendulums unfolding like colored silk, then scattering"></a>
+      <a href="https://moving-math.pjstack.dev/#pendulum"><img src="media/pendulum.webp" width="100%" alt="Thousands of pendulums unfolding like colored silk, then scattering"></a>
       <b>Almost the same start</b><br>
       Thousands of double pendulums, all let go at once.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#hopf"><img src="media/hopf.webp" width="100%" alt="Rainbow-colored rings, all linked, folding over each other"></a>
+      <a href="https://moving-math.pjstack.dev/#hopf"><img src="media/hopf.webp" width="100%" alt="Rainbow-colored rings, all linked, folding over each other"></a>
       <b>The shadow of a 4D sphere</b><br>
       Endless circles, every two linked, none touching.
     </td>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#julia"><img src="media/julia.webp" width="100%" alt="A Julia set changing shape"></a>
+      <a href="https://moving-math.pjstack.dev/#julia"><img src="media/julia.webp" width="100%" alt="A Julia set changing shape"></a>
       <b>Nudge one number</b><br>
       And the whole picture rearranges itself.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#descent"><img src="media/descent.webp" width="100%" alt="Balls rolling down a colorful 3D landscape"></a>
+      <a href="https://moving-math.pjstack.dev/#descent"><img src="media/descent.webp" width="100%" alt="Balls rolling down a colorful 3D landscape"></a>
       <b>How AI rolls downhill</b><br>
       Training a model means finding the lowest point of a landscape.
     </td>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#sunflower"><img src="media/sunflower.webp" width="100%" alt="A sunflower falling apart as its angle drifts away from 137.5 degrees"></a>
+      <a href="https://moving-math.pjstack.dev/#sunflower"><img src="media/sunflower.webp" width="100%" alt="A sunflower falling apart as its angle drifts away from 137.5 degrees"></a>
       <b>Why sunflowers turn 137.5°</b><br>
       Miss the angle by a hair and the flower falls apart.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#complex"><img src="media/complex.webp" width="100%" alt="Rainbow colors swirling around black and white dots"></a>
+      <a href="https://moving-math.pjstack.dev/#complex"><img src="media/complex.webp" width="100%" alt="Rainbow colors swirling around black and white dots"></a>
       <b>Coloring complex numbers</b><br>
       Drag the dots and the colors swirl around them.
     </td>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#turing"><img src="media/turing.webp" width="100%" alt="Glossy black spots growing and splitting on yellow"></a>
+      <a href="https://moving-math.pjstack.dev/#turing"><img src="media/turing.webp" width="100%" alt="Glossy black spots growing and splitting on yellow"></a>
       <b>How the leopard got its spots</b><br>
       Two chemicals spread and react. The pattern draws itself.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#hyperbolic"><img src="media/hyperbolic.webp" width="100%" alt="A disk of tiles that shrink towards the rim"></a>
+      <a href="https://moving-math.pjstack.dev/#hyperbolic"><img src="media/hyperbolic.webp" width="100%" alt="A disk of tiles that shrink towards the rim"></a>
       <b>You can’t reach the edge</b><br>
       Every tile is the same size. They only look smaller far away.
     </td>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#derivative"><img src="media/derivative.webp" width="100%" alt="A snowboarder on a hill with the slope shown as a number"></a>
+      <a href="https://moving-math.pjstack.dev/#derivative"><img src="media/derivative.webp" width="100%" alt="A snowboarder on a hill with the slope shown as a number"></a>
       <b>A derivative is how tilted the snowboard is</b><br>
       A lesson in six steps. Guess first, then see.
     </td>

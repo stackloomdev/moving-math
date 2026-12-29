@@ -7,7 +7,9 @@
 <meta name="description" content="Ten pieces of math you can play with. Every frame is computed live in your browser.">
 <meta property="og:title" content="Moving Math">
 <meta property="og:description" content="Ten pieces of math you can play with. Every frame is computed live in your browser.">
-<meta property="og:image" content="https://stackloomdev.github.io/moving-math/media/social.jpg">
+<meta property="og:url" content="https://moving-math.pjstack.dev/">
+<meta property="og:image" content="https://moving-math.pjstack.dev/media/social.jpg">
+<link rel="canonical" href="https://moving-math.pjstack.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <script>
   // Pick the language before anything is drawn: the last choice, or else the browser's own
@@ -96,5 +98,14 @@ play(sunflower, document.querySelector('#flower'), {
 
 <script defer src="vendor/katex/katex.min.js"></script>
 <script type="module" src="site.js"></script>
+<script>
+  // Counts visits on the official site, without cookies. Copies hosted anywhere else never load it
+  if (location.hostname === 'moving-math.pjstack.dev') {
+    const counter = document.createElement('script')
+    counter.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+    counter.dataset.cfBeacon = JSON.stringify({ token: '302c43e03d034d22b6f07ec1f4f0b200', spa: false })
+    document.body.append(counter)
+  }
+</script>
 </body>
 </html>

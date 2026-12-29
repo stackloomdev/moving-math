@@ -4,7 +4,7 @@
   "description": "Ten pieces of math you can play with, computed live in the browser",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://stackloomdev.github.io/moving-math/",
+  "homepage": "https://moving-math.pjstack.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/stackloomdev/moving-math.git"

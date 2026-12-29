@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">English</a> · <b>中文</b></p>
 
-<a href="https://stackloomdev.github.io/moving-math/">
+<a href="https://moving-math.pjstack.dev/">
   <img src="media/hero.webp" width="100%" alt="大字 Moving Math，前面有十几万个点聚成一个结，炸开后再聚成下一个形状，整屏颜色跟着变">
 </a>
 
@@ -11,67 +11,67 @@
   不需要框架，不用打包，也不依赖别的库。
 </p>
 
-<h3 align="center"><a href="https://stackloomdev.github.io/moving-math/">点开就能玩 →</a></h3>
+<h3 align="center"><a href="https://moving-math.pjstack.dev/">点开就能玩 →</a></h3>
 
 <br>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#fourier"><img src="media/fourier.webp" width="100%" alt="一串串旋转的圆描出 Euler 的轮廓"></a>
+      <a href="https://moving-math.pjstack.dev/#fourier"><img src="media/fourier.webp" width="100%" alt="一串串旋转的圆描出 Euler 的轮廓"></a>
       <b>圆，写出你的名字</b><br>
       输入任何字，一群旋转的圆会把它描出来。
     </td>
     <td width="50%" valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#pendulum"><img src="media/pendulum.webp" width="100%" alt="几千个摆像彩色丝绸一样展开，然后散掉"></a>
+      <a href="https://moving-math.pjstack.dev/#pendulum"><img src="media/pendulum.webp" width="100%" alt="几千个摆像彩色丝绸一样展开，然后散掉"></a>
       <b>差之毫厘</b><br>
       几千个双摆同时松手，起点几乎一模一样。
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#hopf"><img src="media/hopf.webp" width="100%" alt="两两相扣的彩色圆环不停翻卷"></a>
+      <a href="https://moving-math.pjstack.dev/#hopf"><img src="media/hopf.webp" width="100%" alt="两两相扣的彩色圆环不停翻卷"></a>
       <b>四维球面的影子</b><br>
       无数个圆两两相扣，却从不相碰。
     </td>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#julia"><img src="media/julia.webp" width="100%" alt="正在变形的朱利亚集"></a>
+      <a href="https://moving-math.pjstack.dev/#julia"><img src="media/julia.webp" width="100%" alt="正在变形的朱利亚集"></a>
       <b>动一点，全都变</b><br>
       朱利亚集：挪动一个数，整幅图案跟着重来。
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#descent"><img src="media/descent.webp" width="100%" alt="小球在彩色的立体地形上往下滚"></a>
+      <a href="https://moving-math.pjstack.dev/#descent"><img src="media/descent.webp" width="100%" alt="小球在彩色的立体地形上往下滚"></a>
       <b>AI 就是这样下山的</b><br>
       训练模型，就是在一片地形上找最低点。
     </td>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#sunflower"><img src="media/sunflower.webp" width="100%" alt="角度偏离 137.5 度时，向日葵散开"></a>
+      <a href="https://moving-math.pjstack.dev/#sunflower"><img src="media/sunflower.webp" width="100%" alt="角度偏离 137.5 度时，向日葵散开"></a>
       <b>向日葵的 137.5°</b><br>
       角度只偏一点点，整朵花就散开了。
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#complex"><img src="media/complex.webp" width="100%" alt="彩虹色绕着黑白圆点旋转"></a>
+      <a href="https://moving-math.pjstack.dev/#complex"><img src="media/complex.webp" width="100%" alt="彩虹色绕着黑白圆点旋转"></a>
       <b>给复数上色</b><br>
       拖动黑白圆点，颜色会绕着它们转。
     </td>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#turing"><img src="media/turing.webp" width="100%" alt="黄色底上，黑亮的斑点不断长大、分裂"></a>
+      <a href="https://moving-math.pjstack.dev/#turing"><img src="media/turing.webp" width="100%" alt="黄色底上，黑亮的斑点不断长大、分裂"></a>
       <b>豹纹是算出来的</b><br>
       两种物质边扩散边反应，花纹自己长出来。
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#hyperbolic"><img src="media/hyperbolic.webp" width="100%" alt="越靠边越小的圆盘拼花"></a>
+      <a href="https://moving-math.pjstack.dev/#hyperbolic"><img src="media/hyperbolic.webp" width="100%" alt="越靠边越小的圆盘拼花"></a>
       <b>走不到边的圆盘</b><br>
       每一块都一样大，只是越远看着越小。
     </td>
     <td valign="top">
-      <a href="https://stackloomdev.github.io/moving-math/#derivative"><img src="media/derivative.webp" width="100%" alt="滑雪的人在雪坡上，旁边标着斜率"></a>
+      <a href="https://moving-math.pjstack.dev/#derivative"><img src="media/derivative.webp" width="100%" alt="滑雪的人在雪坡上，旁边标着斜率"></a>
       <b>导数就是滑雪板有多斜</b><br>
       一堂六步的小课，边玩边猜。
     </td>
