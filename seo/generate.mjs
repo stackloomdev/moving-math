@@ -8,6 +8,7 @@ import { topics } from './topics.mjs'
 // As in test.mjs, the catalog imports modules that prepare canvas paths at load time.
 globalThis.Path2D ??= class {}
 const { demos } = await import('../demos/index.js')
+for (const { id } of demos) if (!topics[id]) throw new Error(`Write the texts for "${id}" in seo/topics.mjs first`)
 
 const root = new URL('../', import.meta.url)
 const read = file => readFile(new URL(file, root), 'utf8')
@@ -107,7 +108,7 @@ function gallery(lang) {
   if (lang === 'zh') {
     html = html.replace('<html lang="en">', '<html lang="zh-CN">')
       .replace('id="language" href="zh/" hreflang="zh-Hans"', 'id="language" href="../" hreflang="en"')
-      .replace(/(href|src)="(favicon\.ico|media\/|vendor\/|site\.)/g, '$1="../$2')
+      .replace(/(href|src)="(favicon\.ico|media\/|vendor\/|site\.|visits\.)/g, '$1="../$2')
   }
   return html
 }
@@ -188,6 +189,7 @@ ${assets.replace(/href="(?!https:)/g, `href="${prefix}`)}<style>
 </dialog>
 <script defer src="${prefix}vendor/katex/katex.min.js"></script>
 <script type="module" src="${prefix}site.js"></script>
+<script defer src="${prefix}visits.js"></script>
 </body>
 </html>
 `

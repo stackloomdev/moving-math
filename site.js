@@ -15,6 +15,14 @@ const make = (tag, props = {}, ...children) => {
 }
 const formula = (el, source) => (source ? window.katex?.render(source, el, { throwOnError: false, strict: 'ignore' }) : el.replaceChildren())
 
+/** The lettering comes from Google Fonts. Drawings made of letters wait for it, but not for long: it may never arrive */
+const lettering = new Promise(done => {
+  const fonts = $('#fonts')
+  if (fonts?.media !== 'print') return done()
+  fonts.addEventListener('load', done)
+  setTimeout(done, 2000)
+})
+
 /* ---- Languages ---- */
 const language = () => (document.documentElement.lang.startsWith('zh') ? 'zh' : 'en')
 /** Text is either a plain string or { en, zh } */
@@ -146,7 +154,7 @@ function mountTile(d) {
     e.preventDefault()
     location.hash = d.id
   }
-  d.run = play(d.scene, d.view, { ...d.options?.[language()], drag: false })
+  d.run = play(d.scene, d.view, { ...d.options?.[language()], ready: lettering, drag: false })
   let shown = language()
   label(() => {
     const name = link.dataset[language()]
@@ -286,7 +294,7 @@ const route = () => show(demos.find(d => `#${d.id}` === location.hash) ?? null)
 const leave = () => { location.hash = 'all' } // nothing is called "all", so the page stays where it is
 if (topic) {
   const d = demos.find(d => d.id === topic)
-  d.run = play(d.scene, stage, d.options?.[language()])
+  d.run = play(d.scene, stage, { ...d.options?.[language()], ready: lettering })
   d.run.canvas.setAttribute('aria-labelledby', 'player-title')
   fill(d)
 } else {

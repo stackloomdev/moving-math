@@ -91,3 +91,12 @@ test('every lesson is reachable by ordinary HTML links without the sitemap', () 
   }
   assert.equal(reached.size, pages.size)
 })
+
+test('every page counts visits and none waits for Google Fonts', () => {
+  for (const [url, html] of pages) {
+    const [, counter] = html.match(/<script defer src="([^"]*visits\.js)"><\/script>/) ?? []
+    assert.equal(counter && new URL(counter, url).href, origin + 'visits.js', url)
+    const [fonts] = html.match(/<link [^>]*fonts\.googleapis\.com\/css[^>]*>/)
+    assert.match(fonts, /media="print" onload="this\.media='all'"/, url)
+  }
+})

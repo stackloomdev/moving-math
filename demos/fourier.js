@@ -89,8 +89,8 @@ export function toCircles(loop) {
 }
 
 export const fourier = {
-  /** font takes any CSS font, with 1em as the size */
-  defaults: { font: '900 1em "Noto Serif SC","Songti SC","Times New Roman",serif', words: ['math', 'π', 'hello', '数学'], circles: 240, paper: '#e8301c', ink: '#ffffff' },
+  /** font takes any CSS font, with 1em as the size. ready is a promise to wait for first, such as a web font on its way */
+  defaults: { font: '900 1em "Noto Serif SC","Songti SC","Times New Roman",serif', words: ['math', 'π', 'hello', '数学'], circles: 240, paper: '#e8301c', ink: '#ffffff', ready: null },
   create({ canvas, state, view, wake }) {
     const x = canvas.getContext('2d')
     let parts = []
@@ -121,6 +121,7 @@ export const fourier = {
 
     async function load(text) {
       const mine = ++job
+      await state.ready
       const loops = await outlines(text, state.font)
       if (mine !== job || !loops.length) return
       parts = loops.map(toCircles)

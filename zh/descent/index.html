@@ -52,7 +52,8 @@
 <link rel="apple-touch-icon" href="../../media/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@900&family=Source+Sans+3:wght@400;700&display=swap">
+<!-- Loaded as if for printing, so the page never waits for it. Google Fonts can be slow or out of reach -->
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@900&family=Source+Sans+3:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
 <link rel="stylesheet" href="../../site.css">
 <style>
@@ -88,5 +89,6 @@
 </dialog>
 <script defer src="../../vendor/katex/katex.min.js"></script>
 <script type="module" src="../../site.js"></script>
+<script defer src="../../visits.js"></script>
 </body>
 </html>
