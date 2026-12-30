@@ -44,7 +44,7 @@ Controls always show the current value in `state`, whoever changed it. More that
 - `readout: s => s.thrown + ' throws so far'`: a few words after the hint that keep up with the picture. Good for a number people want to follow. `format` gets the state as well: `(v, s) => …`
 - `options`: settings that differ from `defaults`, for example other words in another language: `{ en: { word: 'hello' }, zh: { word: '你好' } }`
 - `{ type: 'text', label, placeholder, max: 12, apply: v => ({ words: [v] }) }`: a field to type in. Wait for `state.ready` before you measure letters, that is when the fonts are there
-- `fade: true`: where the picture meets the text there is no visible border, so something cut off there looks broken. This lets it sink into the ground instead
+- `fade: true`: where the picture meets the text there is no visible border, so something cut off there looks broken. This lets it sink into the ground instead. It takes up 60 pixels on that side, so keep words and numbers out of them
 
 This is the `page` that belongs to `demos/sunflower.js`. The angle starts as `null`, so the flower sways on its own and the slider goes along:
 
@@ -79,7 +79,7 @@ export const page = {
 | `set(patch)` | A setting changed. Optional, and not called for changes made before the first frame, so read `state` in every frame instead of keeping your own copy |
 | `press()`, `release()` | The hand went down or up. Optional |
 
-The player does the rest: sharp pixels, resizing, the frame loop, pausing off screen, and a finished still picture for people who turned animations off.
+The player does the rest: sharp pixels, resizing, the frame loop, pausing off screen, and a finished still picture for people who turned animations off. That still is your animation after four seconds, so make sure it is a good moment.
 
 ## Drawing helpers in lib/gl.js
 
@@ -93,7 +93,32 @@ const draw = fullscreen(gl, FRAGMENT)           // a shader for every pixel: dra
 const use = program(gl, VERTEX, FRAGMENT)       // your own geometry: use({ u_view: matrix }), then gl.drawArrays(…)
 rampTexture(gl, ['#ff5a5f', '#ffb13d'], true)   // the same gradients in a shader: texture(u_ramp, vec2(t, .5)).rgb
 orbit(view.w / view.h, { yaw, pitch, dist: 6 }) // a camera around the origin → a mat4 for u_view
+flat(view.w, view.h)                            // no camera: x and y in CSS pixels, as on a 2D canvas → also a mat4
+const balls = marbles(gl)                       // thousands of glossy balls in one call, see below
 ```
+
+**Ten thousand lit balls**, flat or in 3D, at 60 frames a second:
+
+```js
+import { flat, glContext, marbles, ramp, rgb } from '../lib/gl.js'
+
+create({ canvas, view }) {
+  const gl = glContext(canvas), balls = marbles(gl), color = ramp(['#ff5a5f', '#ffb13d', '#3fb7ff'])
+  const data = new Float32Array(10000 * 8) // for each ball: x, y, z, radius, red, green, blue, opacity
+  for (let i = 0; i < 10000; i++) data.set([Math.random() * view.w, Math.random() * view.h, i / 100, 3 + Math.random() * 6, ...color(i / 10000), 1], i * 8)
+  return {
+    frame(dt) {
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.clearColor(...rgb('#1b2fff'), 1)
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+      for (let i = 0; i < 10000; i++) data[i * 8 + 1] = (data[i * 8 + 1] + 40 * dt) % view.h // move them
+      balls(flat(view.w, view.h), data)
+    },
+  }
+}
+```
+
+Other things in the same picture, such as digits, a ground or a shadow, go on with your own `program`, or on a 2D canvas used as a texture.
 
 `ramp` blends in OKLab, so the colors in between stay vivid. An ordinary HSL rainbow looks cheap next to it.
 
@@ -108,7 +133,7 @@ Write shaders without the `#version` and `precision` lines, they are added for y
 - **No dead time.** If it runs in rounds, start the next one within a second of the last. A stage where nothing happens reads as broken.
 - **Simulate in fixed steps.** Collect `dt` and advance in equal small steps, or the physics depends on the screen.
 - **`create` can run more than once.** Browsers switch off a canvas that has been out of sight. Keep what should survive in `state`.
-- **Thousands of pieces on a 2D canvas**: paint one shaded piece on a small canvas and stamp it with `drawImage`, as `sunflower.js` does. That is good for about 3,000 pieces a frame. For more, use points or instances in WebGL. Digits and letters are the same story: `fillText` at many different sizes is slow, so stamp them.
+- **Thousands of pieces on a 2D canvas**: paint one shaded piece on a small canvas and stamp it with `drawImage`, as `sunflower.js` does. That is good for about 3,000 pieces a frame. For more, use `marbles`, or points and instances of your own in WebGL. Digits and letters are the same story: `fillText` at many different sizes is slow, so stamp them.
 - **Heavy shaders**: write `heavy: true` and `maxDpr: 1.5` next to `defaults`, and the player lowers the resolution on slow machines.
 - **Grabbing things in 3D**: put each handle through the same camera to find where it is on the screen, and pick the one nearest to the pointer. For words in a WebGL scene, draw them on a small 2D canvas and use it as a texture.
 - **Make canvases inside `create`**, not at the top of the file.

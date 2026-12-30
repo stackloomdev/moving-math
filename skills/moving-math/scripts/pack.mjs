@@ -35,12 +35,14 @@ async function describe(source) {
   }
 }
 
-export async function pack(file, out = file.replace(/\.m?js$/, '') + '.html') {
+/** sketch: only the picture matters, so title and text may be missing */
+export async function pack(file, out = file.replace(/\.m?js$/, '') + '.html', { sketch = false } = {}) {
   const name = basename(file)
   const source = readFileSync(file, 'utf8')
   const scene = inline(unpackImports(source, name), name)
   for (const need of ['scene', 'page']) if (!scene.names.includes(need)) throw new Error(`${name} has to export "${need}"`)
-  const { page } = await describe(source)
+  const { page: given } = await describe(source)
+  const page = sketch ? { title: name, text: ' ', ...given } : given
   for (const need of ['title', 'text', 'bg', 'ink']) if (!page[need]) throw new Error(`${name}: page.${need} is missing`)
 
   const languages = typeof page.title === 'object' ? Object.keys(page.title) : []

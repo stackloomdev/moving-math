@@ -1,18 +1,20 @@
 # The look
 
-These pieces are posters that move. A poster works from across the street: one color, one thing, nothing to figure out first.
+These pieces are posters that move. A poster works from across the street: one color, one thing, nothing to figure out first. `gallery.jpg` in this folder shows fifteen of them.
 
-**One loud, flat ground.** A single saturated color, edge to edge, shared by the picture and the words. The object sits right on it, without a frame, a card or a border. Take a different ground from piece to piece.
+**One loud, flat ground.** A single saturated color, edge to edge, shared by the picture and the words. The object sits right on it, without a frame, a card or a border. Take a different ground from piece to piece. Cream, beige, off-white and near-black with a tint are what every generated page uses.
 
-**One thing, too big.** It fills the short side of the stage and may run off the edges. Cropping feels close, shrinking feels like an illustration in a manual.
+If the ground itself has to change, say from noon to dusk, paint it over the whole stage yourself, and set `fade: true` so that it melts into the page color beside it.
 
-**Made of many.** 1,100 seeds, 3,000 pendulums, 200 rings, every single pixel. The richness comes from repeating the rule, never from decoration. If you are tempted to add sparkles, add more of the real thing instead.
+**One thing, too big.** It fills the short side of the stage and may run off the edges. Cropping feels close, shrinking feels like an illustration in a manual. In most of the gallery, the picture is cut by an edge or fills the stage from side to side.
+
+**Made of many.** 1,100 seeds, 3,000 pendulums, 200 rings, every single pixel. The richness comes from repeating the rule, never from decoration. If you are tempted to add sparkles, add more of the real thing instead. Fewer than a few hundred moving pieces is rarely enough.
 
 **It is a thing, not a symbol.** Give it some light. In 3D: light from the upper left, a small highlight, a brighter rim, and distance that fades into the ground color. In 2D: a shaded stamp instead of a flat disc, translucent layers that build up, a darker lower edge. A flat vector circle says diagram, the same circle with a little light says marble.
 
 **Color carries meaning.** Hue answers a question: which one, which direction, how fast, who won. Four to seven vivid stops through `ramp`. When color has nothing to say, use one color and its shades.
 
-**Always moving, never nervous.** Slow tours that linger where it is interesting, everything eased. The one sudden moment is the cliff.
+**Always moving, never nervous.** Slow tours that linger where it is interesting, everything eased. The one sudden moment is the cliff, and then everything on the stage takes part.
 
 **Almost no words on the stage.** A number or two that change as people play, large and quiet in a corner, if watching them is part of the fun or people need them to follow along. Everything else belongs in the panel. No axes, no grid, no legend, no labels with arrows.
 
@@ -42,6 +44,8 @@ They are starting points. Pick the ground for its contrast with the object: a li
 | It looks muddy | Fewer hues, a brighter ground, more contrast between object and ground |
 | The eye does not know where to go | One thing gets full strength, everything else steps back by half |
 | It is the same after ten seconds | Bring the cliff into the first eight, and let the tour travel further |
+| It needs a legend, a counter or a caption | The picture does not say it yet. Put the information into color, size or number of the things themselves |
+| The honest simulation does not look like the thing people know | Compute what decides the outcome, then choose freely how to show it: fewer rays, stronger colors, slower time. Say in `text` what is exaggerated |
 | It is pretty, but shows nothing | The picture is not tied to the idea. Go back and choose another picture |
 | It twitches | Ease the values, simulate in fixed steps |
 | It could be any generated page | Usually a dark ground, thin glowing lines and small particles. Change the ground first, then the weight |

@@ -15,6 +15,9 @@ See them all moving at https://moving-math.pjstack.dev. Pick with the person if 
 | `hyperbolic` | Tiles shrinking towards a rim nobody can reach | `tiling` (such as `'7,3'`), `colors` |
 | `rainbow` | A rainbow of balls that turns into a cone when you walk around it | `high` (0 to 1) |
 | `birthday` | A wall of balloons that burst when two guests share a birthday | `people` (1 to 80), `rule` (`any`, `me`), `words` |
+| `planets` | A planet of marbles bursts, and every piece comes home after one year | `law` (how gravity fades, 1.8 to 2.2) |
+| `sky` | The sun sinks into the sea, and the sky turns from blue to red | `air` (0 to 100), `position` (`auto`, `high`, `low`) |
+| `doors` | Nine doors with goats and cars, three games at once | `first` (1, 2 or 3) |
 | `pagerank` | Streams of marbles that pile up on the important web pages | `bored` (0 to 1) |
 | `primes` | A spiral of numbers in which the primes line up | `turn` (6 to 60), `lit` (`primes`, `random`) |
 | `eigenvectors` | A disk of beads pushed through a matrix | `m` (such as `[0, -1, 1, 0]`), `words` |
