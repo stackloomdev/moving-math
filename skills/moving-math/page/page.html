@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{line}}">
+<!-- Loaded as if for printing, so the page never waits for the fonts and still works without a connection -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@900&family=Source+Sans+3:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root { --bg: {{bg}}; --ink: {{ink}}; --serif: "Abril Fatface", Georgia, serif; --sans: "Source Sans 3", "Noto Sans SC", system-ui, sans-serif; --heavy: 400 }
+:lang(zh) { --serif: "Noto Serif SC", "Songti SC", STSong, serif; --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; --heavy: 900 }
+* { box-sizing: border-box; min-width: 0 }
+body { display: grid; grid-template: 100% / minmax(330px, 27vw) minmax(0, 1fr); height: 100vh; height: 100dvh; margin: 0; overflow: hidden; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-tap-highlight-color: transparent }
+.view { order: 2; position: relative; cursor: grab; overflow: hidden }
+.view:active { cursor: grabbing }
+.fade::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 60px; background: linear-gradient(90deg, var(--bg), transparent); pointer-events: none }
+.about { display: flex; flex-direction: column; overflow-y: auto; padding: clamp(24px, 5vh, 56px) clamp(20px, 2.2vw, 40px) 22px }
+.about > * { flex: none }
+h1, p { margin: 0 }
+h1 { font: var(--heavy) clamp(30px, 2.9vw, 46px)/1.16 var(--serif); text-wrap: balance; white-space: pre-line }
+.text { margin: 16px 0 }
+.formula { font-size: 20px; overflow-x: auto; overflow-y: hidden; padding: 6px 0 14px }
+.formula:empty, .hint:empty, .controls:empty { display: none }
+.hint { margin: 0 0 18px; font-weight: 700 }
+.end { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; font-size: 14px }
+.end a { color: inherit; text-underline-offset: 3px }
+button, input { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+.controls { display: grid; gap: 14px; margin: 4px 0 10px }
+.controls label, .controls legend { display: flex; justify-content: space-between; gap: 12px; padding: 0; font-weight: 700 }
+.controls fieldset { margin: 0; padding: 0; border: 0 }
+.controls input[type=text] { width: 100%; min-height: 54px; margin-top: 6px; padding: 0 18px; border: 2.5px solid currentColor; border-radius: 14px; background: none; font-size: 20px; font-weight: 700 }
+.controls input::placeholder { color: inherit; opacity: .7; font-weight: 400 }
+.controls input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer }
+.controls input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 35%, transparent) }
+.controls input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: currentColor }
+.controls input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: color-mix(in srgb, currentColor 35%, transparent) }
+.controls input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: currentColor }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px }
+.controls button, .language { min-height: 46px; padding: 0 16px; border: 2px solid currentColor; border-radius: 12px; background: none; font-weight: 700; cursor: pointer }
+.controls button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--bg) }
+.language { min-height: 36px; border-width: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px }
+.broken { position: absolute; inset: 0; display: grid; place-items: center }
+/* page.html#bare shows the picture alone, for slides and for other pages that put it in a frame */
+.bare { grid-template: 100% / 1fr }
+.bare .about { display: none }
+@media (max-width: 860px) {
+  body { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) }
+  .view { order: -1 }
+  .fade::after { inset: auto 0 0; width: auto; height: 44px; background: linear-gradient(0deg, var(--bg), transparent) }
+  .about { max-height: 52vh; padding: 18px 18px 14px }
+  h1 { font-size: 27px }
+  .text { margin: 8px 0; font-size: 16px; line-height: 1.6 }
+  .hint { margin: 0 0 10px; line-height: 1.5 }
+  .formula { font-size: 17px; padding: 2px 0 8px }
+  .bare { grid-template: 1fr / 1fr }
+}
+</style>
+</head>
+<body>
+<main class="about">
+  <h1></h1>
+  <p class="text"></p>
+  <p class="hint"></p>
+  <form class="controls"></form>
+  <div class="formula">{{formula}}</div>
+  <div class="end">{{credit}}</div>
+</main>
+<div class="view"></div>
+
+<script type="module">
+/* ---- The player and drawing helpers, from https://github.com/stackloomdev/moving-math (MIT) ---- */
+{{player}}
+
+{{helpers}}
+
+/* ---- The animation: this is the part to change ---- */
+{{scene}}
+
+/* ---- The page around it ---- */
+{
+  const $ = selector => document.querySelector(selector)
+  const make = (tag, props = {}, ...children) => {
+    const el = Object.assign(document.createElement(tag), props)
+    el.append(...children)
+    return el
+  }
+  const languages = [...new Set([page.title, page.text].flatMap(t => (t && typeof t === 'object' ? Object.keys(t) : [])))]
+  let language = languages.find(l => navigator.language.startsWith(l)) ?? languages[0] ?? document.documentElement.lang
+  /** Text is either a plain string or one string per language, such as { en, zh } */
+  const say = text => (text && typeof text === 'object' ? text[language] ?? Object.values(text)[0] : text ?? '')
+  const options = () => (languages.length && page.options?.[language]) || (languages.length ? {} : page.options ?? {})
+
+  const fonts = $('link[media=print]')
+  const ready = new Promise(done => {
+    if (!fonts) return done()
+    fonts.addEventListener('load', done)
+    setTimeout(done, 2000) // letters drawn on a canvas wait for their font, but not forever
+  })
+  player.messages.broken = 'This device can’t draw this one'
+  const run = player.play(scene, $('.view'), { ...options(), ready })
+  window.movingMath = { run, page, ready, facts: typeof facts === 'undefined' ? [] : facts }
+
+  const controls = {
+    text(c) {
+      const input = make('input', { type: 'text', id: 'write', maxLength: c.max ?? 40, placeholder: say(c.placeholder), autocomplete: 'off' })
+      let timer
+      input.oninput = () => { clearTimeout(timer); timer = setTimeout(() => run.set(c.apply(input.value.trim())), 350) }
+      return make('div', {}, make('label', { textContent: say(c.label), htmlFor: 'write' }), input)
+    },
+    range(c) {
+      const id = `set-${c.key}`
+      const out = make('output')
+      const input = make('input', { type: 'range', id, min: c.min, max: c.max, step: c.step })
+      const show = v => { out.textContent = say(c.format ? c.format(v, run.state) : `${v}`) }
+      input.value = run.state[c.key] ?? c.start
+      show(+input.value)
+      input.follow = () => { // the slider goes along when a drag, another control or the autopilot changes the value
+        const now = run.state[c.key] ?? c.live?.(run.state)
+        if (now == null) return
+        input.value = now
+        show(+input.value)
+      }
+      input.oninput = () => { show(+input.value); run.set({ [c.key]: +input.value }) }
+      return make('div', {}, make('label', { htmlFor: id }, say(c.label), out), input)
+    },
+    choice(c) {
+      const row = make('div', { className: 'choices' })
+      for (const [value, text] of c.options) {
+        const b = make('button', { type: 'button', textContent: say(text) })
+        b.follow = () => b.setAttribute('aria-pressed', run.state[c.key] === value)
+        b.follow()
+        b.onclick = () => { run.set({ [c.key]: value }); for (const other of row.children) other.follow() }
+        row.append(b)
+      }
+      return make('fieldset', {}, make('legend', { textContent: say(c.label) }), row)
+    },
+    action(c) {
+      return make('button', { type: 'button', textContent: say(c.label), onclick() {
+        if (c.call) run.call(c.call)
+        if (c.apply) { run.set(c.apply); fill() }
+      } })
+    },
+  }
+  function fill() {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : language
+    document.title = say(page.title).replaceAll('\n', '')
+    $('h1').textContent = say(page.title)
+    $('.text').textContent = say(page.text)
+    $('.hint').textContent = say(page.hint)
+    $('.controls').replaceChildren(...(page.controls ?? []).map(c => controls[c.type](c)))
+    run.canvas.ariaLabel = `${document.title}. ${say(page.line)}`
+  }
+  $('.controls').onsubmit = e => e.preventDefault()
+  fill()
+  setInterval(() => {
+    if (page.readout) $('.hint').textContent = `${say(page.hint)} ${say(page.readout(run.state))}`
+    for (const control of document.querySelectorAll('input, button')) control.follow?.()
+  }, 120)
+
+  if (languages.length > 1) {
+    const names = { en: 'English', zh: '中文' }
+    const next = () => languages[(languages.indexOf(language) + 1) % languages.length]
+    const b = make('button', { type: 'button', className: 'language', textContent: names[next()] ?? next() })
+    b.onclick = () => { language = next(); b.textContent = names[next()] ?? next(); run.set(options()); fill() }
+    $('.end').append(b)
+  }
+  $('.view').classList.toggle('fade', !!page.fade)
+  const bare = () => { document.body.classList.toggle('bare', location.hash === '#bare') }
+  addEventListener('hashchange', bare)
+  bare()
+}
+</script>
+</body>
+</html>
