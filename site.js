@@ -60,6 +60,7 @@ function syncHomeLanguage() {
   const other = home === homes.zh ? homes.en : homes.zh
   const canonical = $(`link[hreflang="${home.hreflang}"]`).href
   $('h1').replaceChildren(...home.heading.flatMap(line => [make('span', {}, line), language() === 'en' ? ' ' : '']))
+  $('.more').textContent = home.more
   $('#language').href = siteURL(other.path)
   $('#language').hreflang = other.hreflang
   document.title = home.title
@@ -106,6 +107,18 @@ function flood(floods, color) {
   drop.classList.add('open')
   while (floods.children.length > 3) floods.firstChild.remove()
 }
+/** Write into a bubble letter by letter, unless something else gets written there in the meantime */
+async function type(bubble, words) {
+  const text = [...words]
+  const done = new Text()
+  const rest = make('span', { className: 'rest' }) // invisible, but it keeps every line where it will be
+  bubble.replaceChildren(done, rest)
+  for (let n = 0; n <= text.length && rest.isConnected; n++) {
+    done.data = text.slice(0, n).join('')
+    rest.textContent = text.slice(n).join('')
+    await wait(Math.min(60, 1500 / text.length))
+  }
+}
 
 let front = null // the animation on the first screen: { d, el, run }
 if (!topic) {
@@ -129,18 +142,6 @@ if (!topic) {
   label(words)
   label(() => { if (front?.d.options) front.run.set(front.d.options[language()]) }) // the words on the stage as well
 
-  async function type(bubble) {
-    const text = [...bubble.textContent]
-    const done = new Text()
-    const rest = make('span', { className: 'rest' }) // invisible, but it keeps every line where it will be
-    bubble.replaceChildren(done, rest)
-    for (let n = 0; n <= text.length && rest.isConnected; n++) {
-      done.data = text.slice(0, n).join('')
-      rest.textContent = text.slice(n).join('')
-      await wait(Math.min(60, 1500 / text.length))
-    }
-  }
-
   async function go(i) {
     const mine = ++turn
     const d = cast[i]
@@ -149,7 +150,7 @@ if (!topic) {
     words()
     bubbles.forEach((b, k) => { b.className = k === i ? 'ask now' : 'ask' })
     ;[...dots.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i))
-    if (typed) await type(bubbles[i])
+    if (typed) await type(bubbles[i], asked(d, language()))
     if (mine !== turn) return
     // The new one warms up under the old one, so that nothing stutters once it comes out
     const el = make('div', { className: d.fade ? 'act fade' : 'act' })
@@ -201,7 +202,10 @@ if (!topic) {
     if (document.hidden || !motion.on || player.open || pointer.over || pointer.down || scrollY > intro.offsetHeight / 2) left = Math.max(left, 5)
     else if (--left <= 0) go((cast.indexOf(front.d) + 1) % cast.length)
   }, 1000)
+}
 
+/* ---- Let AI make one ---- */
+if (!topic) {
   const copy = $('.install button')
   const code = $('.install code')
   let copied = false
@@ -215,9 +219,28 @@ if (!topic) {
     copied = false
     name()
   }
+
+  // Things nobody has asked for yet, to get people thinking
+  const wishes = [
+    { en: 'why is the sky blue?', zh: '天为什么是蓝的？' },
+    { en: 'should I switch doors in the Monty Hall problem?', zh: '三扇门的问题，换门真的更好吗？' },
+    { en: 'why do planets move in ellipses?', zh: '行星为什么走椭圆？' },
+    { en: 'what does the central limit theorem look like?', zh: '中心极限定理长什么样？' },
+    { en: 'how does a computer learn to read digits?', zh: '电脑是怎么学会认数字的？' },
+  ]
+  const line = $('.wish p')
+  let at = 0
+  let seen = false
+  label(() => { line.textContent = say(wishes[at]) })
+  new IntersectionObserver(changes => { seen = changes.pop().isIntersecting }).observe(line)
+  setInterval(() => {
+    if (!seen || !motion.on || document.hidden || player.open) return
+    at = (at + 1) % wishes.length
+    type(line, say(wishes[at]))
+  }, 5200)
 }
 
-/* ---- Between the two walls: the sculpture ---- */
+/* ---- The end of the page: the sculpture ---- */
 let statue = null
 if (!topic) {
   const hero = $('.hero')
@@ -261,7 +284,7 @@ function mountTile(d) {
   if (!tile) {
     const caption = make('div', { className: 'cap' }, d.ask ? make('p', { className: 'ask' }) : '', make('h2', {}, make('a')), make('p'))
     tile = make('article', {}, make('div', { className: 'view' }), caption)
-    $(d.ask ? '#made' : '#ten').append(tile)
+    $('.wall').append(tile)
   }
   tile.className = `tile ${d.size ?? ''}`
   tile.style.setProperty('--bg', d.bg)

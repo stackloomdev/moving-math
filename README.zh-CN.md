@@ -1,83 +1,17 @@
 <p align="right"><a href="README.md">English</a> · <b>中文</b></p>
 
 <a href="https://moving-math.pjstack.dev/zh/">
-  <img src="media/hero-zh.avif" width="100%" alt="说一句话，AI 就能做出这样的动画。气泡里打出一个问题，颜色铺满整个画面，答案变成会动的图：彩球拼成的彩虹、不断爆掉的气球墙、一盘珠子、一圈圈数字">
+  <img src="media/hero-zh.avif" width="100%" alt="能上手玩的数学动画。气泡里打出一个问题，颜色铺满整个画面，答案变成会动的图：彩球拼成的彩虹、不断爆掉的气球墙、一盘珠子、一圈圈数字">
 </a>
 
-<h3 align="center">说一句话，AI 就能做出这样的数学动画，还能上手玩</h3>
+<h3 align="center">能拖、能调、能拆开看的数学动画</h3>
 
-```sh
-npx skills add stackloomdev/moving-math
-```
-
-```text
-/moving-math 为什么彩虹是弯的？
-```
-
-你会拿到一个网页文件，双击就能打开。可以上手拖，可以拨滑块，也可以直接发给学生。
-
-**目前只用 Claude 测试过**，Codex 和 Gemini 的模型还没有测试。如果你试了，欢迎[告诉我们效果怎么样](https://github.com/stackloomdev/moving-math/issues/new)。需要 Node 22 或更新的版本，还要有 Chrome、Chromium 或 Edge，AI 才能看到自己做的画面。
+<p align="center">
+  每一帧都在浏览器里实时算出来，没有一段是视频。<br>
+  想看别的？<a href="#没有你想看的让-ai-做一个">说一句话，AI 再给你做一个</a>。
+</p>
 
 <h3 align="center"><a href="https://moving-math.pjstack.dev/zh/">点开就能玩 →</a></h3>
-
-## 每个都只用了一句话
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#rainbow"><img src="media/rainbow.avif" width="100%" alt="彩球拼成的彩虹。镜头绕到侧面，它变成一个圆锥，锥尖在一个小人的眼睛里"></a>
-      <i>“为什么彩虹是弯的？用动画给我讲明白”</i><br>
-      <b>彩虹是个圆锥，锥尖在你眼睛里</b>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#birthday"><img src="media/birthday.avif" width="100%" alt="几百个气球接连爆掉，后面的数字一直数到 23"></a>
-      <i>“用动画讲讲生日悖论”</i><br>
-      <b>23 个人，一半机会撞生日</b>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#pagerank"><img src="media/pagerank.avif" width="100%" alt="一股股弹珠在网页之间跳，最粗的那股转向另一个网页，那里立刻堆起高塔"></a>
-      <i>“我教计算机入门课。做个学生能玩的东西，讲讲 PageRank 怎么判断网页重不重要”</i>（原话是英文）<br>
-      <b>大人物推荐一次，胜过小人物十次</b>
-    </td>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#primes"><img src="media/primes.avif" width="100%" alt="标着数字的球绕成螺旋，拧着拧着，黑色的质数全部站进 8 条直线"></a>
-      <i>“质数到底有没有规律？想做个能玩的动画给学生看”</i><br>
-      <b>拧到 30，质数突然排好了队</b>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#eigenvectors"><img src="media/eigenvectors.avif" width="100%" alt="一盘发光的珠子被矩阵拉伸，只有两条白色珠链方向不变"></a>
-      <i>“特征向量到底长什么样？给我做个能玩的动画，我在学线性代数，看来看去全是公式”</i>（原话是英文）<br>
-      <b>特征向量，怎么推都不转向</b>
-    </td>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#slide"><img src="media/slide.avif" width="100%" alt="41 颗弹珠从 41 条滑梯上比赛，弯的那条黄色滑梯赢了"></a>
-      <i>“嘿，能不能做个互动的东西，讲讲为什么弯滑梯比直的快？我看过一个讲最速降线的视频，想给孩子看看”</i>（原话是英文）<br>
-      <b>直滑梯最短，却输了</b>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#honeycomb"><img src="media/honeycomb.avif" width="100%" alt="金色的圆房间挤成六边形，一只蜜蜂又把它们搅乱"></a>
-      <i>“为什么蜂巢偏偏是六边形的？给我女儿做个能玩的”</i><br>
-      <b>圆房间一挤，就成了六边形</b>
-    </td>
-    <td valign="top">
-      <a href="CONTRIBUTING.zh-CN.md"><img src="media/yours-zh.svg" width="100%" alt="一个空的对话气泡，光标在闪"></a>
-      <b>下一个是你的</b><br>
-      一句话就够了，做好了<a href="CONTRIBUTING.zh-CN.md">投稿给我们</a>。
-    </td>
-  </tr>
-</table>
-
-引号里就是我们对动画提的全部要求（原文或译文）。动手的 Claude 都没见过这个项目，只有这个 skill，每个做了 4 到 42 分钟。之后我们翻译、删减了文字，做了两处小修正。
-
-## 这 10 个是标杆
-
-它们最先做出来。skill 的风格是从它们身上学的，AI 做的每一个，都要拿来和它们比。
 
 <table>
   <tr>
@@ -87,28 +21,11 @@ npx skills add stackloomdev/moving-math
       输入任何字，一群旋转的圆会把它描出来。
     </td>
     <td width="33%" valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#pendulum"><img src="media/pendulum.avif" width="100%" alt="几千个摆像彩色丝绸一样展开，然后散掉"></a>
-      <b>差之毫厘</b><br>
-      几千个双摆同时松手，起点几乎一模一样。
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#hopf"><img src="media/hopf.avif" width="100%" alt="两两相扣的彩色圆环不停翻卷"></a>
-      <b>四维球面的影子</b><br>
-      无数个圆两两相扣，却从不相碰。
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
       <a href="https://moving-math.pjstack.dev/zh/#julia"><img src="media/julia.avif" width="100%" alt="正在变形的朱利亚集"></a>
       <b>动一点，全都变</b><br>
       朱利亚集：挪动一个数，整幅图案跟着重来。
     </td>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/zh/#descent"><img src="media/descent.avif" width="100%" alt="小球在彩色的立体地形上往下滚"></a>
-      <b>AI 就是这样下山的</b><br>
-      训练模型，就是在一片地形上找最低点。
-    </td>
-    <td valign="top">
+    <td width="33%" valign="top">
       <a href="https://moving-math.pjstack.dev/zh/#sunflower"><img src="media/sunflower.avif" width="100%" alt="角度偏离 137.5 度时，向日葵散开"></a>
       <b>向日葵的 137.5°</b><br>
       角度只偏一点点，整朵花就散开了。
@@ -116,10 +33,73 @@ npx skills add stackloomdev/moving-math
   </tr>
   <tr>
     <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#birthday"><img src="media/birthday.avif" width="100%" alt="几百个气球接连爆掉，后面的数字一直数到 23"></a>
+      <b>23 个人，一半机会撞生日</b><br>
+      每个气球是一场派对，有两人同一天生日就爆。
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#eigenvectors"><img src="media/eigenvectors.avif" width="100%" alt="一盘发光的珠子被矩阵拉伸，只有两条白色珠链方向不变"></a>
+      <b>特征向量，怎么推都不转向</b><br>
+      找出矩阵怎么推也推不歪的方向。
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#slide"><img src="media/slide.avif" width="100%" alt="41 颗弹珠从 41 条滑梯上比赛，弯的那条黄色滑梯赢了"></a>
+      <b>直滑梯最短，却输了</b><br>
+      一条滑梯一颗弹珠，谁先到？
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#rainbow"><img src="media/rainbow.avif" width="100%" alt="彩球拼成的彩虹。镜头绕到侧面，它变成一个圆锥，锥尖在一个小人的眼睛里"></a>
+      <b>彩虹是个圆锥，锥尖在你眼睛里</b><br>
+      绕到侧面去看，一道彩虹会散成满天雨滴。
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#primes"><img src="media/primes.avif" width="100%" alt="标着数字的球绕成螺旋，拧着拧着，黑色的质数全部站进 8 条直线"></a>
+      <b>拧到 30，质数突然排好了队</b><br>
+      每圈 29 颗、31 颗都散着，拧到 30 颗，一下子站成 8 条直线。
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#hopf"><img src="media/hopf.avif" width="100%" alt="两两相扣的彩色圆环不停翻卷"></a>
+      <b>四维球面的影子</b><br>
+      无数个圆两两相扣，却从不相碰。
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#pendulum"><img src="media/pendulum.avif" width="100%" alt="几千个摆像彩色丝绸一样展开，然后散掉"></a>
+      <b>差之毫厘</b><br>
+      几千个双摆同时松手，起点几乎一模一样。
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#honeycomb"><img src="media/honeycomb.avif" width="100%" alt="金色的圆房间挤成六边形，一只蜜蜂又把它们搅乱"></a>
+      <b>圆房间一挤，就成了六边形</b><br>
+      把小蜜蜂拖进蜂巢，搅一搅。
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#pagerank"><img src="media/pagerank.avif" width="100%" alt="一股股弹珠在网页之间跳，最粗的那股转向另一个网页，那里立刻堆起高塔"></a>
+      <b>大人物推荐一次，胜过小人物十次</b><br>
+      把最粗的那股弹珠引向没人看的网页，它马上就红了。
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#descent"><img src="media/descent.avif" width="100%" alt="小球在彩色的立体地形上往下滚"></a>
+      <b>AI 就是这样下山的</b><br>
+      训练模型，就是在一片地形上找最低点。
+    </td>
+    <td valign="top">
       <a href="https://moving-math.pjstack.dev/zh/#complex"><img src="media/complex.avif" width="100%" alt="彩虹色绕着黑白圆点旋转"></a>
       <b>给复数上色</b><br>
       拖动黑白圆点，颜色会绕着它们转。
     </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/zh/#derivative"><img src="media/derivative.avif" width="100%" alt="滑雪的人在雪坡上，旁边标着斜率"></a>
+      <b>导数就是滑雪板有多斜</b><br>
+      一堂六步的小课，边玩边猜。
+    </td>
+  </tr>
+  <tr>
     <td valign="top">
       <a href="https://moving-math.pjstack.dev/zh/#turing"><img src="media/turing.avif" width="100%" alt="黄色底上，黑亮的斑点不断长大、分裂"></a>
       <b>豹纹是算出来的</b><br>
@@ -130,12 +110,43 @@ npx skills add stackloomdev/moving-math
       <b>走不到边的圆盘</b><br>
       每一块都一样大，只是越远看着越小。
     </td>
+    <td valign="top">
+      <a href="CONTRIBUTING.zh-CN.md"><img src="media/yours-zh.svg" width="100%" alt="一个空的对话气泡，光标在闪"></a>
+      <b>下一个是你的</b><br>
+      一句话就够了，做好了<a href="CONTRIBUTING.zh-CN.md">投稿给我们</a>。
+    </td>
   </tr>
 </table>
 
-还有一堂六步的小课：[导数就是滑雪板有多斜](https://moving-math.pjstack.dev/zh/#derivative)。
+## 没有你想看的？让 AI 做一个
 
-网站上的每一帧都在浏览器里实时算出来。动画不需要框架，不用打包，也不依赖别的库。
+仓库里附了一个给 AI 编程助手用的 skill。
+
+```sh
+npx skills add stackloomdev/moving-math
+```
+
+```text
+/moving-math 天为什么是蓝的？
+```
+
+AI 会先想好用什么画面，再写代码，自己打开浏览器检查，最后给你一个双击就能打开的网页文件。可以上手拖，可以拨滑块，也可以直接发给学生。
+
+**目前只用 Claude 测试过**，Codex 和 Gemini 的模型还没有测试。如果你试了，欢迎[告诉我们效果怎么样](https://github.com/stackloomdev/moving-math/issues/new)。需要 Node 22 或更新的版本，还要有 Chrome、Chromium 或 Edge，AI 才能看到自己做的画面。
+
+上面的动画里，有 7 个就是这么来的：
+
+| 我们说的 | 做出来的 | 分钟 |
+| --- | --- | --- |
+| “特征向量到底长什么样？给我做个能玩的动画，我在学线性代数，看来看去全是公式”（原话是英文） | [特征向量，怎么推都不转向](https://moving-math.pjstack.dev/zh/#eigenvectors) | 4 |
+| “嘿，能不能做个互动的东西，讲讲为什么弯滑梯比直的快？我看过一个讲最速降线的视频，想给孩子看看”（原话是英文） | [直滑梯最短，却输了](https://moving-math.pjstack.dev/zh/#slide) | 5 |
+| “为什么蜂巢偏偏是六边形的？给我女儿做个能玩的” | [圆房间一挤，就成了六边形](https://moving-math.pjstack.dev/zh/#honeycomb) | 6 |
+| “我教计算机入门课。做个学生能玩的东西，讲讲 PageRank 怎么判断网页重不重要”（原话是英文） | [大人物推荐一次，胜过小人物十次](https://moving-math.pjstack.dev/zh/#pagerank) | 16 |
+| “为什么彩虹是弯的？用动画给我讲明白” | [彩虹是个圆锥，锥尖在你眼睛里](https://moving-math.pjstack.dev/zh/#rainbow) | 33 |
+| “用动画讲讲生日悖论” | [23 个人，一半机会撞生日](https://moving-math.pjstack.dev/zh/#birthday) | 36 |
+| “质数到底有没有规律？想做个能玩的动画给学生看” | [拧到 30，质数突然排好了队](https://moving-math.pjstack.dev/zh/#primes) | 42 |
+
+关于动画的要求，我们只说了这些（原文或译文）。动手的 Claude 都没见过这个项目，只有这个 skill。之后我们翻译、删减了文字，做了两处小修正。
 
 ## 放进你自己的网页
 

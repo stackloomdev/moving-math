@@ -37,8 +37,8 @@ button, input { font: inherit; color: inherit }
 /* ---- First screen: a sentence, and the animation it turned into ---- */
 .intro {
   position: relative; overflow: hidden; isolation: isolate; display: grid;
-  grid-template: "top stage" minmax(74px, 1fr) "pitch stage" auto "get stage" auto "end stage" minmax(26px, 1fr) / minmax(0, 46fr) minmax(0, 54fr);
-  height: 100vh; height: 100svh; min-height: 640px; max-height: 1000px;
+  grid-template: "top stage" minmax(74px, 1fr) "pitch stage" auto "start stage" auto "end stage" minmax(26px, 1fr) / minmax(0, 46fr) minmax(0, 54fr);
+  height: 100vh; height: 100svh; min-height: 560px; max-height: 1000px;
   background: var(--bg); color: var(--ink); transition: color .5s .3s;
 }
 /* A flood of color, and the new animation with it, spread from the bubble */
@@ -52,12 +52,12 @@ button, input { font: inherit; color: inherit }
 .intro nav a, .intro nav button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; border: 0; background: none; font-weight: 700; cursor: pointer; text-decoration: none }
 .intro nav a:hover, .intro nav button:hover { text-decoration: underline; text-underline-offset: 5px }
 .pitch { grid-area: pitch; padding-left: var(--side) }
-.get { grid-area: get; padding: 22px 0 0 var(--side) }
 .intro { --side: clamp(18px, 4.6vw, 84px) }
-.intro h1 { font-size: min(7.1vw, 14.4vh); line-height: 1.08; letter-spacing: -.01em; white-space: nowrap }
+.intro h1 { font-size: min(8vw, 19vh); line-height: 1.06; letter-spacing: -.01em; white-space: nowrap }
 .intro h1 > span { display: block }
-html[lang=en] .intro h1 { font-size: min(6.5vw, 14.6vh); line-height: 1.04 }
-.asked { display: grid; margin-top: 24px }
+html[lang=en] .intro h1 { font-size: min(6.75vw, 19vh); line-height: 1.04 }
+.more { margin-top: 18px; font-size: clamp(19px, 1.72vw, 27px); font-weight: 700; line-height: 1.4; text-wrap: balance }
+.asked { display: grid; margin-top: 20px }
 .asked .ask { grid-area: 1 / 1; align-self: start; max-width: 31em; visibility: hidden; padding: 13px 24px 15px; border-radius: 28px 28px 28px 7px; font-size: 20px; transition: background .5s .3s, color .5s .3s }
 .asked .now { visibility: visible }
 .asked .now.sent { animation: sent .45s }
@@ -74,45 +74,38 @@ html[lang=en] .intro h1 { font-size: min(6.5vw, 14.6vh); line-height: 1.04 }
 .dots button { width: 30px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer }
 .dots button::before { content: ""; display: block; width: 11px; height: 11px; margin: auto; border: 2.5px solid currentColor; border-radius: 50% }
 .dots [aria-pressed=true]::before { background: currentColor }
-.install { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; padding: 5px 5px 5px 20px; border: 2.5px solid currentColor; border-radius: 99px }
-.install code { overflow-x: auto; white-space: nowrap; font: 700 16px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; scrollbar-width: none }
-.install button { flex: none; min-width: 84px; min-height: 42px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 700; cursor: pointer; transition: background .5s .3s, color .5s .3s }
-.install ~ p { max-width: 34em; margin-top: 9px; font-size: 16px; line-height: 1.5; text-wrap: balance }
-.start { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px }
+.start { display: flex; flex-wrap: wrap; gap: 10px }
+.intro .start { grid-area: start; padding: 20px 0 0 var(--side) }
 .go { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 30px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: 18px; font-weight: 700; text-decoration: none; transition: background .5s .3s, color .5s .3s, transform .2s }
 .go:hover { transform: scale(1.05) }
 .go svg { width: 22px; height: 22px; fill: currentColor }
 .go.line { background: none; color: inherit; box-shadow: inset 0 0 0 2.5px currentColor; transition: transform .2s }
 
 @media (max-width: 860px), (max-aspect-ratio: 1) {
-  .intro { --side: var(--gutter); grid-template: "top" 62px "pitch" auto "stage" clamp(300px, 46vh, 620px) "get" auto / minmax(0, 1fr); height: auto; max-height: none; min-height: 0; padding-bottom: 26px }
+  .intro { --side: var(--gutter); grid-template: "top" 62px "pitch" auto "stage" clamp(300px, 46vh, 620px) "start" auto / minmax(0, 1fr); height: auto; max-height: none; min-height: 0; padding-bottom: 26px }
   .intro nav { right: 0; padding-right: calc(var(--gutter) - 11px) }
-  .pitch, .get { padding-right: var(--gutter) }
-  .intro h1, html[lang=en] .intro h1 { font-size: min(14.2vw, 92px) }
-  .asked { margin-top: 16px }
+  .pitch, .intro .start { padding-right: var(--gutter) }
+  .intro h1 { font-size: min(17.4vw, 118px) }
+  html[lang=en] .intro h1 { font-size: min(14.6vw, 104px) }
+  .more { margin-top: 12px; font-size: min(4.45vw, 25px) }
+  .asked { margin-top: 14px }
   .asked .ask { padding: 10px 18px 11px; border-radius: 24px 24px 24px 6px; font-size: 17px }
   .peek { bottom: 8px; font-size: 16px }
 }
-/* Too narrow for the command in one line */
-@media (max-width: 480px), (min-width: 861px) and (max-width: 1130px) and (min-aspect-ratio: 1) {
-  .install { border-radius: 26px }
-  .install code { white-space: normal; font-size: 15px; line-height: 1.4 }
-}
 /* Laptops: everything up to the buttons should fit without scrolling */
-@media (max-height: 760px) and (min-width: 861px) and (min-aspect-ratio: 1) {
-  .intro { min-height: 600px; grid-template-rows: minmax(62px, 1fr) auto auto minmax(14px, 1fr) }
-  .intro h1, html[lang=en] .intro h1 { font-size: min(6.5vw, 12.4vh) }
+@media (max-height: 700px) and (min-width: 861px) and (min-aspect-ratio: 1) {
+  .intro { grid-template-rows: minmax(60px, 1fr) auto auto minmax(14px, 1fr) }
   .intro nav { padding-top: 8px; padding-bottom: 8px }
-  .asked { margin-top: 16px }
+  .more { margin-top: 12px }
+  .asked { margin-top: 14px }
   .asked .ask { padding: 10px 20px 12px; font-size: 18px }
-  .get { padding-top: 10px }
-  .start { margin-top: 12px }
-  .go { min-height: 50px }
+  .intro .start { padding-top: 12px }
 }
 @media (prefers-reduced-motion: reduce) { .floods i, .act { transition: none !important } }
 
-/* ---- Between the two walls: the sculpture ---- */
+/* ---- The end of the page: the sculpture ---- */
 .hero {
+  --ink: var(--small, #2b0620); --bg: #ff4b2e;
   position: relative; overflow: hidden; isolation: isolate;
   height: 100vh; max-height: 1000px; min-height: 560px;
   background: #ff4b2e; color: var(--small, #2b0620); transition: color .9s;
@@ -129,6 +122,7 @@ html[lang=en] .giant > span { gap: .2em }
 .sculpture:active { cursor: grabbing }
 .foot { position: absolute; inset: auto var(--gutter) var(--gutter); display: flex; justify-content: space-between; align-items: flex-end; gap: 14px 24px; pointer-events: none }
 .lead { max-width: 21em; text-wrap: balance; font-weight: 700; font-size: 20px; line-height: 1.5 }
+.lead .go { margin-top: 12px }
 .lead > *, .foot .dots { pointer-events: auto }
 .foot .now { text-align: right }
 .foot .now strong { display: block; min-height: 31px; font: var(--heavy) 24px/1.3 var(--serif) }
@@ -156,8 +150,7 @@ html[lang=en] .giant > span { gap: .2em }
 @media (max-width: 700px) and (max-height: 620px) { .foot .now { display: none } }
 
 /* ---- The wall: edge to edge, no gaps ---- */
-.wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(330px, 29vw, 470px); grid-auto-flow: dense; scroll-margin-top: 0 }
-#made { grid-auto-rows: clamp(390px, 33.5vw, 560px) }
+.wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(370px, 31.5vw, 520px); grid-auto-flow: dense; scroll-margin-top: 0 }
 .band { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 16px 6vw; padding: clamp(44px, 6vw, 92px) var(--gutter) clamp(24px, 2.8vw, 44px) clamp(18px, 4.6vw, 84px) }
 .band h2 { font-size: clamp(34px, 4.6vw, 68px); line-height: 1.1; text-wrap: balance }
 .band p { max-width: 34em; text-wrap: pretty }
@@ -186,7 +179,7 @@ html[lang=en] .giant > span { gap: .2em }
   .tile { grid-column: span 1 }
   .tile.big, .tile.wide { grid-column: span 2 }
   .tile.big { grid-row: span 1; height: auto }
-  .wall, #made { grid-auto-rows: auto }
+  .wall { grid-auto-rows: auto }
   .tile .view { flex: none; aspect-ratio: 1 }
   .tile.big .view, .tile.wide .view { aspect-ratio: 16/10 }
   .tile.tall { grid-row: span 1 }
@@ -197,6 +190,27 @@ html[lang=en] .giant > span { gap: .2em }
   .tile .view, .tile.wide .view { aspect-ratio: 1.08 }
   .tile.big .view { aspect-ratio: 1 }
 }
+
+/* ---- Let AI make one ---- */
+.make { --bg: #ff4b2e; --ink: #2b0620; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 0 5vw; padding-right: clamp(18px, 5vw, 90px); background: var(--bg); color: var(--ink) }
+.make h2 { font-size: clamp(32px, 4.2vw, 60px); line-height: 1.14; text-wrap: balance }
+.make p { max-width: 33em; margin-top: 14px; font-size: 18px; text-wrap: pretty }
+.install { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin-top: 24px; padding: 5px 5px 5px 20px; border: 2.5px solid currentColor; border-radius: 99px }
+.install code { overflow-x: auto; white-space: nowrap; font: 700 16px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; scrollbar-width: none }
+.install button { flex: none; min-width: 84px; min-height: 42px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 700; cursor: pointer; transition: background .5s .3s, color .5s .3s }
+.make .install ~ p + p + p, .make .install ~ p + p + p + p { font-size: 16px }
+.wish { align-self: center; padding: clamp(26px, 3.4vw, 54px); border-radius: 60px 60px 60px 14px; background: var(--ink); color: #ffe9d2 }
+.wish code { font: 700 clamp(16px, 1.5vw, 22px)/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; opacity: .75 }
+.wish p { min-height: 2.4em; margin: 10px 0 0; font: var(--heavy) clamp(34px, 4.4vw, 64px)/1.2 var(--serif); text-wrap: balance }
+html[lang=en] .wish p { min-height: 3.6em }
+.wish .rest { color: transparent }
+.wish .rest::before { content: ""; position: absolute; width: 4px; height: 1.05em; margin: .08em 0 0 4px; background: #ffe9d2 }
+@media (max-width: 860px) {
+  .make { grid-template-columns: minmax(0, 1fr); gap: 26px 0; padding: 0 var(--gutter) 44px }
+  .make .words { padding-right: 0; padding-left: 0; padding-bottom: 0 }
+  .wish { border-radius: 40px 40px 40px 10px }
+}
+@media (max-width: 480px) { .install { border-radius: 26px } .install code { white-space: normal; font-size: 15px; line-height: 1.4 } }
 
 /* ---- How to use it ---- */
 .use { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; background: #ffdc4a; color: #3a1a08 }
@@ -209,7 +223,6 @@ pre { margin: 0; overflow-x: auto; font: 15px/1.9 ui-monospace, "SF Mono", Menlo
 @media (max-width: 860px) { .use { grid-template-columns: minmax(0, 1fr) } .words { padding-bottom: 0 } }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 30px; padding: 40px var(--gutter) 44px }
-footer { --ink: #fff; --bg: #17122b }
 
 /* ---- Full-screen player ---- */
 dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg); color: var(--ink) }

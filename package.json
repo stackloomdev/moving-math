@@ -1,7 +1,7 @@
 {
   "name": "moving-math",
   "version": "0.1.0",
-  "description": "Say one sentence, and AI turns it into a math animation you can play with",
+  "description": "Math animations you can play with, and a skill that lets AI make new ones",
   "type": "module",
   "license": "MIT",
   "homepage": "https://moving-math.pjstack.dev/",

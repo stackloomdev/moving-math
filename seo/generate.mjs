@@ -95,7 +95,7 @@ const bubble = (d, lang, full) => {
 const template = await read('index.html')
 const head = /<!-- metadata -->[\s\S]*?<!-- \/metadata -->/
 function gallery(lang) {
-  const tiles = list => list.map(d => {
+  const tiles = demos.map(d => {
     const href = local(homes[lang].path, pathFor(d, lang))
     const name = escape(d.title[lang])
     return `  <article class="tile${d.size ? ' ' + d.size : ''}" data-demo="${d.id}" style="--bg:${d.bg};--ink:${d.ink}">
@@ -112,9 +112,9 @@ function gallery(lang) {
   let html = template.replace(head, () => metadata(lang))
     .replace(/<header class="intro"[^>]*>/, () => `<header class="intro" style="--bg:${first.bg};--ink:${first.ink}">`)
     .replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1>${words}</h1>`)
+    .replace(/<p class="more">[^<]*/, () => `<p class="more">${escape(homes[lang].more)}`)
     .replace(/<div class="asked">[\s\S]*?<\/div>/, () => `<div class="asked">\n${[line(first, ' now'), ...later.map(d => line(d))].join('\n')}\n    </div>`)
-    .replace(/(<div class="wall" id="made">)[\s\S]*?\n  <\/div>(?=\s*<section class="hero">)/, (_, start) => `${start}\n${tiles(demos.filter(d => d.ask))}\n  </div>`)
-    .replace(/(<div class="wall" id="ten">)[\s\S]*?\n  <\/div>(?=\s*<\/main>)/, (_, start) => `${start}\n${tiles(demos.filter(d => !d.ask))}\n  </div>`)
+    .replace(/(<div class="wall">)[\s\S]*?\n  <\/div>(?=\s*<\/main>)/, (_, start) => `${start}\n${tiles}\n  </div>`)
   if (lang === 'zh') {
     html = html.replace('<html lang="en">', '<html lang="zh-CN">')
       .replace('id="language" href="zh/" hreflang="zh-Hans"', 'id="language" href="../" hreflang="en"')

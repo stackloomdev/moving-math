@@ -45,7 +45,7 @@ function paper(w, h) {
 
 /** Fonts have to be there before the first letter is drawn, and chance has to repeat itself */
 async function prepare() {
-  const say = Object.values(homes).flatMap(home => home.heading).join('') + demos.filter(d => d.ask).map(d => d.ask.en + d.ask.zh).join('')
+  const say = Object.values(homes).flatMap(home => [...home.heading, home.more]).join('') + demos.filter(d => d.ask).map(d => d.ask.en + d.ask.zh).join('')
   await Promise.all(['400 60px "Abril Fatface"', '700 20px "Source Sans 3"', '900 60px "Noto Serif SC"', '700 20px "Noto Sans SC"'].map(font => document.fonts.load(font, say)))
   let seed = 7
   Math.random = () => (seed = (seed * 48271) % 2147483647) / 2147483647
@@ -142,8 +142,9 @@ function poster(lang, w, h, cast) {
   const [canvas, x] = paper(w, h)
   const left = Math.round(w * 0.45) // where the picture begins
   const side = 38 * k
-  const big = (zh ? 67 : 61.5) * k
-  const row = big * (zh ? 1.16 : 1.06)
+  const { heading, more } = homes[lang]
+  const big = (zh ? 75 : 60) * k
+  const row = big * (zh ? 1.12 : 1.06)
   const text = (zh ? 18.5 : 19) * k
   const line = text * 1.4
   const serif = `${zh ? '900' : '400'} ${big}px ${zh ? '"Noto Serif SC"' : '"Abril Fatface"'}`
@@ -160,8 +161,11 @@ function poster(lang, w, h, cast) {
     act.wide = Math.max(...act.lines.map(l => x.measureText(l.trimEnd()).width)) + 40 * k
     act.high = act.lines.length * line + 22 * k
   }
-  const top = (h - row * 3 - 26 * k - Math.max(...cast.map(act => act.high))) / 2
-  const under = top + row * 3 + 26 * k
+  const cut = more.search(/[,，]/) + 1
+  const second = x.measureText(more).width > left - side - 12 * k ? [more.slice(0, cut), more.slice(cut).trim()] : [more]
+  const top = (h - row * heading.length - 34 * k - second.length * line - Math.max(...cast.map(act => act.high))) / 2
+  const below = top + row * heading.length + 12 * k
+  const under = below + second.length * line + 18 * k
 
   function picture({ d, live }) {
     x.fillStyle = d.bg
@@ -194,8 +198,10 @@ function poster(lang, w, h, cast) {
     x.fillStyle = ink
     x.font = serif
     x.letterSpacing = `${-big * 0.01}px`
-    homes[lang].heading.forEach((words, i) => x.fillText(words, side - big * 0.03, top + row * i + big * (zh ? 0.92 : 0.82)))
+    heading.forEach((words, i) => x.fillText(words, side - big * 0.03, top + row * i + big * (zh ? 0.92 : 0.82)))
     x.letterSpacing = '0px'
+    x.font = sans
+    second.forEach((words, i) => x.fillText(words, side, below + line * (i + 0.73)))
 
     const pop = u > SENT && u < SENT + 0.4 ? 1 + 0.05 * Math.sin(((u - SENT) / 0.4) * Math.PI) : 1
     x.save()
