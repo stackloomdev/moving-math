@@ -1,5 +1,8 @@
 // node test.mjs  checks the math behind the pictures, and that the player brings back what the browser switches off
 import assert from 'node:assert/strict'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 
 globalThis.Path2D = class {} // some demos prepare their brushes on import; Node has no canvas
@@ -9,6 +12,7 @@ const { toCircles } = await import('./demos/fourier.js')
 const { GOLDEN } = await import('./demos/sunflower.js')
 const { builders } = await import('./demos/shapes.js')
 const { demos } = await import('./demos/index.js')
+const { opening } = await import('./seo/paths.js')
 
 test('the double pendulum keeps its energy', () => {
   const energy = ([a, b, u, v]) => u * u + 0.5 * v * v + u * v * Math.cos(a - b) - 9.8 * (2 * Math.cos(a) + Math.cos(b))
@@ -56,9 +60,44 @@ for (const name in builders) {
   })
 }
 
+for (const file of readdirSync(new URL('./demos/', import.meta.url)).filter(f => !f.includes('worker'))) {
+  const { facts = [] } = await import(`./demos/${file}`)
+  for (const [claim, holds] of facts) test(`${file.slice(0, -3)}: ${claim}`, () => assert.ok(holds()))
+}
+
+test('the first screen shows what an AI made, and changes color every time', () => {
+  const cast = opening.map(id => demos.find(d => d.id === id))
+  for (const [i, d] of cast.entries()) {
+    assert.ok(d?.ask, opening[i])
+    assert.ok(['en', 'zh'].includes(d.ask.from), d.id)
+    assert.notEqual(d.bg, cast[(i + 1) % cast.length].bg, d.id)
+  }
+})
+
 test('every demo speaks both languages', () => {
-  const texts = d => [d.title, d.line, d.text, d.hint, d.page, ...(d.controls ?? []).flatMap(c => [c.label, c.placeholder, ...(c.options ?? []).map(o => o[1])])]
+  const texts = d => [d.title, d.line, d.text, d.hint, d.page, d.ask, ...(d.controls ?? []).flatMap(c => [c.label, c.placeholder, ...(c.options ?? []).map(o => o[1])])]
   for (const d of demos) for (const text of texts(d)) if (text) assert.ok(text.en && text.zh, `${d.id} is missing a translation`)
+})
+
+test('the skill carries the same player and examples as the site', async () => {
+  const { stale } = await import('./skills/sync.mjs')
+  assert.deepEqual(stale(), [], 'run node skills/sync.mjs')
+})
+
+test('the skill packs a scene into one page that needs nothing else', async () => {
+  const { pack } = await import('./skills/moving-math/scripts/pack.mjs')
+  const folder = mkdtempSync(join(tmpdir(), 'moving-math-'))
+  const file = join(folder, 'dot.js')
+  writeFileSync(file, `import { ramp, rgb as split } from '../lib/gl.js'
+export const scene = { defaults: {}, create: () => ({ frame() {} }) }
+export const page = { bg: '#000000', ink: '#ffffff', title: 'A <dot>', text: 'Hi', tex: 'x^2' }
+export const facts = [['a gradient starts at its first color', () => ramp(['#ff0000', '#00ff00'])(0)[0] > 0.99 && split('#ff0000')[0] === 1]]`)
+  const html = readFileSync((await pack(file)).out, 'utf8')
+  assert.doesNotMatch(html, /^\s*(import|export) |\{\{\w+\}\}/m)
+  assert.ok(html.includes('<title>A &lt;dot&gt;</title>') && html.includes('<math') && html.includes('split } = helpers'))
+  writeFileSync(file, "import three from 'three'\nexport const scene = {}\nexport const page = {}")
+  await assert.rejects(pack(file), /only "import/)
+  rmSync(folder, { recursive: true })
 })
 
 /* Just enough of a browser for the player: canvases that can be switched off, and a screen we scroll by hand */
@@ -85,7 +124,7 @@ Object.assign(globalThis, {
   ResizeObserver: class extends Observer { constructor(tell) { super(); this.observe = () => tell() } },
   IntersectionObserver: class extends Observer { constructor(tell) { super(); scroll = tell } },
 })
-const { play } = await import('./lib/play.js')
+const { motion, play } = await import('./lib/play.js')
 const pass = seconds => { for (let i = 0; i < seconds * 20; i++) frames.shift()?.((now += 50)) }
 
 /** Play something that only counts how often it is started */
@@ -131,5 +170,29 @@ test('an animation that worked before is not given up when WebGL is missing for 
   assert.equal(count.starts, 2, 'tries at once')
   count.refuse = false; pass(1)
   assert.equal(count.starts, 3, 'and again a second later')
+  run.stop()
+})
+
+test('a slow machine gets fewer pixels, a phone that saves power keeps them all', () => {
+  const width = cost => { // cost: seconds per frame at a given number of pixels
+    const run = play({ heavy: true, defaults: {}, create: () => ({ frame() {} }) }, { append() {} })
+    scroll([{ isIntersecting: true }])
+    for (let i = 0; i < 600; i++) frames.shift()?.((now += cost((run.canvas.width / 300) ** 2) * 1000))
+    run.stop()
+    return run.canvas.width
+  }
+  assert.ok(width(pixels => 0.004 + 0.05 * pixels) < 230, 'slow because of the pixels')
+  assert.equal(width(() => 1 / 30), 300, 'never more than 30 frames a second')
+  assert.equal(width(() => 1 / 60), 300, 'fast enough')
+})
+
+test('with animations turned off, a changed setting still arrives at its new picture', () => {
+  let shown = 0
+  const run = play({ defaults: { goal: 0 }, create: ({ state }) => ({ frame(dt) { assert.ok(dt <= 0.05); shown += (state.goal - shown) * (1 - Math.exp(-dt * 6)) } }) }, { append() {} })
+  motion.on = false
+  scroll([{ isIntersecting: true }]); pass(1)
+  run.set({ goal: 1 })
+  assert.ok(shown > 0.99)
+  motion.on = true
   run.stop()
 })

@@ -1,20 +1,147 @@
 // The catalog: name, colors, explanation and controls of every animation on the site.
-// Text comes in two languages as { en, zh }
+// Text comes in two languages as { en, zh }. fade: let the picture fade into the ground where it meets the text.
+// ask is what an AI was told to make it, and the language that was in
+import { birthday, words as party } from './birthday.js'
 import { complex } from './complex.js'
 import { descent } from './descent.js'
+import { eigenvectors, MIRROR, QUARTER, words as matrix } from './eigenvectors.js'
 import { fourier } from './fourier.js'
+import { honeycomb, words as comb } from './honeycomb.js'
 import { hopf } from './hopf.js'
 import { hyperbolic } from './hyperbolic.js'
 import { julia } from './julia.js'
+import { pagerank } from './pagerank.js'
 import { pendulum } from './pendulum.js'
+import { primes } from './primes.js'
+import { rainbow } from './rainbow.js'
 import { skier } from './skier.js'
+import { slide, words as race } from './slide.js'
 import { GOLDEN, sunflower } from './sunflower.js'
 import { turing } from './turing.js'
 
 const number = (v, d = 2) => v.toFixed(d).replace('-', '−')
+const both = words => ({ en: { words: words.en }, zh: { words: words.zh } })
 const lettering = '400 1em "Abril Fatface","Noto Serif SC","Songti SC","SimSun",serif'
 
 export const demos = [
+  {
+    id: 'birthday', scene: birthday, size: 'big', bg: '#ffd21f', ink: '#2d0a5e', options: both(party),
+    ask: { en: 'Explain the birthday paradox with an animation', zh: '用动画讲讲生日悖论', from: 'zh' },
+    title: { en: '23 guests, and half the balloons are gone', zh: '23 个人，一半机会撞生日' },
+    line: { en: 'Every balloon is a party. Two guests with the same birthday, and it bursts.', zh: '每个气球是一场派对，有两人同一天生日就爆。' },
+    text: {
+      en: 'Each balloon is a party, and the beads are its guests, placed around a ring by birthday. The closer two birthdays, the redder the balloon. The same day, and bang! At 23 guests half are gone, because every pair counts, and 23 people make 253 pairs. That is the birthday paradox.',
+      zh: '每个气球是一场派对，小圆珠是客人，按生日围成一圈。生日越近，气球越红；同一天，砰！才 23 人就爆掉一半：不光你要跟人比，每两个人都要比，一共 253 对。这就是生日悖论。',
+    },
+    tex: '1-\\tfrac{364}{365}\\cdot\\tfrac{363}{365}\\cdots\\tfrac{343}{365}\\approx 50.7\\%',
+    hint: { en: 'Press and hold to blow up a balloon of your own.', zh: '按住画面，吹爆一个自己的气球。' },
+    controls: [
+      { type: 'range', key: 'people', label: { en: 'Guests at each party', zh: '每场派对的人数' }, min: 1, max: 80, step: 1, start: 4, live: s => s.now ?? 4, format: v => ({ en: `${v}`, zh: `${v} 人` }) },
+      { type: 'choice', key: 'rule', label: { en: 'It bursts when', zh: '谁和谁同一天才爆' }, options: [['any', { en: 'any two match', zh: '任意两人' }], ['me', { en: 'one matches you', zh: '有人和你' }]] },
+    ],
+  },
+  {
+    id: 'eigenvectors', scene: eigenvectors, size: 'tall', bg: '#1b0d38', ink: '#ffffff', options: both(matrix),
+    ask: {
+      en: 'what does an eigenvector actually look like? make me an animation i can play with', zh: '特征向量到底长什么样？给我做个能玩的动画', from: 'en',
+      more: { en: ', i’m taking linear algebra and all i ever see is formulas', zh: '，我在学线性代数，看来看去全是公式' },
+    },
+    title: { en: 'Eigenvectors refuse to turn', zh: '特征向量，怎么推都不转向' },
+    line: { en: 'Hunt for the directions a matrix cannot knock off their line.', zh: '找出矩阵怎么推也推不歪的方向。' },
+    text: {
+      en: 'A matrix moves every dot. Most directions swing sideways: orange and pink one way, blue the other. The white chains never leave their line. They are eigenvectors: Av = λv, where λ says how far they stretch.',
+      zh: '矩阵会推动每一颗珠子。大多数方向都会偏：橙色和粉色往一边，蓝色往另一边。只有白色珠链始终留在自己那条线上，它们就是特征向量：Av = λv，λ 说的是拉长了几倍。',
+    },
+    hint: { en: 'Sweep around until Av lines up with v. Drag î or ĵ.', zh: '扫一圈，直到 Av 和 v 重合。î 和 ĵ 也能拖。' },
+    controls: [
+      { type: 'range', key: 'c', label: { en: 'Bottom-left entry of A', zh: 'A 左下角的数' }, min: -0.8, max: 0.8, step: 0.05, start: 0.7, live: s => s.now, format: v => number(v) },
+      { type: 'choice', key: 'm', label: { en: 'Or try', zh: '或者试试' }, options: [[MIRROR, { en: 'A mirror', zh: '照镜子' }], [QUARTER, { en: 'A quarter turn', zh: '转四分之一圈' }]] },
+    ],
+  },
+  {
+    id: 'slide', scene: slide, bg: '#1b2fff', ink: '#ffffff', options: both(race),
+    ask: {
+      en: 'hey can you make me something interactive that shows why a curved slide beats a straight one?', zh: '嘿，能不能做个互动的东西，讲讲为什么弯滑梯比直的快？', from: 'en',
+      more: { en: ' i saw a video about the brachistochrone once and want to show my kid', zh: '我看过一个讲最速降线的视频，想给孩子看看' },
+    },
+    title: { en: 'The straight slide is shortest, and it loses', zh: '直滑梯最短，却输了' },
+    line: { en: 'One marble per slide. Which gets there first?', zh: '一条滑梯一颗弹珠，谁先到？' },
+    text: {
+      en: 'The curve drops steeply first, so its marble gets fast early and wins on a longer road. Dots mark equal times. Dig too deep and you lose again. The best shape is a cycloid.',
+      zh: '弯的滑梯开头更陡，弹珠早早就跑快了，路更长也能赢。滑梯上的黑点隔开相等的时间。挖得太深，又会输。最快的那条叫摆线。',
+    },
+    hint: { en: 'Drag to bend your own slide, then let go!', zh: '拖出你自己的滑梯，松手开跑！' },
+    controls: [
+      { type: 'choice', key: 'show', label: { en: 'Slides', zh: '滑梯' }, options: [['lots', { en: 'Lots', zh: '很多条' }], ['two', { en: 'Just two', zh: '只看两条' }]] },
+      { type: 'action', label: { en: 'Erase my slide', zh: '擦掉我的滑梯' }, apply: { mine: null } },
+    ],
+  },
+  {
+    id: 'rainbow', scene: rainbow, size: 'big', bg: '#7ccbff', ink: '#0d1b4c', fade: true,
+    ask: { en: 'Why is a rainbow curved? Explain it to me with an animation', zh: '为什么彩虹是弯的？用动画给我讲明白', from: 'zh' },
+    title: { en: 'A rainbow is a cone, and you are its tip', zh: '彩虹是个圆锥，锥尖在你眼睛里' },
+    line: { en: 'Walk around it, and the bow falls apart into drops.', zh: '绕到侧面去看，一道彩虹会散成满天雨滴。' },
+    text: {
+      en: 'Every ball is a raindrop. Sunlight comes from behind you, and each drop sends it back, brightest about 42° off. So all the color that reaches your eye comes from one cone, and your eye is its tip. From there it looks like a circle, and the ground hides the lower half. (The band is drawn three times too wide.)',
+      zh: '彩球都是雨滴。阳光从你背后照来，雨滴把它折回去，偏开 42° 左右最亮。所以送进你眼睛的颜色都来自一个圆锥，锥尖就是你的眼睛。从那里看出去是个圆，地面截掉下半圈，剩下的就是弯的。（色带画宽了三倍。）',
+    },
+    hint: { en: 'Drag to walk around it, then lift yourself up.', zh: '拖动画面绕到侧面，再把自己升高。' },
+    controls: [
+      { type: 'range', key: 'high', label: { en: 'How high you stand', zh: '你站得多高' }, min: 0, max: 1, step: 0.01, start: 0, live: s => s.now, format: v => (v < 0.05 ? { en: 'on the ground', zh: '站在地上' } : v < 0.85 ? { en: 'rising', zh: '越升越高' } : { en: 'rain below you too', zh: '脚下也是雨' }) },
+    ],
+  },
+  {
+    id: 'primes', scene: primes, bg: '#ffc800', ink: '#1d1208', fade: true,
+    ask: { en: 'Is there a pattern in the primes? I want something my students can play with', zh: '质数到底有没有规律？想做个能玩的动画给学生看', from: 'zh' },
+    title: { en: 'Twist to 30, and the primes fall in line', zh: '拧到 30，质数突然排好了队' },
+    line: { en: 'At 29 and 31 they are scattered. At 30 they snap into 8 straight lanes.', zh: '每圈 29 颗、31 颗都散着，拧到 30 颗，一下子站成 8 条直线。' },
+    text: {
+      en: 'Wind 1, 2, 3… into a spiral, ball by ball. Black balls are primes. With exactly 30 to a turn, all of them except 2, 3 and 5 stand in 8 lanes, because every other lane is a multiple of one of those three. So there is a pattern in where they stand. How far to the next one, nobody has found a simple rule.',
+      zh: '把 1、2、3……一颗颗绕成圈，黑球是质数。每圈正好 30 颗时，除了 2、3、5，黑球全站进 8 条道，别的道上都是这三个数的倍数。站哪条道，有规律；下一颗隔多远，至今没人找到简单的规律。',
+    },
+    tex: 'p=30k+r,\\quad r\\in\\{1,7,11,13,17,19,23,29\\}',
+    hint: { en: 'Grab a ball. Drag it around to twist, flick it outwards to fly.', zh: '抓住球：转着拖是拧，往外甩是飞。' },
+    controls: [
+      { type: 'range', key: 'turn', label: { en: 'Balls to a turn', zh: '每圈' }, min: 6, max: 60, step: 1, start: 28, live: s => s.at, format: (v, s) => (s?.used ? { en: `${s.now}, in ${s.used} lanes`, zh: `${s.now} 颗，${s.used} 条道有黑球` } : { en: number(s?.now ?? v, 1), zh: `${number(s?.now ?? v, 1)} 颗` }) },
+      { type: 'choice', key: 'lit', label: { en: 'Black balls', zh: '黑球' }, options: [['primes', { en: 'Primes', zh: '质数' }], ['random', { en: 'Picked by chance', zh: '随机挑' }]] },
+    ],
+  },
+  {
+    id: 'honeycomb', scene: honeycomb, size: 'tall', bg: '#1b2fff', ink: '#ffffff', options: both(comb),
+    ask: { en: 'Why are honeycombs made of hexagons? Make something my daughter can play with', zh: '为什么蜂巢偏偏是六边形的？给我女儿做个能玩的', from: 'zh' },
+    title: { en: 'Squeeze round rooms and you get hexagons', zh: '圆房间一挤，就成了六边形' },
+    line: { en: 'Drag the bee into the comb and stir it up.', zh: '把小蜜蜂拖进蜂巢，搅一搅。' },
+    text: {
+      en: 'Press soft round rooms together until the gaps are gone. The walls go straight, mostly six to a room. Triangles, squares and hexagons all fill a floor, but hexagons need the least wax. Mathematicians have proved that no other shape does better. That is the honeycomb theorem.',
+      zh: '软软的圆房间挤在一起，缝没了，墙压直了，多半是六条边。正三角形、正方形、正六边形都能铺满，六边形最省蜡。数学家证明：换什么形状也赢不了它。这叫蜂窝定理。',
+    },
+    hint: { en: 'Press and drag the bee to mess up the rooms.', zh: '按住画面拖动小蜜蜂，把房间挤乱。' },
+    controls: [
+      { type: 'choice', key: 'shape', label: { en: 'Build the rooms as', zh: '房间盖成什么样' }, options: [['tri', { en: 'Triangles', zh: '三角形' }], ['square', { en: 'Squares', zh: '正方形' }], ['bee', { en: 'Hexagons', zh: '六边形' }]] },
+      { type: 'range', key: 'squeeze', label: { en: 'Squeeze', zh: '挤一挤' }, min: 0, max: 1, step: 0.01, start: 1, live: s => s.now, format: v => (v < 0.2 ? { en: 'round', zh: '圆圆的' } : v < 0.7 ? { en: 'touching', zh: '碰上了' } : { en: 'packed', zh: '挤紧了' }) },
+      { type: 'action', label: { en: 'Start over', zh: '重新来一遍' }, call: 'again' },
+    ],
+  },
+  {
+    id: 'pagerank', scene: pagerank, size: 'big', bg: '#ffc400', ink: '#1d1208', fade: true,
+    ask: { en: 'I teach CS 101. Make something my students can play with that shows how PageRank decides which page is important', zh: '我教计算机入门课。做个学生能玩的东西，讲讲 PageRank 怎么判断网页重不重要', from: 'en' },
+    title: { en: 'One famous friend beats ten unknown ones', zh: '大人物推荐一次，胜过小人物十次' },
+    line: { en: 'Aim the big stream of marbles at a page nobody visits, and make a star.', zh: '把最粗的那股弹珠引向没人看的网页，它马上就红了。' },
+    text: {
+      en: 'Each marble is a visitor clicking links at random, in the color of the page it left. The bigger the crowd on a page, the more its links are worth. That is PageRank, the idea Google began with.',
+      zh: '每颗弹珠是一个访客，随机点链接，颜色是它刚离开的网页。一个网页上的人越多，它给出的链接就越值钱。这就是 PageRank，谷歌起家的算法。',
+    },
+    tex: 'r_p=\\frac{0.15}{13}+0.85\\sum_{q\\to p}\\frac{r_q}{\\text{links}_q}',
+    hint: { en: 'Grab any stream and aim it at another page.', zh: '抓住任意一股弹珠，引到别的网页上。' },
+    readout: s => s.top && {
+      en: `${s.top.map(([v, n], i) => `${n} link${n === 1 ? '' : 's'}${i ? '' : n === 1 ? ' brings' : ' bring'} ${v}%${i ? '' : ' of the crowd'}`).join(', ')}.`,
+      zh: `${s.top.map(([v, n]) => `${n} 条链接带来 ${v}% 的人`).join('，')}。`,
+    },
+    controls: [
+      { type: 'range', key: 'bored', label: { en: 'Jump to a random page', zh: '随便跳到别的网页' }, min: 0, max: 1, step: 0.01, format: v => `${Math.round(v * 100)}%` },
+      { type: 'action', label: { en: 'Start over', zh: '重新开始' }, call: 'again', apply: { bored: 0.15 } },
+    ],
+  },
   {
     id: 'fourier', scene: fourier, size: 'big', bg: '#e8301c', ink: '#ffffff',
     options: {

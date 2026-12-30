@@ -12,6 +12,10 @@
 
 动手之前，先说一声你要做什么，免得和别人做重了。可以在[等人认领的点子](https://github.com/stackloomdev/moving-math/labels/help%20wanted)里挑一个留言，也可以[开一个 issue](https://github.com/stackloomdev/moving-math/issues/new) 说说你自己的点子。标了 `good first issue` 的最容易上手。
 
+**最省事的办法是用 skill。** 先装上：`npx skills add stackloomdev/moving-math`，说出你想看懂的概念，玩一玩做出来的动画，不满意就让它改。喜欢了就说“帮我投稿”，AI 会把 PR 准备好，先给你看过再提交。（目前只用 Claude 测试过。）
+
+想自己动手写，就按下面的步骤来。
+
 ### 1. 把网站跑起来
 
 先在 GitHub 上 fork 这个仓库，然后：
@@ -64,6 +68,8 @@ import { lissajous } from './lissajous.js'
 | `hint` | 一句提示，告诉大家可以拖哪里、点哪里，中英文都要写。可以不填 |
 | `controls` | 每一项是滑块 `range`、选项 `choice` 或按钮 `action`，写法参考文件里的其他动画 |
 | `bg`、`ink` | 背景色和文字颜色 |
+| `fade` | 写 `true`，画面靠近文字的那一边会慢慢融进背景。适合会被边缘切断的画面 |
+| `ask` | 如果是 AI 做的，写下你当时的原话：`{ en, zh, from }`，`from` 是你说的那种语言。网站会把它放进对话气泡 |
 | `size` | 不用填。首页最后可能会空出一块，合并时我们来调整大小 |
 
 每个动画还有一个给搜索引擎看的单独页面。这一步不用管，合并时由我们来加。
@@ -98,13 +104,13 @@ WebGL 画布离开屏幕久了，可能会被手机关掉。等它再出现时�
 node test.mjs
 ```
 
-再把窗口拉到手机那么窄看一眼。没问题就提 PR，附上一小段录屏，并说明数学原理是从哪里来的。每个 PR 只放一个动画。
+再把窗口拉到手机那么窄看一眼。没问题就提 PR，附上一张截图或一小段录屏，并说明数学原理是从哪里来的。每个 PR 只放一个动画。
 
 ## 什么样的动画算好
 
 - **能让人停下来看。** 没人碰它的时候，它自己就在动，而且好看。
 - **能上手玩。** 拖一下、点一下或者拉动滑块，画面马上有变化。
-- **数学是对的。** 能用数字验证的，就在 [`test.mjs`](test.mjs) 里加一条检查，像双摆检查能量守恒那样。
+- **数学是对的。** 能用数字验证的，就在你的文件里导出一组 `facts`，写法参考 [`demos/slide.js`](demos/slide.js)。`node test.mjs` 会逐条检查。
 - **实时计算，一个文件写完。** 不用视频，也不依赖别的库。几个动画都要用的小工具才放进 `lib/`。
 - **跑得流畅。** 所有动画都在同一个页面上。除非每个像素都要单独计算，否则用 2D 画布就好；很吃显卡的，在 `defaults` 旁边写上 `heavy: true`。
 - **好奇的十二岁孩子也看得懂。** 如果你只会写其中一种语言，就把同样的文字填进两处，在 PR 里说一声，我们来翻译。
@@ -116,9 +122,10 @@ node test.mjs
 ```sh
 node seo/generate.mjs
 node --test seo/pages.test.mjs
+node media/record.mjs lissajous   # 录一段放进 README 的动图，需要 ffmpeg
 ```
 
-改了 `index.html` 也要运行这两条，因为其他页面都是由它生成的。
+改了 `index.html` 也要运行前两条，因为其他页面都是由它生成的。改了 `lib/` 里的文件，或者 skill 自带的那几个动画，要运行 `node skills/sync.mjs`。
 
 ## 许可证
 

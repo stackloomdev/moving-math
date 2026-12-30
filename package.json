@@ -1,7 +1,7 @@
 {
   "name": "moving-math",
   "version": "0.1.0",
-  "description": "Ten pieces of math you can play with, computed live in the browser",
+  "description": "Say one sentence, and AI turns it into a math animation you can play with",
   "type": "module",
   "license": "MIT",
   "homepage": "https://moving-math.pjstack.dev/",

@@ -18,10 +18,10 @@
 <meta property="og:title" content="用傅里叶级数画出你的名字 | Moving Math">
 <meta property="og:description" content="输入中文或英文名字，调节每条轮廓的圆数，观察傅里叶级数怎样用一串旋转的圆描出笔画。">
 <meta property="og:url" content="https://moving-math.pjstack.dev/zh/fourier/">
-<meta property="og:image" content="https://moving-math.pjstack.dev/media/social.jpg">
+<meta property="og:image" content="https://moving-math.pjstack.dev/media/social-zh.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Moving Math">
+<meta property="og:image:alt" content="说一句话，AI 就能做出这样的动画">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -66,9 +66,10 @@
 <body data-topic="fourier">
 <dialog open id="player" aria-labelledby="player-title" style="--bg:#e8301c;--ink:#ffffff">
   <div class="view">
-    <noscript><img src="../../media/fourier.webp" width="540" height="360" alt="输入中文或英文名字，调节每条轮廓的圆数，观察傅里叶级数怎样用一串旋转的圆描出笔画。" style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
+    <noscript><img src="../../media/fourier.avif" width="600" height="400" alt="输入中文或英文名字，调节每条轮廓的圆数，观察傅里叶级数怎样用一串旋转的圆描出笔画。" style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
   </div>
   <main class="about">
+    
     <h1 id="player-title">用傅里叶级数画出你的名字</h1>
     <p class="text">把一个字的轮廓看成笔尖走过的闭合路径。程序沿每条轮廓取 900 个采样点，用离散傅里叶变换把运动拆成一组旋转的向量。把向量首尾相接，最后的笔尖就能近似画出这个字。</p>
     <div class="formula" data-tex="f(t)=\sum_{k} c_k\,e^{2\pi i k t}">f(t)=\sum_{k} c_k\,e^{2\pi i k t}</div>
@@ -81,7 +82,7 @@
     </details>
     <nav><a href="../../fourier/" hreflang="en">English</a> · <a href="../#wall">全部动画</a></nav>
     <div class="turn">
-      <a data-go="-1" href="../../lessons/derivative/zh.html" aria-label="导数就是滑雪板有多斜">←</a>
+      <a data-go="-1" href="../pagerank/" aria-label="大人物推荐一次，胜过小人物十次">←</a>
       <a data-go="1" href="../julia/">动一点，全都变 →</a>
     </div>
   </main>

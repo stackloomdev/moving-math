@@ -2,7 +2,7 @@ import { demos } from './demos/index.js'
 import { sculpture, shapes } from './demos/sculpture.js'
 import { sunflower } from './demos/sunflower.js'
 import { messages, motion, play } from './lib/play.js'
-import { homes, pathFor } from './seo/paths.js'
+import { asked, homes, opening, pathFor, translated } from './seo/paths.js'
 
 const topic = document.body.dataset.topic
 const siteURL = path => new URL(path || '.', import.meta.url)
@@ -27,6 +27,11 @@ const lettering = new Promise(done => {
 const language = () => (document.documentElement.lang.startsWith('zh') ? 'zh' : 'en')
 /** Text is either a plain string or { en, zh } */
 const say = text => (text && typeof text === 'object' ? text[language()] : text ?? '')
+/** Put what an AI was told into its speech bubble */
+const quote = (bubble, d, full) => {
+  const note = translated(d, language())
+  bubble.replaceChildren(asked(d, language(), full), note && ' ', note && make('small', {}, note))
+}
 const labels = []
 /** Run now, and again whenever the language changes */
 const label = action => { labels.push(action); action() }
@@ -54,9 +59,7 @@ function syncHomeLanguage() {
   document.documentElement.lang = home.lang
   const other = home === homes.zh ? homes.en : homes.zh
   const canonical = $(`link[hreflang="${home.hreflang}"]`).href
-  const heading = $('.hero h1 > span')
-  heading.lang = home.lang
-  heading.replaceChildren(make('span', {}, home.heading[0]), language() === 'en' ? ' ' : '', make('span', {}, home.heading[1]))
+  $('h1').replaceChildren(...home.heading.flatMap(line => [make('span', {}, line), language() === 'en' ? ' ' : '']))
   $('#language').href = siteURL(other.path)
   $('#language').hreflang = other.hreflang
   document.title = home.title
@@ -65,6 +68,7 @@ function syncHomeLanguage() {
   $('meta[property="og:title"]').content = home.title
   $('meta[property="og:description"]').content = home.description
   $('meta[property="og:url"]').content = canonical
+  $('meta[property="og:image"]').content = new URL(`media/${home.card}`, $('link[hreflang=en]').href).href
   $('meta[property="og:locale"]').content = home.locale
   $('meta[property="og:locale:alternate"]').content = other.locale
   const schema = $('script[type="application/ld+json"]')
@@ -86,31 +90,149 @@ label(() => {
   messages.broken = say({ en: 'This device can’t draw this one', zh: '这台设备画不了这个动画' })
   if (topic) return
   $('#wall').ariaLabel = say({ en: 'All animations', zh: '全部动画' })
-  $('.dots').ariaLabel = say({ en: 'Choose a shape', zh: '切换雕塑' })
+  $('.intro .dots').ariaLabel = say({ en: 'Choose an example', zh: '切换例子' })
+  $('.hero .dots').ariaLabel = say({ en: 'Choose a shape', zh: '切换雕塑' })
   $('.close').ariaLabel = say({ en: 'Close', zh: '关闭' })
 })
 
-/* ---- Front page ---- */
+/* ---- First screen: a sentence gets typed, and turns into the animation it led to ---- */
+const wait = ms => new Promise(done => setTimeout(done, ms))
+/** Let a color spread over everything that lies in this element */
+function flood(floods, color) {
+  const drop = make('i')
+  drop.style.background = color
+  floods.append(drop)
+  drop.offsetWidth // lay out once first, or the transition on the next line won't run
+  drop.classList.add('open')
+  while (floods.children.length > 3) floods.firstChild.remove()
+}
+
+let front = null // the animation on the first screen: { d, el, run }
+if (!topic) {
+  const STAY = 10 // seconds until the next sentence
+  const intro = $('.intro')
+  const place = $('.stage', intro)
+  const dots = $('.dots', intro)
+  const cast = opening.map(id => demos.find(d => d.id === id))
+  const bubbles = [...$('.asked', intro).children]
+  const peek = make('a', { className: 'peek' })
+  const acts = []
+  let left = STAY
+  let turn = 0
+  intro.style.background = cast[0].bg // from here on, --bg belongs to the flood on top
+  place.append(peek)
+
+  const words = () => {
+    bubbles.forEach((b, i) => { b.textContent = asked(cast[i], language()) })
+    if (front) peek.textContent = `${say(front.d.title)} ↗`
+  }
+  label(words)
+  label(() => { if (front?.d.options) front.run.set(front.d.options[language()]) }) // the words on the stage as well
+
+  async function type(bubble) {
+    const text = [...bubble.textContent]
+    const done = new Text()
+    const rest = make('span', { className: 'rest' }) // invisible, but it keeps every line where it will be
+    bubble.replaceChildren(done, rest)
+    for (let n = 0; n <= text.length && rest.isConnected; n++) {
+      done.data = text.slice(0, n).join('')
+      rest.textContent = text.slice(n).join('')
+      await wait(Math.min(60, 1500 / text.length))
+    }
+  }
+
+  async function go(i) {
+    const mine = ++turn
+    const d = cast[i]
+    const typed = motion.on && front
+    left = STAY
+    words()
+    bubbles.forEach((b, k) => { b.className = k === i ? 'ask now' : 'ask' })
+    ;[...dots.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i))
+    if (typed) await type(bubbles[i])
+    if (mine !== turn) return
+    // The new one warms up under the old one, so that nothing stutters once it comes out
+    const el = make('div', { className: d.fade ? 'act fade' : 'act' })
+    el.style.setProperty('--ground', d.bg)
+    place.append(el)
+    const run = play(d.scene, el, { ...d.options?.[language()], ready: lettering })
+    run.canvas.style.touchAction = 'pan-y' // sideways turns it, up and down still scrolls the page
+    const act = { d, el, run }
+    if (typed) await wait(400)
+    if (mine !== turn) { run.stop(); return el.remove() }
+    acts.push(act)
+    front = act
+    left = STAY
+    words()
+    bubbles[i].classList.add('sent')
+    const box = intro.getBoundingClientRect()
+    const from = bubbles[i].getBoundingClientRect()
+    const [x, y] = [from.left + from.width / 2 - box.left, from.top + from.height / 2 - box.top]
+    for (const [area, dx, dy] of [[$('.floods', intro), 0, 0], [el, place.offsetLeft, place.offsetTop]]) {
+      area.style.setProperty('--x', `${x - dx}px`)
+      area.style.setProperty('--y', `${y - dy}px`)
+      area.style.setProperty('--r', `${Math.hypot(box.width, box.height)}px`)
+    }
+    flood($('.floods', intro), d.bg)
+    el.classList.add('rise')
+    el.offsetWidth
+    el.classList.add('open')
+    intro.style.setProperty('--bg', d.bg)
+    intro.style.setProperty('--ink', d.ink)
+    peek.href = `#${d.id}`
+    await wait(1400)
+    if (!acts.includes(act)) return
+    while (acts[0] !== act) {
+      const old = acts.shift()
+      old.run.stop()
+      old.el.remove()
+    }
+    el.classList.remove('rise', 'open')
+  }
+
+  cast.forEach((d, i) => {
+    const b = make('button', { type: 'button', async onclick() { await go(i); left = Infinity } }) // chosen by hand: it may stay
+    label(() => { b.title = b.ariaLabel = say(d.title) })
+    dots.append(b)
+  })
+  go(0)
+  setInterval(() => {
+    const { pointer } = front.run
+    if (document.hidden || !motion.on || player.open || pointer.over || pointer.down || scrollY > intro.offsetHeight / 2) left = Math.max(left, 5)
+    else if (--left <= 0) go((cast.indexOf(front.d) + 1) % cast.length)
+  }, 1000)
+
+  const copy = $('.install button')
+  const code = $('.install code')
+  let copied = false
+  const name = () => { copy.textContent = say(copied ? { en: 'Copied', zh: '已复制' } : { en: 'Copy', zh: '复制' }) }
+  label(name)
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(code.textContent) } catch { return getSelection().selectAllChildren(code) }
+    copied = true
+    name()
+    await wait(1800)
+    copied = false
+    name()
+  }
+}
+
+/* ---- Between the two walls: the sculpture ---- */
+let statue = null
 if (!topic) {
   const hero = $('.hero')
-  const dots = $('.dots')
-  const floods = $('.floods')
+  const dots = $('.dots', hero)
   let now = null
-  const name = () => { $('.now strong').textContent = now ? say(now.name) : '' }
-  const run = play(sculpture, $('.sculpture'), {
+  const name = () => { $('.now strong', hero).textContent = now ? say(now.name) : '' }
+  const run = statue = play(sculpture, $('.sculpture'), {
     onShape(i) {
       now = shapes[i]
-      const flood = make('i')
-      flood.style.background = now.bg
-      floods.append(flood)
-      flood.offsetWidth // lay out once first, or the transition on the next line won't run
-      flood.classList.add('open')
-      while (floods.children.length > 3) floods.firstChild.remove()
+      flood($('.floods', hero), now.bg)
       hero.style.setProperty('--title', now.title)
       hero.style.setProperty('--small', now.small)
       hero.style.setProperty('--bg', now.bg)
       name()
-      formula($('.now .formula'), now.tex)
+      formula($('.now .formula', hero), now.tex)
       ;[...dots.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i))
     },
   })
@@ -137,16 +259,16 @@ function mountTile(d) {
   let tile = $(`#wall [data-demo="${CSS.escape(d.id)}"]`)
   // Keep new demos playable in development before their static pages are generated.
   if (!tile) {
-    const caption = make('div', { className: 'cap' }, make('h2', {}, make('a')), make('p'))
+    const caption = make('div', { className: 'cap' }, d.ask ? make('p', { className: 'ask' }) : '', make('h2', {}, make('a')), make('p'))
     tile = make('article', {}, make('div', { className: 'view' }), caption)
-    $('#wall').append(tile)
+    $(d.ask ? '#made' : '#ten').append(tile)
   }
   tile.className = `tile ${d.size ?? ''}`
   tile.style.setProperty('--bg', d.bg)
   tile.style.setProperty('--ink', d.ink)
   const cap = $('.cap', tile)
   const link = $('a', cap)
-  const line = $('p', cap)
+  const line = $('h2 + p', cap)
   d.view = $('.view', tile)
   d.view.onclick = () => { location.hash = d.id }
   link.onclick = e => {
@@ -162,6 +284,7 @@ function mountTile(d) {
     link.textContent = say(d.title)
     link.ariaLabel = name ? say(d.title) + ' · ' + name : say(d.title)
     line.textContent = say(d.line)
+    if (d.ask) quote($('.ask', cap), d)
     d.run.canvas.ariaLabel = link.ariaLabel
     if (d.options && !d.edited && shown !== language()) d.run.set(d.options[language()])
     shown = language()
@@ -198,12 +321,13 @@ const controls = {
     const id = `set-${c.key}`
     const out = make('output')
     const input = make('input', { type: 'range', id, min: c.min, max: c.max, step: c.step })
-    const show = v => { out.textContent = say(c.format(v)) }
+    const show = v => { out.textContent = say(c.format(v, run.state)) }
     input.value = run.state[c.key] ?? c.start
     show(+input.value)
-    if (c.live) input.follow = () => { // while the animation moves on its own, the slider goes along
-      if (run.state[c.key] != null || c.live(run.state) == null) return
-      input.value = c.live(run.state)
+    input.follow = () => { // the slider goes along when a drag, another control or the autopilot changes the value
+      const now = run.state[c.key] ?? c.live?.(run.state)
+      if (now == null) return
+      input.value = now
       show(+input.value)
     }
     input.oninput = () => { show(+input.value); run.set({ [c.key]: +input.value }) }
@@ -213,11 +337,9 @@ const controls = {
     const row = make('div', { className: 'choices' })
     for (const [value, text] of c.options) {
       const b = make('button', { type: 'button', textContent: say(text) })
-      b.setAttribute('aria-pressed', run.state[c.key] === value)
-      b.onclick = () => {
-        run.set({ [c.key]: value })
-        for (const other of row.children) other.setAttribute('aria-pressed', other === b)
-      }
+      b.follow = () => b.setAttribute('aria-pressed', run.state[c.key] === value)
+      b.follow()
+      b.onclick = () => { run.set({ [c.key]: value }); for (const other of row.children) other.follow() }
       row.append(b)
     }
     return make('fieldset', {}, make('legend', { textContent: say(c.label) }), row)
@@ -234,7 +356,11 @@ function fill(d) {
   player.style.setProperty('--bg', d.bg)
   player.style.setProperty('--ink', d.ink)
   player.classList.toggle('solo', !!d.page)
+  stage.classList.toggle('fade', !!d.fade)
   if (!topic) {
+    const ask = $('.ask', player)
+    ask.hidden = !d.ask
+    if (d.ask) quote(ask, d, true)
     $('#player-title').textContent = say(d.title)
     $('.text', player).textContent = say(d.text)
   }
@@ -252,17 +378,20 @@ function fill(d) {
   }
   clearInterval(ticking)
   ticking = setInterval(() => {
-    if (d.readout) $('.hint', player).textContent = `${say(d.hint)} ${d.readout(d.run.state)}`
-    for (const input of player.querySelectorAll('input')) input.follow?.()
+    if (d.readout) $('.hint', player).textContent = `${say(d.hint)} ${say(d.readout(d.run.state))}`
+    for (const control of player.querySelectorAll('input, button')) control.follow?.()
   }, 120)
 }
+
+/** Where an animation comes from when it opens: the first screen if it is on show there, or else its place on the wall */
+const seat = d => (front?.d === d && scrollY < innerHeight / 2 ? front.el : d.view)
 
 /** Carry the running canvas into or out of the player, so nothing starts over */
 function show(d) {
   if (d === current) return
   const before = current
-  const from = before ? stage : d.view
-  const to = d ? stage : before.view
+  const from = before ? stage : seat(d)
+  const to = d ? stage : seat(before)
   const change = () => {
     from.style.viewTransitionName = ''
     if (before) {
@@ -281,6 +410,7 @@ function show(d) {
       }
     } else if (player.open) player.close()
     for (const other of demos) other.run.asleep = !!d && other !== d
+    statue.asleep = front.run.asleep = !!d
     to.style.viewTransitionName = 'stage'
   }
   if (!document.startViewTransition || !motion.on || document.hidden) return change()

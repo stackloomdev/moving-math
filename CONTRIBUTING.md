@@ -12,6 +12,10 @@ There are three good ways to help:
 
 Before you start, say what you are making, so nobody else begins the same one. Leave a comment on one of the [ideas waiting for someone](https://github.com/stackloomdev/moving-math/labels/help%20wanted), or [open an issue](https://github.com/stackloomdev/moving-math/issues/new) with your own. The ones marked `good first issue` are the easiest to begin with.
 
+**The easy way is the skill.** Install it with `npx skills add stackloomdev/moving-math`, say what you want to see, play with what you get and ask for changes. Once you like it, say “send it to the gallery”. Your AI prepares the pull request and shows it to you before anything is sent. (Tested with Claude only so far.)
+
+To write one by hand, follow these steps.
+
 ### 1. Get the site running
 
 Fork this repository on GitHub, then:
@@ -64,6 +68,8 @@ Reload the page and scroll to the end to see it on the wall. http://localhost:41
 | `hint` | One line that tells people what to drag or tap, in both languages. Optional |
 | `controls` | Each one is a `range`, a `choice` or an `action` button. The other demos in the file show how to write them |
 | `bg`, `ink` | Background and text color |
+| `fade` | `true` lets the picture fade into the ground where it meets the words. Good for things that would be cut off there |
+| `ask` | If an AI made it: what you told it, word for word, as `{ en, zh, from }`. `from` is the language you used. The site shows it in a speech bubble |
 | `size` | Leave it out. The wall may end in a gap for now, and we will fit the sizes when we merge |
 
 Every demo also has a page of its own for search engines. Leave that one to us, we add it when we merge.
@@ -98,13 +104,13 @@ To see how a finished one is put together, read [`demos/sunflower.js`](demos/sun
 node test.mjs
 ```
 
-Look at it once in a window as narrow as a phone, too. Then send a pull request with a short screen recording, and say where the math comes from. One demo per pull request, please.
+Look at it once in a window as narrow as a phone, too. Then send a pull request with a picture or a short screen recording, and say where the math comes from. One demo per pull request, please.
 
 ## What makes a good demo
 
 - **It stops people scrolling.** It looks good and moves on its own before anyone touches it.
 - **You can play with it.** Drag, tap or move a slider, and something visibly changes.
-- **The math is right.** If a number can prove it, add a check to [`test.mjs`](test.mjs), the way the double pendulum checks its energy.
+- **The math is right.** If a number can prove it, export a list of `facts` from your file, as [`demos/slide.js`](demos/slide.js) does. `node test.mjs` checks every one of them.
 - **It is computed live, in one file.** No video and no packages. Only helpers that several demos share go in `lib/`.
 - **It stays smooth.** All the demos share one page. Use a 2D canvas unless every pixel needs its own calculation, and write `heavy: true` next to `defaults` if it works the graphics card hard.
 - **A curious twelve-year-old can follow the words.** If you only write one of the two languages, put the same text in both and say so in the pull request. We will translate it.
@@ -116,9 +122,10 @@ For maintainers: write its texts in [`seo/topics.mjs`](seo/topics.mjs), pick a `
 ```sh
 node seo/generate.mjs
 node --test seo/pages.test.mjs
+node media/record.mjs lissajous   # its moving picture for the README. Needs ffmpeg
 ```
 
-Run these two after changing `index.html` as well, because the other pages are built from it.
+Run the first two after changing `index.html` as well, because the other pages are built from it. After changing something in `lib/`, or one of the animations the skill carries, run `node skills/sync.mjs`.
 
 ## License
 

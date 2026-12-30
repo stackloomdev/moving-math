@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://moving-math.pjstack.dev/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/birthday/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/eigenvectors/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/slide/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/rainbow/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/primes/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/honeycomb/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/pagerank/</loc></url>
   <url><loc>https://moving-math.pjstack.dev/fourier/</loc></url>
   <url><loc>https://moving-math.pjstack.dev/julia/</loc></url>
   <url><loc>https://moving-math.pjstack.dev/sunflower/</loc></url>
@@ -12,6 +19,13 @@
   <url><loc>https://moving-math.pjstack.dev/complex/</loc></url>
   <url><loc>https://moving-math.pjstack.dev/lessons/derivative/</loc></url>
   <url><loc>https://moving-math.pjstack.dev/zh/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/zh/birthday/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/zh/eigenvectors/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/zh/slide/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/zh/rainbow/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/zh/primes/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/zh/honeycomb/</loc></url>
+  <url><loc>https://moving-math.pjstack.dev/zh/pagerank/</loc></url>
   <url><loc>https://moving-math.pjstack.dev/zh/fourier/</loc></url>
   <url><loc>https://moving-math.pjstack.dev/zh/julia/</loc></url>
   <url><loc>https://moving-math.pjstack.dev/zh/sunflower/</loc></url>

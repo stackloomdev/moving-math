@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#ff4b2e"/>
+  <path d="M96 128h408a48 48 0 0 1 48 48v48a48 48 0 0 1-48 48H60a12 12 0 0 1-12-12V176a48 48 0 0 1 48-48z" fill="#2b0620"/>
+  <text x="92" y="215" fill="#ffe9d2" fill-opacity=".72" font-family="'Source Sans 3', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="44" font-weight="700">你想看懂什么？</text>
+  <rect x="80" y="173" width="5" height="55" rx="2" fill="#ffe9d2"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>
+</svg>

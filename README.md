@@ -1,86 +1,145 @@
 <p align="right"><b>English</b> · <a href="README.zh-CN.md">中文</a></p>
 
 <a href="https://moving-math.pjstack.dev/">
-  <img src="media/hero.webp" width="100%" alt="The words Moving Math. Over a hundred thousand points gather into a knot in front of them, burst apart, and form the next shape while the whole page changes color.">
+  <img src="media/hero.avif" width="100%" alt="One sentence, and AI makes this. A question is typed into a speech bubble, color floods the page, and the answer appears as a moving picture: a rainbow of balls, a wall of bursting balloons, a disk of beads, a spiral of numbers.">
 </a>
 
-<h3 align="center">Ten pieces of math you can play with</h3>
+<h3 align="center">Say one sentence. Your AI turns it into a math animation you can play with.</h3>
 
-<p align="center">
-  Every frame is computed live in your browser. None of it is video.<br>
-  The animations need no framework, no build step and no other packages.
-</p>
+```sh
+npx skills add stackloomdev/moving-math
+```
 
-<h3 align="center"><a href="https://moving-math.pjstack.dev/">Play with it →</a></h3>
+```text
+/moving-math why is a rainbow curved?
+```
 
-<br>
+You get one HTML file that opens with a double click. Grab things, move the sliders, send it to your students.
+
+**Tested with Claude only so far.** Codex and Gemini models have not been tested yet. If you try one of them, please [tell us how it went](https://github.com/stackloomdev/moving-math/issues/new). You need Node 22 or newer, and Chrome, Chromium or Edge so the agent can look at its own work.
+
+<h3 align="center"><a href="https://moving-math.pjstack.dev/">Play with them live →</a></h3>
+
+## Each of these began with one message
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://moving-math.pjstack.dev/#fourier"><img src="media/fourier.webp" width="100%" alt="Chains of spinning circles tracing the outline of the word Euler"></a>
+      <a href="https://moving-math.pjstack.dev/#rainbow"><img src="media/rainbow.avif" width="100%" alt="A rainbow made of colored balls. The view swings around it, and it turns into a cone that ends at a person’s eye"></a>
+      <i>“Why is a rainbow curved? Explain it to me with an animation”</i> (asked in Chinese)<br>
+      <b>A rainbow is a cone, and you are its tip</b>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://moving-math.pjstack.dev/#birthday"><img src="media/birthday.avif" width="100%" alt="Hundreds of balloons bursting while the number behind them counts up to 23"></a>
+      <i>“Explain the birthday paradox with an animation”</i> (asked in Chinese)<br>
+      <b>23 guests, and half the balloons are gone</b>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#pagerank"><img src="media/pagerank.avif" width="100%" alt="Streams of marbles jump between web pages. The thickest one swings over to another page, where a tower grows"></a>
+      <i>“I teach CS 101. Make something my students can play with that shows how PageRank decides which page is important”</i><br>
+      <b>One famous friend beats ten unknown ones</b>
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#primes"><img src="media/primes.avif" width="100%" alt="A spiral of numbered balls twists until all the black ones, the primes, fall into eight straight lanes"></a>
+      <i>“Is there a pattern in the primes? I want something my students can play with”</i> (asked in Chinese)<br>
+      <b>Twist to 30, and the primes fall in line</b>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#eigenvectors"><img src="media/eigenvectors.avif" width="100%" alt="A disk of glowing beads is stretched by a matrix. Two white chains keep their direction"></a>
+      <i>“what does an eigenvector actually look like? make me an animation i can play with, i’m taking linear algebra and all i ever see is formulas”</i><br>
+      <b>Eigenvectors refuse to turn</b>
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#slide"><img src="media/slide.avif" width="100%" alt="Forty-one marbles race down forty-one slides. The curved yellow one wins"></a>
+      <i>“hey can you make me something interactive that shows why a curved slide beats a straight one? i saw a video about the brachistochrone once and want to show my kid”</i><br>
+      <b>The straight slide is shortest, and it loses</b>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#honeycomb"><img src="media/honeycomb.avif" width="100%" alt="Round golden rooms are squeezed into hexagons, then a bee stirs them up"></a>
+      <i>“Why are honeycombs made of hexagons? Make something my daughter can play with”</i> (asked in Chinese)<br>
+      <b>Squeeze round rooms and you get hexagons</b>
+    </td>
+    <td valign="top">
+      <a href="CONTRIBUTING.md"><img src="media/yours.svg" width="100%" alt="An empty speech bubble with a blinking cursor"></a>
+      <b>The next one is yours</b><br>
+      One sentence is enough. <a href="CONTRIBUTING.md">Send us what you get</a>.
+    </td>
+  </tr>
+</table>
+
+The quotes are all we said about each animation, word for word or translated. The Claude agents that answered knew nothing about this project except the skill, and took 4 to 42 minutes each. Afterwards we translated and trimmed the words and made two small fixes.
+
+## The ten that set the bar
+
+These came first. The skill learned its style from them, and whatever it makes has to hold up next to them.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://moving-math.pjstack.dev/#fourier"><img src="media/fourier.avif" width="100%" alt="Chains of spinning circles tracing the outline of the word Euler"></a>
       <b>Circles write your name</b><br>
       Type anything. A crowd of spinning circles will draw it.
     </td>
-    <td width="50%" valign="top">
-      <a href="https://moving-math.pjstack.dev/#pendulum"><img src="media/pendulum.webp" width="100%" alt="Thousands of pendulums unfolding like colored silk, then scattering"></a>
+    <td width="33%" valign="top">
+      <a href="https://moving-math.pjstack.dev/#pendulum"><img src="media/pendulum.avif" width="100%" alt="Thousands of pendulums unfolding like colored silk, then scattering"></a>
       <b>Almost the same start</b><br>
       Thousands of double pendulums, all let go at once.
     </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#hopf"><img src="media/hopf.webp" width="100%" alt="Rainbow-colored rings, all linked, folding over each other"></a>
+    <td width="33%" valign="top">
+      <a href="https://moving-math.pjstack.dev/#hopf"><img src="media/hopf.avif" width="100%" alt="Rainbow-colored rings, all linked, folding over each other"></a>
       <b>The shadow of a 4D sphere</b><br>
       Endless circles, every two linked, none touching.
     </td>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#julia"><img src="media/julia.webp" width="100%" alt="A Julia set changing shape"></a>
-      <b>Nudge one number</b><br>
-      And the whole picture rearranges itself.
-    </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#descent"><img src="media/descent.webp" width="100%" alt="Balls rolling down a colorful 3D landscape"></a>
+      <a href="https://moving-math.pjstack.dev/#julia"><img src="media/julia.avif" width="100%" alt="A Julia set changing shape"></a>
+      <b>Nudge one number</b><br>
+      And the whole picture rearranges itself.
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#descent"><img src="media/descent.avif" width="100%" alt="Balls rolling down a colorful 3D landscape"></a>
       <b>How AI rolls downhill</b><br>
       Training a model means finding the lowest point of a landscape.
     </td>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#sunflower"><img src="media/sunflower.webp" width="100%" alt="A sunflower falling apart as its angle drifts away from 137.5 degrees"></a>
+      <a href="https://moving-math.pjstack.dev/#sunflower"><img src="media/sunflower.avif" width="100%" alt="A sunflower falling apart as its angle drifts away from 137.5 degrees"></a>
       <b>Why sunflowers turn 137.5°</b><br>
       Miss the angle by a hair and the flower falls apart.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#complex"><img src="media/complex.webp" width="100%" alt="Rainbow colors swirling around black and white dots"></a>
+      <a href="https://moving-math.pjstack.dev/#complex"><img src="media/complex.avif" width="100%" alt="Rainbow colors swirling around black and white dots"></a>
       <b>Coloring complex numbers</b><br>
       Drag the dots and the colors swirl around them.
     </td>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#turing"><img src="media/turing.webp" width="100%" alt="Glossy black spots growing and splitting on yellow"></a>
+      <a href="https://moving-math.pjstack.dev/#turing"><img src="media/turing.avif" width="100%" alt="Glossy black spots growing and splitting on yellow"></a>
       <b>How the leopard got its spots</b><br>
       Two chemicals spread and react. The pattern draws itself.
     </td>
-  </tr>
-  <tr>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#hyperbolic"><img src="media/hyperbolic.webp" width="100%" alt="A disk of tiles that shrink towards the rim"></a>
+      <a href="https://moving-math.pjstack.dev/#hyperbolic"><img src="media/hyperbolic.avif" width="100%" alt="A disk of tiles that shrink towards the rim"></a>
       <b>You can’t reach the edge</b><br>
       Every tile is the same size. They only look smaller far away.
-    </td>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#derivative"><img src="media/derivative.webp" width="100%" alt="A snowboarder on a hill with the slope shown as a number"></a>
-      <b>A derivative is how tilted the snowboard is</b><br>
-      A lesson in six steps. Guess first, then see.
     </td>
   </tr>
 </table>
 
+And a lesson in six steps: [a derivative is how tilted the snowboard is](https://moving-math.pjstack.dev/#derivative).
+
+Every frame on the site is computed live in your browser. The animations need no framework, no build step and no other packages.
+
 ## Put one on your page
 
-Paste this into any HTML file. There is nothing to install.
+The skill does this for you: `/moving-math put the sunflower at the top of my page`. By hand, paste this into any HTML file:
 
 ```html
 <div id="flower" style="height: 480px"></div>
@@ -100,6 +159,13 @@ Or copy `lib/` and the demo you like into your project. Each demo is one file.
 
 | Demo | Things you can set |
 | --- | --- |
+| `rainbow` | `high` (0 to 1), or drag to walk around it |
+| `birthday` | `people` (1 to 80), `rule` (`any`, `me`), `words` |
+| `pagerank` | `bored` (0 to 1), or drag a stream to another page |
+| `primes` | `turn` (6 to 60), `lit` (`primes`, `random`) |
+| `eigenvectors` | `m` (a matrix such as `[0, -1, 1, 0]`), `words` |
+| `slide` | `show` (`lots`, `two`), `words`, or drag your own slide |
+| `honeycomb` | `shape` (`tri`, `square`, `bee`), `squeeze` (0 to 1), `words` |
 | `fourier` | `words`, `circles`, `font`, `paper`, `ink` |
 | `pendulum` | `spread`, `angle` |
 | `hopf` | `open`, `speed`, `back` |
@@ -131,7 +197,7 @@ export function Demo({ scene, options, height = 480 }) {
 
 ## Make your own
 
-This is a complete demo:
+The skill is the easy way. By hand, this is a complete demo:
 
 ```js
 export const lissajous = {
@@ -168,7 +234,7 @@ You need Node 22 or newer, and nothing else. The one exception is the derivative
 
 **New demos are very welcome.** The best ones make people stop scrolling before they notice it is math. Some ideas to start from: [the Galton board](https://github.com/stackloomdev/moving-math/issues/6), [Voronoi cells](https://github.com/stackloomdev/moving-math/issues/5), [heat spreading through metal](https://github.com/stackloomdev/moving-math/issues/4), [Penrose tiling](https://github.com/stackloomdev/moving-math/issues/3), [the Riemann zeta function](https://github.com/stackloomdev/moving-math/issues/2), [soap films](https://github.com/stackloomdev/moving-math/issues/1).
 
-[CONTRIBUTING.md](CONTRIBUTING.md) takes you from an empty file to a demo on the site. If something is broken or hard to follow, [open an issue](https://github.com/stackloomdev/moving-math/issues/new).
+[CONTRIBUTING.md](CONTRIBUTING.md) takes you from an empty file to a demo on the site. The skill can also prepare the pull request for you. If something is broken or hard to follow, [open an issue](https://github.com/stackloomdev/moving-math/issues/new).
 
 ## License
 

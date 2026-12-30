@@ -2,9 +2,16 @@
 
 > Interactive math animations computed in the browser, in English and Simplified Chinese.
 
-## Moving Math – 10 Interactive Math Animations
+## Moving Math – Ask AI for an Interactive Math Animation
 
 - [All animations](https://moving-math.pjstack.dev/)
+- [The birthday paradox](https://moving-math.pjstack.dev/birthday/) — Each balloon is a party that bursts when two guests share a birthday. Watch half of them go at guest 23, then blow up one of your own.
+- [What an eigenvector looks like](https://moving-math.pjstack.dev/eigenvectors/) — Push a disk of beads through a 2×2 matrix. Find the directions that keep their line, and watch both eigenvectors meet and disappear.
+- [The brachistochrone: why a curved slide is faster](https://moving-math.pjstack.dev/slide/) — Race marbles down 41 slides and draw your own. See why the fastest path between two points is a cycloid and not a straight line.
+- [Why rainbows are curved](https://moving-math.pjstack.dev/rainbow/) — Walk around a rainbow in 3D. See why raindrops at about 42° form a cone, why the bow is round and where its lower half went.
+- [Patterns in the primes: eight lanes of 30](https://moving-math.pjstack.dev/primes/) — Wind the whole numbers into a spiral and twist it. With 30 numbers to a turn, all primes after 5 fall into 8 straight lanes.
+- [Why honeycombs are hexagonal](https://moving-math.pjstack.dev/honeycomb/) — Squeeze round cells until they turn into hexagons. Compare how much wax triangles, squares and hexagons need for rooms of the same size.
+- [How PageRank works](https://moving-math.pjstack.dev/pagerank/) — Send 6,500 marbles clicking through 13 web pages. Aim one link at another page and watch PageRank turn an unknown page into a star.
 - [Draw your name with a Fourier series](https://moving-math.pjstack.dev/fourier/) — Type a name in English or Chinese. Change the number of rotating circles per outline and watch a Fourier series trace the letters.
 - [Julia sets and the Mandelbrot map](https://moving-math.pjstack.dev/julia/) — Drag the complex parameter c and explore Julia sets. Follow the red dot on the Mandelbrot map as the fractal changes.
 - [Why sunflowers turn about 137.5°](https://moving-math.pjstack.dev/sunflower/) — Compare the golden angle with a turn of 144°. Change the seed count to see why five spokes appear in this sunflower model.
@@ -16,9 +23,16 @@
 - [Complex functions and domain coloring](https://moving-math.pjstack.dev/complex/) — Drag zeros and poles of a complex function. Use domain coloring to follow changes in argument and magnitude around each point.
 - [Derivatives and tangent slopes on a snowboard](https://moving-math.pjstack.dev/lessons/derivative/) — Ride a snowboard and move a flag to see how secant slopes approach a derivative. Try six interactive steps, then test what happens at a sharp corner.
 
-## 会动的数学｜10 个互动数学实验 · Moving Math
+## 会动的数学｜说一句话，AI 做出能玩的数学动画 · Moving Math
 
 - [全部动画](https://moving-math.pjstack.dev/zh/)
+- [生日悖论：23 个人为什么就过半？](https://moving-math.pjstack.dev/zh/birthday/) — 每个气球是一场派对，有两位客人同一天生日就爆。看第 23 位客人进门时一半气球爆掉，再亲手吹一个。
+- [特征向量长什么样？](https://moving-math.pjstack.dev/zh/eigenvectors/) — 用一个 2×2 矩阵推动一盘珠子，找出始终留在自己直线上的方向，看两个特征向量怎样合拢、消失。
+- [最速降线：为什么弯滑梯比直的快？](https://moving-math.pjstack.dev/zh/slide/) — 让弹珠从 41 条滑梯上同时出发，再画一条自己的，看看两点之间最快的路线为什么是摆线，不是直线。
+- [彩虹为什么是弯的？](https://moving-math.pjstack.dev/zh/rainbow/) — 在三维画面里绕着彩虹走一圈，看清约 42° 方向的雨滴怎样围成圆锥，弧形从何而来，下半圈又去了哪里。
+- [质数有规律吗？每圈 30 个数的 8 条直线](https://moving-math.pjstack.dev/zh/primes/) — 把整数绕成螺旋再拧一拧：每圈正好 30 个数时，5 以后的质数全部落在 8 条直线上，多一个少一个都会散开。
+- [蜂巢为什么是六边形？](https://moving-math.pjstack.dev/zh/honeycomb/) — 把圆形的小房间挤到一起，看它们怎样变成六边形，再比一比同样大的三角形、正方形和六边形房间各要多少蜡。
+- [PageRank 是怎么给网页排名的？](https://moving-math.pjstack.dev/zh/pagerank/) — 6500 颗弹珠在 13 个网页之间随机点链接。改变一条链接的去向，看 PageRank 怎样让一个没人看的网页变红。
 - [用傅里叶级数画出你的名字](https://moving-math.pjstack.dev/zh/fourier/) — 输入中文或英文名字，调节每条轮廓的圆数，观察傅里叶级数怎样用一串旋转的圆描出笔画。
 - [朱利亚集与曼德博集](https://moving-math.pjstack.dev/zh/julia/) — 拖动画面改变复数参数 c，在曼德博集小地图中跟踪红点，观察朱利亚集的分形边界怎样改变。
 - [向日葵的黄金角为什么约为 137.5°？](https://moving-math.pjstack.dev/zh/sunflower/) — 调节种子的数量和转角，对比黄金角与 144° 的排列，看看向日葵模型里的螺旋怎样变成五条射线。
@@ -29,6 +43,10 @@
 - [梯度下降、动量法与 Adam](https://moving-math.pjstack.dev/zh/descent/) — 在三维损失曲面上放下小球，对比梯度下降、动量法和 Adam 的行进路径，观察它们怎样经过山谷。
 - [复函数着色中的零点与极点](https://moving-math.pjstack.dev/zh/complex/) — 拖动复函数的零点和极点，通过定义域着色观察辐角与模的变化，比较黑白圆点周围的颜色顺序。
 - [导数是什么？用滑雪板理解切线斜率](https://moving-math.pjstack.dev/lessons/derivative/zh.html) — 拖动滑雪者和旗子，看割线如何靠近切线。用六步互动课算出 x² 在 x = 1 处的导数，再试试绝对值函数的尖角。
+
+## Make a new one
+
+- [The moving-math skill](https://github.com/stackloomdev/moving-math/tree/main/skills/moving-math) — turns one sentence into a new interactive animation with a coding agent. Install it with `npx skills add stackloomdev/moving-math`. Tested with Claude only so far.
 
 ## Source
 

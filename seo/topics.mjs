@@ -3,6 +3,111 @@
 const mathWorld = name => 'https://mathworld.wolfram.com/' + name + '.html'
 
 export const topics = {
+  rainbow: {
+    en: {
+      name: 'Why rainbows are curved',
+      description: 'Walk around a rainbow in 3D. See why raindrops at about 42° form a cone, why the bow is round and where its lower half went.',
+      answer: 'Sunlight enters a raindrop, is reflected once at the back and leaves again. Red light comes back at most about 42.3° off the way it came, and most of it close to that angle. All drops at the same angle from the line through the sun and your head lie on a cone whose tip is your eye, so they appear as part of a circle.',
+      experiment: 'Drag sideways until the bow turns into a cone. Then move the slider to the right. With no ground in the way, the arc closes into a full circle. From an airplane you can sometimes see one.',
+    },
+    zh: {
+      name: '彩虹为什么是弯的？',
+      description: '在三维画面里绕着彩虹走一圈，看清约 42° 方向的雨滴怎样围成圆锥，弧形从何而来，下半圈又去了哪里。',
+      answer: '阳光进入雨滴，在背面反射一次再射出来。红光最多偏开约 42.3°，大部分都集中在这个角度附近。太阳和你的头连成一条线，与这条线夹角相同的雨滴都在同一个圆锥面上，锥尖是你的眼睛，所以看起来是圆弧。',
+      experiment: '往旁边拖，直到彩虹变成圆锥。再把滑块拉到右边，没有地面挡着，圆弧就合成一整圈。坐飞机时有机会看到这样的彩虹。',
+    },
+    reference: 'https://en.wikipedia.org/wiki/Rainbow',
+  },
+  primes: {
+    en: {
+      name: 'Patterns in the primes: eight lanes of 30',
+      description: 'Wind the whole numbers into a spiral and twist it. With 30 numbers to a turn, all primes after 5 fall into 8 straight lanes.',
+      answer: 'Every whole number can be written as 30k + r. If r shares a factor with 30, the number is divisible by 2, 3 or 5. That leaves 8 remainders: 1, 7, 11, 13, 17, 19, 23 and 29. All primes larger than 5 have one of them, which makes 8 lanes.',
+      experiment: 'Twist to 30 and then to 31. Next, let chance pick the black balls and try to line them up. No twist works, because there is no divisibility behind them.',
+    },
+    zh: {
+      name: '质数有规律吗？每圈 30 个数的 8 条直线',
+      description: '把整数绕成螺旋再拧一拧：每圈正好 30 个数时，5 以后的质数全部落在 8 条直线上，多一个少一个都会散开。',
+      answer: '任何整数都能写成 30k + r。如果 r 和 30 有公因数，这个数就能被 2、3 或 5 整除。剩下的余数只有 1、7、11、13、17、19、23、29 这 8 个，大于 5 的质数只能落在其中，于是排成 8 条直线。',
+      experiment: '先拧到 30，再拧到 31 比较。然后把黑球换成随机挑的，再试着让它们排齐。背后没有整除关系，怎么拧都排不成。',
+    },
+    reference: mathWorld('DirichletsTheorem'),
+  },
+  slide: {
+    en: {
+      name: 'The brachistochrone: why a curved slide is faster',
+      description: 'Race marbles down 41 slides and draw your own. See why the fastest path between two points is a cycloid and not a straight line.',
+      answer: 'A marble that starts steeply picks up speed early and keeps it for the rest of the way. That saves more time than the longer path costs, up to a point. Without friction the fastest curve is an arc of a cycloid, the path of a point on the rim of a rolling wheel.',
+      experiment: 'Choose just two slides and watch the finish: 1.14 seconds against 1.43 on a slide two meters high. Then draw your own and try to beat the yellow one.',
+    },
+    zh: {
+      name: '最速降线：为什么弯滑梯比直的快？',
+      description: '让弹珠从 41 条滑梯上同时出发，再画一条自己的，看看两点之间最快的路线为什么是摆线，不是直线。',
+      answer: '开头陡，弹珠很早就有了速度，后面一路都用得上。路虽然长一些，省下的时间更多，但挖得太深又会吃亏。没有摩擦时，最快的曲线是一段摆线，也就是轮子滚动时，轮边上一点走过的路线。',
+      experiment: '选“只看两条”，看终点的时间：两米高的滑梯，弯的 1.14 秒，直的 1.43 秒。再画一条自己的，试试能不能赢过黄色那条。',
+    },
+    reference: mathWorld('BrachistochroneProblem'),
+  },
+  honeycomb: {
+    en: {
+      name: 'Why honeycombs are hexagonal',
+      description: 'Squeeze round cells until they turn into hexagons. Compare how much wax triangles, squares and hexagons need for rooms of the same size.',
+      answer: 'Only three regular polygons fill a plane on their own: triangles, squares and hexagons. For rooms of the same area, squares need about 7.5% more wall than hexagons, and triangles about 22% more. In 1999 Thomas Hales proved that no division of the plane into equal areas needs less wall than hexagons.',
+      experiment: 'Press the buttons for triangles and squares and read the extra wax. Then drag the bee through the comb. Rooms with five or seven walls appear, and vanish again as the wax settles. How real bees do it is still debated.',
+    },
+    zh: {
+      name: '蜂巢为什么是六边形？',
+      description: '把圆形的小房间挤到一起，看它们怎样变成六边形，再比一比同样大的三角形、正方形和六边形房间各要多少蜡。',
+      answer: '能单独铺满平面的正多边形只有三角形、正方形和六边形。房间一样大时，正方形比六边形多用约 7.5% 的墙，三角形多用约 22%。1999 年，托马斯·黑尔斯证明：把平面分成面积相等的小块，没有哪种分法用的墙比六边形更少。',
+      experiment: '点“三角形”和“正方形”，看看各多费多少蜡。再拖着小蜜蜂穿过蜂巢，会冒出五面墙、七面墙的房间，蜡慢慢理顺后又会消失。真蜜蜂怎么做到的，至今还有争论。',
+    },
+    reference: mathWorld('HoneycombConjecture'),
+  },
+  pagerank: {
+    en: {
+      name: 'How PageRank works',
+      description: 'Send 6,500 marbles clicking through 13 web pages. Aim one link at another page and watch PageRank turn an unknown page into a star.',
+      answer: 'Imagine visitors who click a random link on the page they are on and, 15% of the time, jump to any page instead. After a while the share of visitors on each page stops changing. That share is its PageRank. A link from a crowded page is worth more, because more visitors follow it.',
+      experiment: 'Drag the thickest stream to a page with 1%. Then press “Start over” and set the random jumps to 0%. Two pages that link to each other swallow everyone.',
+    },
+    zh: {
+      name: 'PageRank 是怎么给网页排名的？',
+      description: '6500 颗弹珠在 13 个网页之间随机点链接。改变一条链接的去向，看 PageRank 怎样让一个没人看的网页变红。',
+      answer: '想象一群访客：每次随机点当前网页上的一条链接，有 15% 的可能改为随便跳到一个网页。过一段时间，各个网页上的人数比例就不再变化，这个比例就是 PageRank。人多的网页给出的链接更值钱，因为会有更多人点过去。',
+      experiment: '把最粗的那股弹珠拖到只有 1% 的网页上。再点“重新开始”，把随机跳转调到 0%：互相链接的两个网页会吞掉所有人。',
+    },
+    reference: 'https://en.wikipedia.org/wiki/PageRank',
+  },
+  birthday: {
+    en: {
+      name: 'The birthday paradox',
+      description: 'Each balloon is a party that bursts when two guests share a birthday. Watch half of them go at guest 23, then blow up one of your own.',
+      answer: 'Multiply the chances that each new guest misses all earlier birthdays: 364/365, 363/365 and so on. With 23 guests the product falls to 49.3%, so a match has a chance of 50.7%. What counts is the number of pairs, and 23 people make 253 of them. This assumes that all days are equally likely.',
+      experiment: 'Switch to “one matches you”. With the same 23 guests only about 6% of the balloons burst, because now there are 22 comparisons and not 253.',
+    },
+    zh: {
+      name: '生日悖论：23 个人为什么就过半？',
+      description: '每个气球是一场派对，有两位客人同一天生日就爆。看第 23 位客人进门时一半气球爆掉，再亲手吹一个。',
+      answer: '把每位新客人都避开前面所有生日的机会乘起来：364/365、363/365……到第 23 位，乘积降到 49.3%，所以有人同一天生日的可能是 50.7%。关键在于配对的数目，23 个人能配成 253 对。这里假设每一天出生的可能都一样。',
+      experiment: '切换到“有人和你”。同样 23 位客人，只有约 6% 的气球会爆，因为这时只比较 22 次，不是 253 次。',
+    },
+    reference: mathWorld('BirthdayProblem'),
+  },
+  eigenvectors: {
+    en: {
+      name: 'What an eigenvector looks like',
+      description: 'Push a disk of beads through a 2×2 matrix. Find the directions that keep their line, and watch both eigenvectors meet and disappear.',
+      answer: 'A matrix moves most arrows off the line they point along. An eigenvector stays on its line and only gets longer, shorter or flipped. The factor is its eigenvalue: Av = λv. A rotation turns every direction, so it has no real eigenvector.',
+      experiment: 'Drag the slider from right to left. The two white chains close like scissors, become one at zero and then vanish. Below zero every direction is turned the same way.',
+    },
+    zh: {
+      name: '特征向量长什么样？',
+      description: '用一个 2×2 矩阵推动一盘珠子，找出始终留在自己直线上的方向，看两个特征向量怎样合拢、消失。',
+      answer: '矩阵会把大多数箭头推离原来的直线。特征向量留在自己的直线上，只会变长、变短或者掉头。变化的倍数就是特征值：Av = λv。旋转会让每个方向都转过去，所以没有实特征向量。',
+      experiment: '把滑块从右往左拉。两条白色珠链像剪刀一样合拢，到 0 时并成一条，再往左就消失了。小于 0 时，所有方向都往同一边转。',
+    },
+    reference: mathWorld('Eigenvector'),
+  },
   fourier: {
     en: {
       name: 'Draw your name with a Fourier series',
