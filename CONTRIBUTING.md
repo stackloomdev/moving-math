@@ -66,6 +66,8 @@ Reload the page and scroll to the end to see it on the wall. http://localhost:41
 | `bg`, `ink` | Background and text color |
 | `size` | Leave it out. The wall may end in a gap for now, and we will fit the sizes when we merge |
 
+Every demo also has a page of its own for search engines. Leave that one to us, we add it when we merge.
+
 ### 4. Make it your own
 
 Rename the file and draw what you came for. `create` is handed these:
@@ -106,5 +108,18 @@ Look at it once in a window as narrow as a phone, too. Then send a pull request 
 - **It is computed live, in one file.** No video and no packages. Only helpers that several demos share go in `lib/`.
 - **It stays smooth.** All the demos share one page. Use a 2D canvas unless every pixel needs its own calculation, and write `heavy: true` next to `defaults` if it works the graphics card hard.
 - **A curious twelve-year-old can follow the words.** If you only write one of the two languages, put the same text in both and say so in the pull request. We will translate it.
+
+## Merging a demo
+
+For maintainers: write its texts in [`seo/topics.mjs`](seo/topics.mjs), pick a `size` that fills the wall, then run
+
+```sh
+node seo/generate.mjs
+node --test seo/pages.test.mjs
+```
+
+Run these two after changing `index.html` as well, because the other pages are built from it.
+
+## License
 
 Whatever you send is published under the project’s [MIT license](LICENSE).
