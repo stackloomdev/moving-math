@@ -2,7 +2,7 @@
 // index.html and the two lesson files own their layout outside the generated sections.
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { dirname, relative } from 'node:path/posix'
-import { asked, homes, opening, pathFor, translated } from './paths.js'
+import { asked, credit, homes, opening, pathFor } from './paths.js'
 import { topics } from './topics.mjs'
 
 // As in test.mjs, the catalog imports modules that prepare canvas paths at load time.
@@ -88,9 +88,12 @@ ${JSON.stringify(data, null, 2).replaceAll('<', '\\u003c')}
 
 /** What an AI was told, as a speech bubble */
 const bubble = (d, lang, full) => {
-  const note = translated(d, lang)
+  const note = credit(d, lang)
   return `<p class="ask">${escape(asked(d, lang, full))}${note && ` <small>${escape(note)}</small>`}</p>`
 }
+
+/** Chinese lines may end anywhere, even in the middle of a word. The headlines are full of these ones, so keep them whole */
+const whole = html => html.replace(/为什么|什么|怎么/g, '<span class="whole">$&</span>')
 
 const template = await read('index.html')
 const head = /<!-- metadata -->[\s\S]*?<!-- \/metadata -->/
@@ -168,6 +171,7 @@ function standalone(d, lang) {
 ${metadata(lang, d)}
 ${assets.replace(/href="(?!https:)/g, `href="${prefix}`)}<style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -180,7 +184,7 @@ ${assets.replace(/href="(?!https:)/g, `href="${prefix}`)}<style>
   </div>
   <main class="about">
     ${d.ask ? bubble(d, lang, true) : ''}
-    <h1 id="player-title">${escape(t.name)}</h1>
+    <h1 id="player-title">${whole(escape(t.name))}</h1>
     <p class="text">${escape(t.answer)}</p>
     <div class="formula" data-tex="${escape(tex)}">${escape(tex)}</div>
     <form class="controls"></form>
@@ -222,7 +226,7 @@ for (const lang of ['en', 'zh']) {
     else await output(addr + 'index.html', standalone(d, lang))
   }
 }
-guide.push('', '## Make a new one', '', `- [The moving-math skill](${repo}/tree/main/skills/moving-math) — turns one sentence into a new interactive animation with a coding agent. Install it with \`npx skills add stackloomdev/moving-math\`. Tested with Claude only so far.`, '', '## Source', '', `- [Moving Math on GitHub](${repo})`, '')
+guide.push('', '## Make a new one', '', `- [The moving-math skill](${repo}/tree/main/skills/moving-math) — turns one sentence into a new interactive animation with a coding agent. Install it with \`npx skills add stackloomdev/moving-math\`. Tested with Claude and Codex, not yet with Gemini.`, '', '## Source', '', `- [Moving Math on GitHub](${repo})`, '')
 await output('llms.txt', guide.join('\n'))
 await output('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}sitemap.xml\n`)
 await output('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>

@@ -15,6 +15,9 @@ const LOOPS = {
   primes: { take: 6.2, speed: 1.1 },
   honeycomb: { warm: 0.1, take: 7.4, speed: 1.15, skip: [3.4, 8.4] }, // nothing moves in between
   pagerank: { warm: 1.9, take: 5.6, crf: 40 },
+  planets: { warm: 0.15, take: 5.5, crf: 44 },
+  sky: { warm: 2, take: 10.6, speed: 1.8, crf: 40 },
+  doors: { take: 11.84, speed: 1.9, crf: 40 },
   fourier: { ...small, take: 10.4, speed: 1.75, options: { words: ['Euler'] }, wait: 2500 },
   julia: { ...small, warm: 9, take: 6, crf: 38 },
   sunflower: { ...small, t: 3, take: 7.4, speed: 1.35 },
@@ -28,7 +31,7 @@ const LOOPS = {
 }
 
 /** The four in the header of the README: when they start and how fast they go, so that each reaches its best moment in time */
-const HEADER = [['rainbow', 0, 1], ['birthday', 0.7, 1.25], ['eigenvectors', 0, 1], ['primes', 0, 1.05]]
+const HEADER = [['planets', 0.3, 1.1], ['birthday', 0.7, 1.25], ['sky', 3.2, 1.1], ['pagerank', 1.9, 1.35]]
 const TYPED = 0.95, SENT = 1.2, OPENED = 2.15, EACH = 3.9 // seconds from the first letter of one request to the first of the next
 
 const wait = ms => new Promise(done => setTimeout(done, ms))

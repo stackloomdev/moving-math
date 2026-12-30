@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="../../site.css">
 <style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -69,7 +70,7 @@
     <noscript><img src="../../media/primes.avif" width="600" height="400" alt="把整数绕成螺旋再拧一拧：每圈正好 30 个数时，5 以后的质数全部落在 8 条直线上，多一个少一个都会散开。" style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
   </div>
   <main class="about">
-    <p class="ask">质数到底有没有规律？想做个能玩的动画给学生看</p>
+    <p class="ask">质数到底有没有规律？想做个能玩的动画给学生看 <small>（Claude 做的）</small></p>
     <h1 id="player-title">质数有规律吗？每圈 30 个数的 8 条直线</h1>
     <p class="text">任何整数都能写成 30k + r。如果 r 和 30 有公因数，这个数就能被 2、3 或 5 整除。剩下的余数只有 1、7、11、13、17、19、23、29 这 8 个，大于 5 的质数只能落在其中，于是排成 8 条直线。</p>
     <div class="formula" data-tex="p=30k+r,\quad r\in\{1,7,11,13,17,19,23,29\}">p=30k+r,\quad r\in\{1,7,11,13,17,19,23,29\}</div>
@@ -82,7 +83,7 @@
     </details>
     <nav><a href="../../primes/" hreflang="en">English</a> · <a href="../#wall">全部动画</a></nav>
     <div class="turn">
-      <a data-go="-1" href="../rainbow/" aria-label="彩虹是个圆锥，锥尖在你眼睛里">←</a>
+      <a data-go="-1" href="../planets/" aria-label="炸碎的行星，一年后自己拼好">←</a>
       <a data-go="1" href="../hopf/">四维球面的影子 →</a>
     </div>
   </main>

@@ -1,7 +1,7 @@
 <p align="right"><b>English</b> · <a href="README.zh-CN.md">中文</a></p>
 
 <a href="https://moving-math.pjstack.dev/">
-  <img src="media/hero.avif" width="100%" alt="Math you can play with. A question is typed into a speech bubble, color floods the page, and the answer appears as a moving picture: a rainbow of balls, a wall of bursting balloons, a disk of beads, a spiral of numbers.">
+  <img src="media/hero.avif" width="100%" alt="Math you can play with. A question gets typed into a speech bubble, its color floods the screen, and the answer moves: a planet that bursts and comes back together, a wall of balloons that pop, a sun sinking into the sea, marbles racing between web pages">
 </a>
 
 <h3 align="center">Math animations you can grab, drag and take apart</h3>
@@ -33,26 +33,26 @@
   </tr>
   <tr>
     <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#doors"><img src="media/doors.avif" width="100%" alt="Nine doors open on goats and yellow cars. The side that switched doors wins twice as many"></a>
+      <b>Switch doors, and win twice as often</b><br>
+      A car, two goats, and all three games at once. Count the cars.
+    </td>
+    <td valign="top">
       <a href="https://moving-math.pjstack.dev/#birthday"><img src="media/birthday.avif" width="100%" alt="Hundreds of balloons bursting while the number behind them counts up to 23"></a>
       <b>23 guests, and half the balloons are gone</b><br>
       Every balloon is a party. Two guests with the same birthday, and it bursts.
     </td>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#eigenvectors"><img src="media/eigenvectors.avif" width="100%" alt="A disk of glowing beads is stretched by a matrix. Two white chains keep their direction"></a>
-      <b>Eigenvectors refuse to turn</b><br>
-      Hunt for the directions a matrix cannot knock off their line.
-    </td>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#slide"><img src="media/slide.avif" width="100%" alt="Forty-one marbles race down forty-one slides. The curved yellow one wins"></a>
-      <b>The straight slide is shortest, and it loses</b><br>
-      One marble per slide. Which gets there first?
+      <a href="https://moving-math.pjstack.dev/#hyperbolic"><img src="media/hyperbolic.avif" width="100%" alt="A disk of tiles that shrink towards the rim"></a>
+      <b>You can’t reach the edge</b><br>
+      Every tile is the same size. They only look smaller far away.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#rainbow"><img src="media/rainbow.avif" width="100%" alt="A rainbow made of colored balls. The view swings around it, and it turns into a cone that ends at a person’s eye"></a>
-      <b>A rainbow is a cone, and you are its tip</b><br>
-      Walk around it, and the bow falls apart into drops.
+      <a href="https://moving-math.pjstack.dev/#planets"><img src="media/planets.avif" width="100%" alt="A planet made of thousands of marbles bursts. Every piece takes its own ellipse around the sun, and they all meet again"></a>
+      <b>Smash a planet, and a year later it’s whole</b><br>
+      Every piece takes its own ellipse. They all come home at the same moment.
     </td>
     <td valign="top">
       <a href="https://moving-math.pjstack.dev/#primes"><img src="media/primes.avif" width="100%" alt="A spiral of numbered balls twists until all the black ones, the primes, fall into eight straight lanes"></a>
@@ -67,6 +67,40 @@
   </tr>
   <tr>
     <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#rainbow"><img src="media/rainbow.avif" width="100%" alt="A rainbow made of colored balls. The view swings around it, and it turns into a cone that ends at a person’s eye"></a>
+      <b>A rainbow is a cone, and you are its tip</b><br>
+      Walk around it, and the bow falls apart into drops.
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#pagerank"><img src="media/pagerank.avif" width="100%" alt="Streams of marbles jump between web pages. The thickest one swings over to another page, where a tower grows"></a>
+      <b>One famous friend beats ten unknown ones</b><br>
+      Aim the big stream of marbles at a page nobody visits, and make a star.
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#eigenvectors"><img src="media/eigenvectors.avif" width="100%" alt="A disk of glowing beads is stretched by a matrix. Two white chains keep their direction"></a>
+      <b>Eigenvectors refuse to turn</b><br>
+      Hunt for the directions a matrix cannot knock off their line.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#sky"><img src="media/sky.avif" width="100%" alt="The sun sinks into the sea, and the sky turns from blue to orange while rays of light bounce off molecules of air"></a>
+      <b>Blue sky, red sunset: the same trick</b><br>
+      Drag the sun down to the sea. Then take away the air.
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#derivative"><img src="media/derivative.avif" width="100%" alt="A snowboarder on a hill with the slope shown as a number"></a>
+      <b>A derivative is how tilted the snowboard is</b><br>
+      A lesson in six steps. Guess first, then see.
+    </td>
+    <td valign="top">
+      <a href="https://moving-math.pjstack.dev/#turing"><img src="media/turing.avif" width="100%" alt="Glossy black spots growing and splitting on yellow"></a>
+      <b>How the leopard got its spots</b><br>
+      Two chemicals spread and react. The pattern draws itself.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
       <a href="https://moving-math.pjstack.dev/#pendulum"><img src="media/pendulum.avif" width="100%" alt="Thousands of pendulums unfolding like colored silk, then scattering"></a>
       <b>Almost the same start</b><br>
       Thousands of double pendulums, all let go at once.
@@ -77,9 +111,9 @@
       Drag the bee into the comb and stir it up.
     </td>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#pagerank"><img src="media/pagerank.avif" width="100%" alt="Streams of marbles jump between web pages. The thickest one swings over to another page, where a tower grows"></a>
-      <b>One famous friend beats ten unknown ones</b><br>
-      Aim the big stream of marbles at a page nobody visits, and make a star.
+      <a href="https://moving-math.pjstack.dev/#complex"><img src="media/complex.avif" width="100%" alt="Rainbow colors swirling around black and white dots"></a>
+      <b>Coloring complex numbers</b><br>
+      Drag the dots and the colors swirl around them.
     </td>
   </tr>
   <tr>
@@ -89,26 +123,9 @@
       Training a model means finding the lowest point of a landscape.
     </td>
     <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#complex"><img src="media/complex.avif" width="100%" alt="Rainbow colors swirling around black and white dots"></a>
-      <b>Coloring complex numbers</b><br>
-      Drag the dots and the colors swirl around them.
-    </td>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#derivative"><img src="media/derivative.avif" width="100%" alt="A snowboarder on a hill with the slope shown as a number"></a>
-      <b>A derivative is how tilted the snowboard is</b><br>
-      A lesson in six steps. Guess first, then see.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#turing"><img src="media/turing.avif" width="100%" alt="Glossy black spots growing and splitting on yellow"></a>
-      <b>How the leopard got its spots</b><br>
-      Two chemicals spread and react. The pattern draws itself.
-    </td>
-    <td valign="top">
-      <a href="https://moving-math.pjstack.dev/#hyperbolic"><img src="media/hyperbolic.avif" width="100%" alt="A disk of tiles that shrink towards the rim"></a>
-      <b>You can’t reach the edge</b><br>
-      Every tile is the same size. They only look smaller far away.
+      <a href="https://moving-math.pjstack.dev/#slide"><img src="media/slide.avif" width="100%" alt="Forty-one marbles race down forty-one slides. The curved yellow one wins"></a>
+      <b>The straight slide is shortest, and it loses</b><br>
+      One marble per slide. Which gets there first?
     </td>
     <td valign="top">
       <a href="CONTRIBUTING.md"><img src="media/yours.svg" width="100%" alt="An empty speech bubble with a blinking cursor"></a>
@@ -127,26 +144,29 @@ npx skills add stackloomdev/moving-math
 ```
 
 ```text
-/moving-math why is the sky blue?
+/moving-math why do traffic jams appear out of nowhere?
 ```
 
 The agent finds a picture for the idea, writes the code, checks its own work in a browser, and hands you one HTML file that opens with a double click. Grab things, move the sliders, send it to your students.
 
-**Tested with Claude only so far.** Codex and Gemini models have not been tested yet. If you try one of them, please [tell us how it went](https://github.com/stackloomdev/moving-math/issues/new). You need Node 22 or newer, and Chrome, Chromium or Edge so the agent can look at its own work.
+**Tested with Claude and with Codex** (gpt-6.3-astra at its highest effort). Gemini models have not been tested yet. If you try one of them, please [tell us how it went](https://github.com/stackloomdev/moving-math/issues/new). The stronger the model, the better the picture: small ones get the idea right, but it comes out plainer. You need Node 22 or newer, and Chrome, Chromium or Edge so the agent can look at its own work.
 
-Seven of the animations above were made this way:
+Ten of the animations above were made this way:
 
-| What we said | What came out | Minutes |
-| --- | --- | --- |
-| “what does an eigenvector actually look like? make me an animation i can play with, i’m taking linear algebra and all i ever see is formulas” | [Eigenvectors refuse to turn](https://moving-math.pjstack.dev/#eigenvectors) | 4 |
-| “hey can you make me something interactive that shows why a curved slide beats a straight one? i saw a video about the brachistochrone once and want to show my kid” | [The straight slide is shortest, and it loses](https://moving-math.pjstack.dev/#slide) | 5 |
-| “Why are honeycombs made of hexagons? Make something my daughter can play with” (asked in Chinese) | [Squeeze round rooms and you get hexagons](https://moving-math.pjstack.dev/#honeycomb) | 6 |
-| “I teach CS 101. Make something my students can play with that shows how PageRank decides which page is important” | [One famous friend beats ten unknown ones](https://moving-math.pjstack.dev/#pagerank) | 16 |
-| “Why is a rainbow curved? Explain it to me with an animation” (asked in Chinese) | [A rainbow is a cone, and you are its tip](https://moving-math.pjstack.dev/#rainbow) | 33 |
-| “Explain the birthday paradox with an animation” (asked in Chinese) | [23 guests, and half the balloons are gone](https://moving-math.pjstack.dev/#birthday) | 36 |
-| “Is there a pattern in the primes? I want something my students can play with” (asked in Chinese) | [Twist to 30, and the primes fall in line](https://moving-math.pjstack.dev/#primes) | 42 |
+| What we said | What came out | Made by | Minutes |
+| --- | --- | --- | --- |
+| “what does an eigenvector actually look like? make me an animation i can play with, i’m taking linear algebra and all i ever see is formulas” | [Eigenvectors refuse to turn](https://moving-math.pjstack.dev/#eigenvectors) | Claude | 4 |
+| “hey can you make me something interactive that shows why a curved slide beats a straight one? i saw a video about the brachistochrone once and want to show my kid” | [The straight slide is shortest, and it loses](https://moving-math.pjstack.dev/#slide) | Claude | 5 |
+| “Why are honeycombs made of hexagons? Make something my daughter can play with” (asked in Chinese) | [Squeeze round rooms and you get hexagons](https://moving-math.pjstack.dev/#honeycomb) | Claude | 6 |
+| “Why is the sky blue? Make me an animation” (asked in Chinese) | [Blue sky, red sunset: the same trick](https://moving-math.pjstack.dev/#sky) | Codex | 14 |
+| “The three doors problem: is switching really better? Explain it to me with an animation” (asked in Chinese) | [Switch doors, and win twice as often](https://moving-math.pjstack.dev/#doors) | Codex | 15 |
+| “I teach CS 101. Make something my students can play with that shows how PageRank decides which page is important” | [One famous friend beats ten unknown ones](https://moving-math.pjstack.dev/#pagerank) | Claude | 16 |
+| “Why do planets move in ellipses? I want something my students can play with” (asked in Chinese) | [Smash a planet, and a year later it’s whole](https://moving-math.pjstack.dev/#planets) | Claude | 21 |
+| “Why is a rainbow curved? Explain it to me with an animation” (asked in Chinese) | [A rainbow is a cone, and you are its tip](https://moving-math.pjstack.dev/#rainbow) | Claude | 33 |
+| “Explain the birthday paradox with an animation” (asked in Chinese) | [23 guests, and half the balloons are gone](https://moving-math.pjstack.dev/#birthday) | Claude | 36 |
+| “Is there a pattern in the primes? I want something my students can play with” (asked in Chinese) | [Twist to 30, and the primes fall in line](https://moving-math.pjstack.dev/#primes) | Claude | 42 |
 
-That is all we said about each one, word for word or translated. The Claude agents that answered knew nothing about this project except the skill. Afterwards we translated and trimmed the words and made two small fixes.
+That is all we said about each one, word for word or translated. The agents that answered had never seen this project, only the skill. Afterwards we translated and trimmed the words and made a few small fixes.
 
 ## Put one on your page
 
@@ -172,6 +192,9 @@ Or copy `lib/` and the demo you like into your project. Each demo is one file.
 | --- | --- |
 | `rainbow` | `high` (0 to 1), or drag to walk around it |
 | `birthday` | `people` (1 to 80), `rule` (`any`, `me`), `words` |
+| `planets` | `law` (1.8 to 2.2), or press to gather the pieces |
+| `sky` | `air` (0 to 100), `position` (`auto`, `high`, `low`), or drag the sun |
+| `doors` | `first` (1, 2 or 3), or tap a door |
 | `pagerank` | `bored` (0 to 1), or drag a stream to another page |
 | `primes` | `turn` (6 to 60), `lit` (`primes`, `random`) |
 | `eigenvectors` | `m` (a matrix such as `[0, -1, 1, 0]`), `words` |

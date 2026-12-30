@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="../site.css">
 <style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -69,7 +70,7 @@
     <noscript><img src="../media/pagerank.avif" width="600" height="400" alt="Send 6,500 marbles clicking through 13 web pages. Aim one link at another page and watch PageRank turn an unknown page into a star." style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
   </div>
   <main class="about">
-    <p class="ask">I teach CS 101. Make something my students can play with that shows how PageRank decides which page is important</p>
+    <p class="ask">I teach CS 101. Make something my students can play with that shows how PageRank decides which page is important <small>(made by Claude)</small></p>
     <h1 id="player-title">How PageRank works</h1>
     <p class="text">Imagine visitors who click a random link on the page they are on and, 15% of the time, jump to any page instead. After a while the share of visitors on each page stops changing. That share is its PageRank. A link from a crowded page is worth more, because more visitors follow it.</p>
     <div class="formula" data-tex="r_p=\frac{0.15}{13}+0.85\sum_{q\to p}\frac{r_q}{\text{links}_q}">r_p=\frac{0.15}{13}+0.85\sum_{q\to p}\frac{r_q}{\text{links}_q}</div>
@@ -82,8 +83,8 @@
     </details>
     <nav><a href="../zh/pagerank/" hreflang="zh-Hans">中文</a> · <a href="../#wall">All animations</a></nav>
     <div class="turn">
-      <a data-go="-1" href="../honeycomb/" aria-label="Squeeze round rooms and you get hexagons">←</a>
-      <a data-go="1" href="../descent/">How AI rolls downhill →</a>
+      <a data-go="-1" href="../rainbow/" aria-label="A rainbow is a cone, and you are its tip">←</a>
+      <a data-go="1" href="../eigenvectors/">Eigenvectors refuse to turn →</a>
     </div>
   </main>
   <a href="../#wall" class="close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>

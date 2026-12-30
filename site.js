@@ -2,7 +2,7 @@ import { demos } from './demos/index.js'
 import { sculpture, shapes } from './demos/sculpture.js'
 import { sunflower } from './demos/sunflower.js'
 import { messages, motion, play } from './lib/play.js'
-import { asked, homes, opening, pathFor, translated } from './seo/paths.js'
+import { asked, credit, homes, opening, pathFor } from './seo/paths.js'
 
 const topic = document.body.dataset.topic
 const siteURL = path => new URL(path || '.', import.meta.url)
@@ -29,7 +29,7 @@ const language = () => (document.documentElement.lang.startsWith('zh') ? 'zh' : 
 const say = text => (text && typeof text === 'object' ? text[language()] : text ?? '')
 /** Put what an AI was told into its speech bubble */
 const quote = (bubble, d, full) => {
-  const note = translated(d, language())
+  const note = credit(d, language())
   bubble.replaceChildren(asked(d, language(), full), note && ' ', note && make('small', {}, note))
 }
 const labels = []
@@ -222,9 +222,9 @@ if (!topic) {
 
   // Things nobody has asked for yet, to get people thinking
   const wishes = [
-    { en: 'why is the sky blue?', zh: '天为什么是蓝的？' },
-    { en: 'should I switch doors in the Monty Hall problem?', zh: '三扇门的问题，换门真的更好吗？' },
-    { en: 'why do planets move in ellipses?', zh: '行星为什么走椭圆？' },
+    { en: 'why do traffic jams appear out of nowhere?', zh: '没出车祸，路上为什么也会堵？' },
+    { en: 'why is every flat map of the world wrong?', zh: '世界地图为什么总也画不准？' },
+    { en: 'how do fireflies learn to flash together?', zh: '萤火虫怎么会一起闪？' },
     { en: 'what does the central limit theorem look like?', zh: '中心极限定理长什么样？' },
     { en: 'how does a computer learn to read digits?', zh: '电脑是怎么学会认数字的？' },
   ]

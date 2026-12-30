@@ -22,7 +22,7 @@ const wishes = process.argv.slice(2)
 for (let i = 0; i < wishes.length; i++) {
   const wish = wishes[i]
   if (wish === 'sheet') jobs.push({ run: `sheet('${wishes[++i]}')`, file: `${wishes[i]}.sheet.png` })
-  else if (wish === 'header') for (const [lang, name] of [['en', 'hero'], ['zh', 'hero-zh']]) jobs.push({ run: `header('${lang}')`, file: `${name}.avif`, crf: 40 })
+  else if (wish === 'header') for (const [lang, name] of [['en', 'hero'], ['zh', 'hero-zh']]) jobs.push({ run: `header('${lang}')`, file: `${name}.avif`, crf: 48 })
   else if (wish === 'cards') for (const [lang, name] of [['en', 'social'], ['zh', 'social-zh']]) jobs.push({ run: `card('${lang}')`, file: `${name}.jpg` })
   else jobs.push({ run: `loop('${wish}')`, file: `${wish}.avif`, crf: `quality('${wish}')` })
 }

@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="../../site.css">
 <style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -70,7 +71,7 @@
   </div>
   <main class="about">
     
-    <h1 id="player-title">向日葵的黄金角为什么约为 137.5°？</h1>
+    <h1 id="player-title">向日葵的黄金角<span class="whole">为什么</span>约为 137.5°？</h1>
     <p class="text">每放一颗种子，方向就转过固定的角度 α，离中心也更远一点。黄金角为 180(3 − √5)°，约 137.508°。它占一整圈的比例是无理数，所以理想模型中种子的方向不会精确重复。</p>
     <div class="formula" data-tex="\theta_n=n\alpha,\quad r_n\propto\sqrt{n+1/2}">\theta_n=n\alpha,\quad r_n\propto\sqrt{n+1/2}</div>
     <form class="controls"></form>
@@ -83,7 +84,7 @@
     <nav><a href="../../sunflower/" hreflang="en">English</a> · <a href="../#wall">全部动画</a></nav>
     <div class="turn">
       <a data-go="-1" href="../julia/" aria-label="动一点，全都变">←</a>
-      <a data-go="1" href="../birthday/">23 个人，一半机会撞生日 →</a>
+      <a data-go="1" href="../doors/">换一扇门，胜率翻倍 →</a>
     </div>
   </main>
   <a href="../#wall" class="close" aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>

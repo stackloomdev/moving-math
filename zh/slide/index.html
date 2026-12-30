@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="../../site.css">
 <style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -69,8 +70,8 @@
     <noscript><img src="../../media/slide.avif" width="600" height="400" alt="让弹珠从 41 条滑梯上同时出发，再画一条自己的，看看两点之间最快的路线为什么是摆线，不是直线。" style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
   </div>
   <main class="about">
-    <p class="ask">嘿，能不能做个互动的东西，讲讲为什么弯滑梯比直的快？我看过一个讲最速降线的视频，想给孩子看看 <small>（原话是英文）</small></p>
-    <h1 id="player-title">最速降线：为什么弯滑梯比直的快？</h1>
+    <p class="ask">嘿，能不能做个互动的东西，讲讲为什么弯滑梯比直的快？我看过一个讲最速降线的视频，想给孩子看看 <small>（Claude 做的，原话是英文）</small></p>
+    <h1 id="player-title">最速降线：<span class="whole">为什么</span>弯滑梯比直的快？</h1>
     <p class="text">开头陡，弹珠很早就有了速度，后面一路都用得上。路虽然长一些，省下的时间更多，但挖得太深又会吃亏。没有摩擦时，最快的曲线是一段摆线，也就是轮子滚动时，轮边上一点走过的路线。</p>
     <div class="formula" data-tex=""></div>
     <form class="controls"></form>
@@ -82,8 +83,8 @@
     </details>
     <nav><a href="../../slide/" hreflang="en">English</a> · <a href="../#wall">全部动画</a></nav>
     <div class="turn">
-      <a data-go="-1" href="../eigenvectors/" aria-label="特征向量，怎么推都不转向">←</a>
-      <a data-go="1" href="../rainbow/">彩虹是个圆锥，锥尖在你眼睛里 →</a>
+      <a data-go="-1" href="../descent/" aria-label="AI 就是这样下山的">←</a>
+      <a data-go="1" href="../fourier/">圆，写出你的名字 →</a>
     </div>
   </main>
   <a href="../#wall" class="close" aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>

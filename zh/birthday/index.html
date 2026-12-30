@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="../../site.css">
 <style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -69,8 +70,8 @@
     <noscript><img src="../../media/birthday.avif" width="600" height="400" alt="每个气球是一场派对，有两位客人同一天生日就爆。看第 23 位客人进门时一半气球爆掉，再亲手吹一个。" style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
   </div>
   <main class="about">
-    <p class="ask">用动画讲讲生日悖论</p>
-    <h1 id="player-title">生日悖论：23 个人为什么就过半？</h1>
+    <p class="ask">用动画讲讲生日悖论 <small>（Claude 做的）</small></p>
+    <h1 id="player-title">生日悖论：23 个人<span class="whole">为什么</span>就过半？</h1>
     <p class="text">把每位新客人都避开前面所有生日的机会乘起来：364/365、363/365……到第 23 位，乘积降到 49.3%，所以有人同一天生日的可能是 50.7%。关键在于配对的数目，23 个人能配成 253 对。这里假设每一天出生的可能都一样。</p>
     <div class="formula" data-tex="1-\tfrac{364}{365}\cdot\tfrac{363}{365}\cdots\tfrac{343}{365}\approx 50.7\%">1-\tfrac{364}{365}\cdot\tfrac{363}{365}\cdots\tfrac{343}{365}\approx 50.7\%</div>
     <form class="controls"></form>
@@ -82,8 +83,8 @@
     </details>
     <nav><a href="../../birthday/" hreflang="en">English</a> · <a href="../#wall">全部动画</a></nav>
     <div class="turn">
-      <a data-go="-1" href="../sunflower/" aria-label="向日葵的 137.5°">←</a>
-      <a data-go="1" href="../eigenvectors/">特征向量，怎么推都不转向 →</a>
+      <a data-go="-1" href="../doors/" aria-label="换一扇门，胜率翻倍">←</a>
+      <a data-go="1" href="../hyperbolic/">走不到边的圆盘 →</a>
     </div>
   </main>
   <a href="../#wall" class="close" aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>

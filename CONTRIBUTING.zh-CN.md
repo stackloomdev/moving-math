@@ -12,7 +12,7 @@
 
 动手之前，先说一声你要做什么，免得和别人做重了。可以在[等人认领的点子](https://github.com/stackloomdev/moving-math/labels/help%20wanted)里挑一个留言，也可以[开一个 issue](https://github.com/stackloomdev/moving-math/issues/new) 说说你自己的点子。标了 `good first issue` 的最容易上手。
 
-**最省事的办法是用 skill。** 先装上：`npx skills add stackloomdev/moving-math`，说出你想看懂的概念，玩一玩做出来的动画，不满意就让它改。喜欢了就说“帮我投稿”，AI 会把 PR 准备好，先给你看过再提交。（目前只用 Claude 测试过。）
+**最省事的办法是用 skill。** 先装上：`npx skills add stackloomdev/moving-math`，说出你想看懂的概念，玩一玩做出来的动画，不满意就让它改。喜欢了就说“帮我投稿”，AI 会把 PR 准备好，先给你看过再提交。（Claude 和 Codex 都测试过，Gemini 待测试。）
 
 想自己动手写，就按下面的步骤来。
 
@@ -69,7 +69,7 @@ import { lissajous } from './lissajous.js'
 | `controls` | 每一项是滑块 `range`、选项 `choice` 或按钮 `action`，写法参考文件里的其他动画 |
 | `bg`、`ink` | 背景色和文字颜色 |
 | `fade` | 写 `true`，画面靠近文字的那一边会慢慢融进背景。适合会被边缘切断的画面 |
-| `ask` | 如果是 AI 做的，写下你当时的原话：`{ en, zh, from }`，`from` 是你说的那种语言。网站会把它放进对话气泡 |
+| `ask` | 如果是 AI 做的，写下你当时的原话：`{ en, zh, from, by }`，`from` 是你说的那种语言，`by` 是哪个 AI 做的。网站会把它放进对话气泡 |
 | `size` | 不用填。首页最后可能会空出一块，合并时我们来调整大小 |
 
 每个动画还有一个给搜索引擎看的单独页面。这一步不用管，合并时由我们来加。

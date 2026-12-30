@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="../site.css">
 <style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -69,7 +70,7 @@
     <noscript><img src="../media/slide.avif" width="600" height="400" alt="Race marbles down 41 slides and draw your own. See why the fastest path between two points is a cycloid and not a straight line." style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
   </div>
   <main class="about">
-    <p class="ask">hey can you make me something interactive that shows why a curved slide beats a straight one? i saw a video about the brachistochrone once and want to show my kid</p>
+    <p class="ask">hey can you make me something interactive that shows why a curved slide beats a straight one? i saw a video about the brachistochrone once and want to show my kid <small>(made by Claude)</small></p>
     <h1 id="player-title">The brachistochrone: why a curved slide is faster</h1>
     <p class="text">A marble that starts steeply picks up speed early and keeps it for the rest of the way. That saves more time than the longer path costs, up to a point. Without friction the fastest curve is an arc of a cycloid, the path of a point on the rim of a rolling wheel.</p>
     <div class="formula" data-tex=""></div>
@@ -82,8 +83,8 @@
     </details>
     <nav><a href="../zh/slide/" hreflang="zh-Hans">中文</a> · <a href="../#wall">All animations</a></nav>
     <div class="turn">
-      <a data-go="-1" href="../eigenvectors/" aria-label="Eigenvectors refuse to turn">←</a>
-      <a data-go="1" href="../rainbow/">A rainbow is a cone, and you are its tip →</a>
+      <a data-go="-1" href="../descent/" aria-label="How AI rolls downhill">←</a>
+      <a data-go="1" href="../fourier/">Circles write your name →</a>
     </div>
   </main>
   <a href="../#wall" class="close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>

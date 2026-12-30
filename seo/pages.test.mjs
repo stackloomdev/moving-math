@@ -70,7 +70,7 @@ test('each canonical page names itself, its translations and its actual teaching
       assert.deepEqual(links, page.mainEntity.itemListElement.map(item => item.url))
     } else {
       assert.ok(page['@type'].includes('LearningResource'))
-      assert.equal(h1, page.name)
+      assert.equal(h1.replace(/<[^>]+>/g, ''), page.name)
       assert.ok(html.includes(page.citation))
     }
   }

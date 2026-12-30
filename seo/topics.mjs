@@ -3,6 +3,51 @@
 const mathWorld = name => 'https://mathworld.wolfram.com/' + name + '.html'
 
 export const topics = {
+  planets: {
+    en: {
+      name: 'Why planets move in ellipses',
+      description: 'Smash a planet made of thousands of marbles. Every piece runs on its own ellipse around the sun, and after exactly one year the planet is whole again.',
+      answer: 'Gravity fades with the square of the distance. Under exactly that law, every path that cannot escape is an ellipse with the sun at one focus, and the time for one round depends only on the energy. All pieces here have the same energy per kilogram, so they need the same year and meet again. Bertrand proved in 1873 that only one other law closes every loop: a pull that grows in step with the distance, like that of a spring.',
+      experiment: 'Move the slider from 2 to 2.1. Every loop turns a little further with each round, and the planet never comes back together. Then return to the square and wait one year. The real Mercury also misses its old track by a hair. Newton’s law could not explain the last bit of that, Einstein’s theory could.',
+    },
+    zh: {
+      name: '行星为什么走椭圆？',
+      description: '炸碎一颗由几千颗小球拼成的行星，每块碎片各走各的椭圆绕太阳一圈，正好一年后又拼成原来的样子。',
+      answer: '引力按距离的平方变弱。正是在这条规律下，凡是逃不走的物体，走的都是椭圆，太阳在其中一个焦点上，绕一圈的时间只由能量决定。这里每块碎片单位质量的能量都一样，所以一年的长短相同，会在同一刻重聚。1873 年，伯特兰证明：能让所有轨道都首尾相接的规律只有两种，另一种是像弹簧那样，拉力与距离成正比。',
+      experiment: '把滑块从 2 拨到 2.1：每绕一圈，椭圆就转过去一点，行星再也拼不回来。再点“回到平方”，等上一年。真实的水星每圈也会偏一点点，其中最后一小部分牛顿的引力解释不了，爱因斯坦的理论才算对。',
+    },
+    reference: 'https://en.wikipedia.org/wiki/Bertrand%27s_theorem',
+  },
+  sky: {
+    en: {
+      name: 'Why the sky is blue and sunsets are red',
+      description: 'Drag the sun down to the sea and watch blue light get lost on its way through the air. Then take the air away and see what is left of the sky.',
+      answer: 'Air molecules scatter light of short wavelength much more than light of long wavelength: the strength goes with 1/λ⁴. Blue at 450 nm is scattered about 4.35 times as strongly as red at 650 nm, so blue comes at you from the whole sky. Violet is scattered even more, but sunlight has less of it and our eyes are less sensitive to it. Close to the horizon the light crosses far more air. In this simplified model 2% of the direct blue light still arrives, and 41% of the red.',
+      experiment: 'Choose noon and take the air away step by step. The sky turns black and the sun stays white, as astronauts see it on the Moon. Now let the sun set without air: the sunset has gone too.',
+    },
+    zh: {
+      name: '天为什么是蓝的？',
+      description: '把太阳拖到海面，看蓝光怎样在半路上被空气打散，天色从蓝变红。再抽走空气，看看天空还剩什么颜色。',
+      answer: '空气分子更容易打散波长短的光，强弱与波长的四次方成反比。450 纳米的蓝光被打散的程度，约是 650 纳米红光的 4.35 倍，所以整片天空都在向你送来蓝光。紫光散得更厉害，但阳光里紫光较少，眼睛对它也不敏感。太阳靠近地平线时，光要穿过厚得多的空气。在这个简化模型里，直射的蓝光只剩约 2%，红光还剩约 41%。',
+      experiment: '选“正午”，把空气一点点抽走：天黑了，太阳还是白的，宇航员在月球上看到的就是这样。再让没有空气的太阳落下去，晚霞也不见了。',
+    },
+    reference: 'https://en.wikipedia.org/wiki/Rayleigh_scattering',
+  },
+  doors: {
+    en: {
+      name: 'The Monty Hall problem: should you switch doors?',
+      description: 'Pick a door and watch all three equally likely games at once. Count the cars and see why switching wins two times out of three.',
+      answer: 'Your first pick is right with a chance of 1/3, and nothing the host does afterwards changes that. The host knows where the car is and always opens a door you did not pick, with a goat behind it. So whenever your first pick was wrong, with a chance of 2/3, the door that is left hides the car. This holds only if the host always opens a door and always lets you switch.',
+      experiment: 'Try all three doors as your first pick. The games change, the count does not: one win for staying, two for switching. Then imagine 100 doors, and a host who opens 98 with goats. Would you still keep your first pick?',
+    },
+    zh: {
+      name: '三门问题：换门真的更好吗？',
+      description: '随手选一扇门，三种机会相等的开局同时演给你看。数一数赢到的车，看看为什么换门能赢三分之二。',
+      answer: '你第一次选中车的机会是 1/3，主持人后来做什么都改变不了这一点。主持人知道车在哪，总会打开一扇你没选、后面是羊的门。所以只要你一开始选错了，这有 2/3 的可能，剩下的那扇门后一定是车。前提是主持人每次都会开门，也每次都让你换。',
+      experiment: '把三扇门轮流选一遍：每局都不一样，数出来的结果却不变，不换赢一次，换门赢两次。再想象有 100 扇门，主持人打开了 98 扇有羊的，你还会守着第一次选的那扇吗？',
+    },
+    reference: mathWorld('MontyHallProblem'),
+  },
   rainbow: {
     en: {
       name: 'Why rainbows are curved',

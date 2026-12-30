@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="../../site.css">
 <style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -69,8 +70,8 @@
     <noscript><img src="../../media/eigenvectors.avif" width="600" height="400" alt="用一个 2×2 矩阵推动一盘珠子，找出始终留在自己直线上的方向，看两个特征向量怎样合拢、消失。" style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
   </div>
   <main class="about">
-    <p class="ask">特征向量到底长什么样？给我做个能玩的动画，我在学线性代数，看来看去全是公式 <small>（原话是英文）</small></p>
-    <h1 id="player-title">特征向量长什么样？</h1>
+    <p class="ask">特征向量到底长什么样？给我做个能玩的动画，我在学线性代数，看来看去全是公式 <small>（Claude 做的，原话是英文）</small></p>
+    <h1 id="player-title">特征向量长<span class="whole">什么</span>样？</h1>
     <p class="text">矩阵会把大多数箭头推离原来的直线。特征向量留在自己的直线上，只会变长、变短或者掉头。变化的倍数就是特征值：Av = λv。旋转会让每个方向都转过去，所以没有实特征向量。</p>
     <div class="formula" data-tex=""></div>
     <form class="controls"></form>
@@ -82,8 +83,8 @@
     </details>
     <nav><a href="../../eigenvectors/" hreflang="en">English</a> · <a href="../#wall">全部动画</a></nav>
     <div class="turn">
-      <a data-go="-1" href="../birthday/" aria-label="23 个人，一半机会撞生日">←</a>
-      <a data-go="1" href="../slide/">直滑梯最短，却输了 →</a>
+      <a data-go="-1" href="../pagerank/" aria-label="大人物推荐一次，胜过小人物十次">←</a>
+      <a data-go="1" href="../sky/">蓝天和晚霞，是同一个原因 →</a>
     </div>
   </main>
   <a href="../#wall" class="close" aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>

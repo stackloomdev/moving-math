@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="../../site.css">
 <style>
 .about h1 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.16; text-wrap: balance }
+.about .whole { white-space: nowrap }
 @media (max-width: 860px) { .about h1 { font-size: 27px } }
 .about summary { cursor: pointer; font-weight: 700 }
 .about details p, .about nav { margin: 10px 0 }
@@ -69,8 +70,8 @@
     <noscript><img src="../../media/rainbow.avif" width="600" height="400" alt="在三维画面里绕着彩虹走一圈，看清约 42° 方向的雨滴怎样围成圆锥，弧形从何而来，下半圈又去了哪里。" style="position:absolute;width:100%;height:100%;object-fit:contain"></noscript>
   </div>
   <main class="about">
-    <p class="ask">为什么彩虹是弯的？用动画给我讲明白</p>
-    <h1 id="player-title">彩虹为什么是弯的？</h1>
+    <p class="ask">为什么彩虹是弯的？用动画给我讲明白 <small>（Claude 做的）</small></p>
+    <h1 id="player-title">彩虹<span class="whole">为什么</span>是弯的？</h1>
     <p class="text">阳光进入雨滴，在背面反射一次再射出来。红光最多偏开约 42.3°，大部分都集中在这个角度附近。太阳和你的头连成一条线，与这条线夹角相同的雨滴都在同一个圆锥面上，锥尖是你的眼睛，所以看起来是圆弧。</p>
     <div class="formula" data-tex=""></div>
     <form class="controls"></form>
@@ -82,8 +83,8 @@
     </details>
     <nav><a href="../../rainbow/" hreflang="en">English</a> · <a href="../#wall">全部动画</a></nav>
     <div class="turn">
-      <a data-go="-1" href="../slide/" aria-label="直滑梯最短，却输了">←</a>
-      <a data-go="1" href="../primes/">拧到 30，质数突然排好了队 →</a>
+      <a data-go="-1" href="../hopf/" aria-label="四维球面的影子">←</a>
+      <a data-go="1" href="../pagerank/">大人物推荐一次，胜过小人物十次 →</a>
     </div>
   </main>
   <a href="../#wall" class="close" aria-label="关闭"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>

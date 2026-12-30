@@ -12,7 +12,7 @@ There are three good ways to help:
 
 Before you start, say what you are making, so nobody else begins the same one. Leave a comment on one of the [ideas waiting for someone](https://github.com/stackloomdev/moving-math/labels/help%20wanted), or [open an issue](https://github.com/stackloomdev/moving-math/issues/new) with your own. The ones marked `good first issue` are the easiest to begin with.
 
-**The easy way is the skill.** Install it with `npx skills add stackloomdev/moving-math`, say what you want to see, play with what you get and ask for changes. Once you like it, say “send it to the gallery”. Your AI prepares the pull request and shows it to you before anything is sent. (Tested with Claude only so far.)
+**The easy way is the skill.** Install it with `npx skills add stackloomdev/moving-math`, say what you want to see, play with what you get and ask for changes. Once you like it, say “send it to the gallery”. Your AI prepares the pull request and shows it to you before anything is sent. (Tested with Claude and Codex, not yet with Gemini.)
 
 To write one by hand, follow these steps.
 
@@ -69,7 +69,7 @@ Reload the page and scroll to the end to see it on the wall. http://localhost:41
 | `controls` | Each one is a `range`, a `choice` or an `action` button. The other demos in the file show how to write them |
 | `bg`, `ink` | Background and text color |
 | `fade` | `true` lets the picture fade into the ground where it meets the words. Good for things that would be cut off there |
-| `ask` | If an AI made it: what you told it, word for word, as `{ en, zh, from }`. `from` is the language you used. The site shows it in a speech bubble |
+| `ask` | If an AI made it: what you told it, word for word, as `{ en, zh, from, by }`. `from` is the language you used, `by` is the AI. The site shows it in a speech bubble |
 | `size` | Leave it out. The wall may end in a gap for now, and we will fit the sizes when we merge |
 
 Every demo also has a page of its own for search engines. Leave that one to us, we add it when we merge.
